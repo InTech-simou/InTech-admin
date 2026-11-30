@@ -5,12 +5,12 @@ import type { ScreenPageProps } from '../../types/page';
 const createFields = [
   { name: 'title_fr', label: 'Titre (français)', required: true }, { name: 'title_ar', label: 'Titre (arabe)', required: true },
   { name: 'reparation_type', label: 'Type de réparation', type: 'select' as const, required: true, options: [{ label: 'À domicile', value: 'domicile' }, { label: 'Climatisation', value: 'ac' }] },
-  { name: 'input_type', label: 'Type de saisie', type: 'select' as const, options: ['none', 'text', 'number', 'parts_list'].map(value => ({ label: value, value })) },
+  { name: 'input_type', label: 'Type de saisie', type: 'select' as const, options: [{ label: 'Aucune saisie', value: 'none' }, { label: 'Texte libre', value: 'text' }, { label: 'Nombre', value: 'number' }, { label: 'Liste de pièces', value: 'parts_list' }] },
   { name: 'allows_multiple', label: 'Autoriser plusieurs choix', type: 'checkbox' as const }, { name: 'is_other', label: 'Option « Autre »', type: 'checkbox' as const },
 ];
 const editFields = [
   { name: 'title_fr', label: 'Titre (français)' }, { name: 'title_ar', label: 'Titre (arabe)' },
-  { name: 'input_type', label: 'Type de saisie', type: 'select' as const, options: ['none', 'text', 'number', 'parts_list'].map(value => ({ label: value, value })) },
+  { name: 'input_type', label: 'Type de saisie', type: 'select' as const, options: [{ label: 'Aucune saisie', value: 'none' }, { label: 'Texte libre', value: 'text' }, { label: 'Nombre', value: 'number' }, { label: 'Liste de pièces', value: 'parts_list' }] },
   { name: 'allows_multiple', label: 'Autoriser plusieurs choix', type: 'checkbox' as const }, { name: 'is_other', label: 'Option « Autre »', type: 'checkbox' as const }, { name: 'is_active', label: 'Actif', type: 'checkbox' as const },
 ];
 export function Prestations(props: ScreenPageProps) {

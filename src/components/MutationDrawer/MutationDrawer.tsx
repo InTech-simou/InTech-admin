@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Warning2 as AlertTriangle, Refresh as LoaderCircle, Save2 as Save, CloseCircle as X } from 'iconsax-react';
+import { DeviceMultiSelect } from './DeviceMultiSelect';
 
 export interface MutationField {
   name: string;
@@ -11,7 +12,7 @@ export interface MutationField {
   min?: number;
   step?: number;
   help?: string;
-  options?: { label: string; value: string }[];
+  options?: { label: string; value: string; group?: string }[];
   showWhen?: { name: string; equals: unknown };
 }
 
@@ -56,7 +57,7 @@ export function MutationDrawer({ title, mode, fields, initialValues, busy, error
               if (field.type === 'textarea' || field.type === 'lines' || field.type === 'id-list') return <label className="mutation-field" key={field.name}><span>{field.label}{field.required && <i> *</i>}</span><textarea required={mode === 'create' && field.required} rows={field.type === 'textarea' ? 3 : 2} placeholder={field.placeholder} value={String(value ?? '')} onChange={event => update(event.target.value)} />{field.help && <small>{field.help}</small>}</label>;
               if (field.type === 'file') return <label className="mutation-field" key={field.name}><span>{field.label}</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={event => update(event.target.files?.[0] || null)} />{field.help && <small>{field.help}</small>}</label>;
               if (field.type === 'select') return <label className="mutation-field" key={field.name}><span>{field.label}{field.required && <i> *</i>}</span><select required={mode === 'create' && field.required} value={String(value ?? '')} onChange={event => update(event.target.value)}><option value="">Sélectionner…</option>{field.options?.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select>{field.help && <small>{field.help}</small>}</label>;
-              if (field.type === 'multi-select') return <fieldset className="mutation-field mutation-multi-select" key={field.name}><legend>{field.label}</legend><div>{field.options?.map(option => <label key={option.value}><input type="checkbox" checked={Array.isArray(value) && value.map(String).includes(option.value)} onChange={event => update(event.target.checked ? [...(Array.isArray(value) ? value : []), option.value] : (Array.isArray(value) ? value : []).filter(item => String(item) !== option.value))} /><span>{option.label}</span></label>)}</div>{field.help && <small>{field.help}</small>}</fieldset>;
+              if (field.type === 'multi-select') return <DeviceMultiSelect key={field.name} label={field.label} help={field.help} options={field.options ?? []} value={Array.isArray(value) ? value.map(String) : []} onChange={update} />;
               return <label className="mutation-field" key={field.name}><span>{field.label}{field.required && <i> *</i>}</span><input required={mode === 'create' && field.required} type={field.type || 'text'} min={field.min} step={field.step} placeholder={field.placeholder} value={String(value ?? '')} onChange={event => update(event.target.value)} />{field.help && <small>{field.help}</small>}</label>;
             })}</div>
             {error && <div className="api-error" role="alert">{error}</div>}

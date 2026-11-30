@@ -5539,3 +5539,22 @@ svg polyline:not([stroke]):not([fill]) {
 .mutation-multi-select > div label:hover { background: var(--violet-wash); }
 .mutation-multi-select input { accent-color: var(--violet); }
 .mutation-multi-select small { display: block; margin-top: 6px; color: var(--muted); font-size: 10px; }
+.mutation-device-picker { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.mutation-device-picker legend { width: 100%; margin-bottom: 9px; color: #353147; font-size: 12px; font-weight: 650; }
+.mutation-device-count { float: right; color: #7562bd; font-size: 11px; font-weight: 600; }
+.mutation-device-search { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid #ded9eb; border-radius: 9px; color: #7460bf; background: #fff; }
+.mutation-device-search:focus-within { border-color: #8064da; box-shadow: 0 0 0 3px #8064da1c; }
+.mutation-device-search input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; box-shadow: none; background: transparent; color: #353147; font-size: 12px; }
+.mutation-device-search input:focus { border: 0; box-shadow: none; }
+.mutation-device-list { max-height: 280px; margin-top: 8px; overflow-y: auto; border: 1px solid #ebe8f2; border-radius: 9px; background: #fff; }
+.mutation-device-group + .mutation-device-group { border-top: 1px solid #eeeaf4; }
+.mutation-device-group h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 9px 12px; background: #f7f5fb; color: #62577e; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+.mutation-device-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; padding: 6px; }
+.mutation-device-options label { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 34px; padding: 5px 8px; border-radius: 7px; color: #423d50; font-size: 11px; font-weight: 500; cursor: pointer; }
+.mutation-device-options label:hover, .mutation-device-options label.is-selected { background: #f0ebff; }
+.mutation-device-options label.is-selected { color: #5941bd; font-weight: 650; }
+.mutation-device-options input { flex: none; width: 15px; min-height: 15px; height: 15px; margin: 0; padding: 0; border: 0; box-shadow: none; accent-color: #7054d8; }
+.mutation-device-options span { overflow-wrap: anywhere; }
+.mutation-device-empty { margin: 0; padding: 18px 12px; color: #706b7d; font-size: 12px; text-align: center; }
+.mutation-device-picker small { display: block; margin-top: 7px; color: #706b7d; font-size: 10px; font-weight: 400; line-height: 1.45; }
+@media (max-width: 520px) { .mutation-device-options { grid-template-columns: 1fr; } }
