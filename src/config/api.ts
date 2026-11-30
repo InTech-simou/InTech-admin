@@ -71,6 +71,14 @@ function compatibleDeviceSummary(item: ApiRecord): string {
   return groups.length === 1 ? `${groups[0]} · ${count}` : `${count} · ${groups.length} familles`;
 }
 
+function prestationDeviceSummary(item: ApiRecord): string {
+  const devices = Array.isArray(item.devices) ? item.devices as ApiRecord[] : [];
+  if (!devices.length) return 'Par défaut';
+  const groups = [...new Set(devices.map(device => deviceGroupFor(String(device.device_key ?? ''))))];
+  const count = `${devices.length} appareil${devices.length > 1 ? 's' : ''}`;
+  return groups.length === 1 ? `${groups[0]} · ${count}` : `${count} · ${groups.length} familles`;
+}
+
 export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
   if (!item || typeof item !== 'object') return { ID: String(item ?? '—') };
   switch (page) {
@@ -105,7 +113,7 @@ export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
     case 'Domaines de diagnostic':
       return { Domaine: first(item.name_fr), Description: first(item.description_fr), Pannes: item.issues?.length ?? 0, Statut: item.is_active ? 'Actif' : 'Inactif', Ordre: item.sort_order ?? '—', _id: item.id };
     case 'Prestations':
-      return { Prestation: first(item.title_fr), Type: item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type), "Articles liés": item.items?.length ?? 0, "Type de saisie": ({ none: 'Aucune saisie', text: 'Texte libre', number: 'Nombre', parts_list: 'Liste de pièces' } as Record<string, string>)[String(item.input_type)] ?? first(item.input_type), Statut: item.is_active ? 'Actif' : 'Inactif', _id: item.id };
+      return { Prestation: first(item.title_fr), Type: item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type), Appareils: prestationDeviceSummary(item), "Sous-options": item.items?.length ?? 0, "Type de saisie": ({ none: 'Aucune saisie', text: 'Texte libre', number: 'Nombre', parts_list: 'Liste de pièces' } as Record<string, string>)[String(item.input_type)] ?? first(item.input_type), Statut: item.is_active ? 'Actif' : 'Inactif', _id: item.id };
     case 'Appareils':
       return { Appareil: first(item.name_fr), Clé: first(item.device_key), Gaz: item.eligible_for_gaz ? 'Oui' : 'Non', Statut: item.is_active ? 'Actif' : 'Inactif', Ordre: item.sort_order ?? '—', _id: item.id };
     case 'Codes promo':
