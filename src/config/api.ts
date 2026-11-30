@@ -1,5 +1,6 @@
 import type { ApiRecord, ApiRow, PageName, RequestSummary } from '../types';
 import { deviceLabel, specialtyLabel } from '../lib/labels';
+import { deviceGroupFor } from './deviceGroups';
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 const TOKEN_KEY = 'intech-admin-session-token';
 
@@ -61,6 +62,15 @@ const dateLabel = (value?: string | number | null): string => value ? new Date(v
 const money = (value?: string | number | null): string => value == null ? '—' : `${Number(value).toLocaleString('fr-DZ')} DA`;
 const first = (...values: unknown[]): string | number => (values.find(value => value != null && value !== '') as string | number | undefined) ?? '—';
 
+function compatibleDeviceSummary(item: ApiRecord): string {
+  if (item.applies_to_all) return 'Tous les appareils';
+  const devices = Array.isArray(item.device_products) ? item.device_products as ApiRecord[] : [];
+  if (!devices.length) return 'Aucun appareil';
+  const groups = [...new Set(devices.map(device => deviceGroupFor(String(device.device_key ?? ''))))];
+  const count = `${devices.length} appareil${devices.length > 1 ? 's' : ''}`;
+  return groups.length === 1 ? `${groups[0]} · ${count}` : `${count} · ${groups.length} familles`;
+}
+
 export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
   if (!item || typeof item !== 'object') return { ID: String(item ?? '—') };
   switch (page) {
@@ -107,7 +117,7 @@ export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
     case 'Administrateurs':
       return { Administrateur: [item.first_name, item.last_name].filter(Boolean).join(' '), Email: first(item.email), Rôle: first(item.admin_role), Sections: Array.isArray(item.admin_permissions) ? item.admin_permissions.join(', ') : 'Toutes', Statut: item.is_blocked ? 'Bloqué' : item.activated_at ? 'Actif' : 'Invitation en attente', _id: item.id };
     case 'Pièces de rechange':
-      return { Pièce: first(item.title_fr), 'Nom arabe': first(item.title_ar), Appareils: item.applies_to_all ? 'Tous' : Array.isArray(item.device_products) ? item.device_products.map((device: ApiRecord) => device.name_fr || device.id).join(', ') : '—', Statut: item.is_active ? 'Actif' : 'Inactif', Ordre: item.sort_order ?? '—', _id: item.id };
+      return { Pièce: first(item.title_fr), 'Nom arabe': first(item.title_ar), Appareils: compatibleDeviceSummary(item), Statut: item.is_active ? 'Actif' : 'Inactif', Ordre: item.sort_order ?? '—', _id: item.id };
     case 'Magasins partenaires':
       return { Magasin: first(item.name), Catégorie: first(item.category), Adresse: first(item.address), Téléphone: first(item.phone), Ouvert: item.is_open ? 'Oui' : 'Non', Statut: item.is_active === false ? 'Inactif' : 'Actif', _id: item.id };
     case 'Catégories':

@@ -28,8 +28,7 @@ export function DeviceMultiSelect(props: DeviceMultiSelectProps) {
       <legend>{label} <span className="mutation-device-count">{value.length} sélectionné{value.length > 1 ? 's' : ''}</span></legend>
       <label className="mutation-device-search">
         <Search size={16} aria-hidden="true" />
-        <span className="sr-only">Rechercher un appareil</span>
-        <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Rechercher un appareil…" />
+        <input type="search" aria-label="Rechercher un appareil" value={query} onChange={event => setQuery(event.target.value)} placeholder="Rechercher un appareil…" />
       </label>
       <div className="mutation-device-list">
         {groups.map(group => (
