@@ -12,6 +12,7 @@ export interface MutationField {
   step?: number;
   help?: string;
   options?: { label: string; value: string }[];
+  showWhen?: { name: string; equals: unknown };
 }
 
 interface MutationDrawerProps {
@@ -48,6 +49,7 @@ export function MutationDrawer({ title, mode, fields, initialValues, busy, error
         ) : (
           <form onSubmit={submit}>
             <div className="mutation-fields">{fields.map(field => {
+              if (field.showWhen && values[field.showWhen.name] !== field.showWhen.equals) return null;
               const value = values[field.name];
               const update = (next: unknown) => setValues(current => ({ ...current, [field.name]: next }));
               if (field.type === 'checkbox') return <label className="mutation-checkbox" key={field.name}><input type="checkbox" checked={Boolean(value)} onChange={event => update(event.target.checked)} /><span>{field.label}</span></label>;
