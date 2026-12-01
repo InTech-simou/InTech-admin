@@ -4,7 +4,7 @@ import { MutationDrawer, type MutationField } from '../components/MutationDrawer
 import type { ApiRecord, ApiRow } from '../types';
 
 type MutationMethod = 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-interface Operation { method: MutationMethod; path: string | ((item: ApiRecord) => string); fields?: MutationField[]; payload?: (values: Record<string, unknown>, item?: ApiRecord) => ApiRecord; successMessage?: string }
+interface Operation { method: MutationMethod; path: string | ((item: ApiRecord) => string); fields?: MutationField[]; payload?: (values: Record<string, unknown>, item?: ApiRecord) => ApiRecord; validate?: (values: Record<string, unknown>) => string | null; successMessage?: string }
 interface UseApiMutationsArgs {
   base: string;
   token: string;
@@ -33,7 +33,8 @@ function valueForField(value: unknown, field: MutationField): unknown {
 
 function valuesFor(item: ApiRecord | null, fields: MutationField[]): Record<string, unknown> {
   return Object.fromEntries(fields.map(field => {
-    const value = item?.[field.name] ?? (field.name === 'device_product_ids' && Array.isArray(item?.device_products) ? item.device_products.map((device: ApiRecord) => device.id) : field.defaultValue);
+    const devices = item?.device_products ?? item?.devices;
+    const value = item?.[field.name] ?? (field.name === 'device_product_ids' && Array.isArray(devices) ? devices.map((device: ApiRecord) => device.id) : field.defaultValue);
     return [field.name, valueForField(value, field)];
   }));
 }
@@ -84,6 +85,8 @@ export function useApiMutations({ base, token, title, refresh, create, update, r
     if (!editor || !operation) return;
     setBusy(true); setError('');
     try {
+      const validationError = operation.validate?.(values);
+      if (validationError) throw new Error(validationError);
       const item = 'item' in editor ? editor.item : undefined;
       const path = typeof operation.path === 'function' ? operation.path(item || {}) : operation.path;
       const body = editor.mode === 'delete' ? undefined : operation.payload ? operation.payload(values, item) : payloadFor(values, fields);
