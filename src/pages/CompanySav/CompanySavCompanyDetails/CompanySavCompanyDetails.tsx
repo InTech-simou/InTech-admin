@@ -5,24 +5,25 @@ import { MutationDrawer, type MutationField } from '../../../components/Mutation
 import { showToast } from '../../../components/ToastCenter/ToastCenter';
 import type { Company, CompanyDeviceChoice, Convention } from '../types';
 
-type Props = { base: string; token: string | null; company: Company; onClose: () => void };
-type Editor = 'company' | 'convention' | 'device-create' | 'device-edit';
+type Props = { base: string; token: string | null; company: Company; editOnOpen: boolean; onClose: () => void };
+type Editor = 'company' | 'logo' | 'convention' | 'device-create' | 'device-edit';
 const today = () => new Date().toISOString().slice(0, 10);
 const errorLabel = (reason: unknown) => reason instanceof Error ? reason.message : 'Action impossible.';
 const dateLabel = (value: string | null) => value ? new Date(value).toLocaleDateString('fr-DZ') : '—';
 
 export function CompanySavCompanyDetails(props: Props) {
-  const { base, token, company, onClose } = props;
+  const { base, token, company, editOnOpen, onClose } = props;
   const [devices, setDevices] = useState<CompanyDeviceChoice[]>([]);
   const [conventions, setConventions] = useState<Convention[]>([]);
   const [selectedDeviceId, setSelectedDeviceId] = useState<number | null>(null);
-  const [editor, setEditor] = useState<Editor | null>(null);
+  const [editor, setEditor] = useState<Editor | null>(editOnOpen ? 'company' : null);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [formError, setFormError] = useState('');
   const [companyName, setCompanyName] = useState(company.name);
+  const [logoUrl, setLogoUrl] = useState(company.logo_url ?? '');
   const activeConvention = conventions.find(item => item.is_in_force);
   const selectedDevice = devices.find(item => item.id === selectedDeviceId);
   const activeDeviceCount = useMemo(() => devices.filter(item => item.is_active).length, [devices]);
@@ -55,6 +56,12 @@ export function CompanySavCompanyDetails(props: Props) {
       if (editor === 'company') {
         await apiRequest(base, token, `/admin/sav-companies/${company.id}`, { method: 'PATCH', body: JSON.stringify({ name: values.name }) });
         setCompanyName(String(values.name));
+      } else if (editor === 'logo') {
+        if (!(values.logo instanceof File)) { setFormError('Sélectionnez un logo.'); return; }
+        const body = new FormData();
+        body.append('logo', values.logo);
+        const response = await apiRequest<{ data: Company }>(base, token, `/admin/sav-companies/${company.id}/logo`, { method: 'POST', body });
+        setLogoUrl(response.data.logo_url ?? '');
       } else if (editor === 'convention') {
         await apiRequest(base, token, `/admin/sav-companies/${company.id}/conventions`, { method: 'POST', body: JSON.stringify({ starts_at: values.starts_at, ends_at: values.ends_at || null }) });
       } else if (editor === 'device-create') {
@@ -79,9 +86,11 @@ export function CompanySavCompanyDetails(props: Props) {
   };
 
   const fields: MutationField[] = editor === 'company' ? [{ name: 'name', label: 'Nom de l’entreprise', required: true }]
+    : editor === 'logo' ? [{ name: 'logo', label: 'Logo de l’entreprise', type: 'file', required: true, help: 'PNG, JPG ou WebP · 2 Mo maximum' }]
     : editor === 'convention' ? [{ name: 'starts_at', label: 'Début', type: 'date', required: true }, { name: 'ends_at', label: 'Fin', type: 'date', help: 'Laissez vide si la convention n’a pas de date de fin.' }]
       : [{ name: 'name_fr', label: 'Nom en français', required: true }, { name: 'name_ar', label: 'Nom en arabe', required: true }, { name: 'is_active', label: 'Disponible dans le parcours SAV de cette entreprise', type: 'checkbox' }];
   const initialValues = editor === 'company' ? { name: companyName }
+    : editor === 'logo' ? { logo: null }
     : editor === 'convention' ? { starts_at: today(), ends_at: '' }
       : editor === 'device-edit' ? { name_fr: selectedDevice?.name_fr ?? '', name_ar: selectedDevice?.name_ar ?? '', is_active: selectedDevice?.is_active ?? true }
         : { name_fr: '', name_ar: '', is_active: true };
@@ -90,16 +99,16 @@ export function CompanySavCompanyDetails(props: Props) {
     <section className="mutation-drawer technician-profile-drawer company-sav-profile-drawer" role="dialog" aria-modal="true" aria-label={`Fiche de ${companyName}`}>
       <header className="technician-profile-top"><div><span className="technician-profile-kicker">SAV ENTREPRISES / ACTIVITÉ</span><h2>Fiche entreprise</h2></div><button type="button" className="icon-button" aria-label="Fermer" onClick={onClose}><CloseCircle size={20} /></button></header>
       <div className="technician-profile-body">
-        <div className="technician-profile-hero"><div className="technician-profile-avatar">{initials}</div><div className="technician-profile-identity"><h3>{companyName}</h3><p>Entreprise partenaire · #{company.id}</p><span className={`technician-profile-status ${activeConvention ? 'is-active' : ''}`}><i />{activeConvention ? 'Convention active' : 'Sans convention active'}</span></div></div>
+        <div className="technician-profile-hero"><div className="technician-profile-avatar company-sav-avatar">{logoUrl ? <img src={logoUrl} alt={`Logo ${companyName}`} /> : initials}</div><div className="technician-profile-identity"><h3>{companyName}</h3><p>Entreprise partenaire · #{company.id}</p><span className={`technician-profile-status ${activeConvention ? 'is-active' : ''}`}><i />{activeConvention ? 'Convention active' : 'Sans convention active'}</span></div></div>
         {loading && <p className="technician-kpi-loading">Chargement des informations…</p>}
         {error && <p className="technician-kpi-error" role="alert">{error}</p>}
-        <div className="technician-profile-stats company-sav-profile-stats"><div><Briefcase size={17} /><strong>{devices.length}</strong><span>Choix d’appareils SAV</span></div><div><TickCircle size={17} /><strong>{activeDeviceCount}</strong><span>Choix actifs</span></div><div><Calendar size={17} /><strong>{conventions.length}</strong><span>Conventions enregistrées</span></div></div>
+        <div className="technician-profile-stats company-sav-profile-stats"><div><Briefcase size={17} /><strong>{devices.length}</strong><span>Choix d’appareils SAV</span></div><div><TickCircle size={17} /><strong>{activeDeviceCount}</strong><span>Choix actifs</span></div><div><Calendar size={17} /><strong>{company.service_requests_count ?? 0}</strong><span>Total des demandes SAV</span></div></div>
         <section className="technician-profile-section"><div className="company-sav-section-title"><h4><Calendar size={16} /> Convention INTECH</h4><button type="button" className="company-sav-section-action" onClick={() => activeConvention ? setConfirmEnd(true) : openEditor('convention')}>{activeConvention ? 'Terminer' : 'Créer une convention'}</button></div><div className="technician-profile-facts"><div><span>Statut</span><b>{activeConvention ? 'Active' : 'Aucune convention active'}</b></div><div><span>Début</span><b>{dateLabel(activeConvention?.starts_at ?? null)}</b></div><div><span>Fin prévue</span><b>{dateLabel(activeConvention?.ends_at ?? null)}</b></div></div></section>
         <section className="technician-profile-section"><div className="company-sav-section-title"><h4><Setting2 size={16} /> Appareils SAV</h4><button type="button" className="company-sav-section-action" onClick={() => openEditor('device-create')}><Add size={15} /> Ajouter</button></div><p className="company-sav-section-help">Ces choix appartiennent uniquement au parcours de réclamation de {companyName}. Le technicien relève le numéro de série pendant la réparation.</p><div className="company-sav-device-list">{devices.length ? devices.map(device => <div className="company-sav-device-row" key={device.id}><div><strong>{device.name_fr}</strong><small>{device.name_ar}</small></div><span className={`technician-profile-status ${device.is_active ? 'is-active' : ''}`}><i />{device.is_active ? 'Actif' : 'Inactif'}</span><button type="button" className="icon-button" aria-label={`Modifier ${device.name_fr}`} onClick={() => editDevice(device.id)}><Edit2 size={17} /></button></div>) : <p className="company-sav-empty">Aucun appareil SAV configuré.</p>}</div></section>
-        <section className="technician-profile-section"><div className="company-sav-section-title"><h4><Briefcase size={16} /> Entreprise</h4><button type="button" className="company-sav-section-action" onClick={() => openEditor('company')}>Modifier le nom</button></div><div className="technician-profile-facts"><div><span>Nom</span><b>{companyName}</b></div><div><span>Identifiant</span><b>#{company.id}</b></div></div></section>
+        <section className="technician-profile-section"><div className="company-sav-section-title"><h4><Briefcase size={16} /> Entreprise</h4><div className="company-sav-section-links"><button type="button" className="company-sav-section-action" onClick={() => openEditor('logo')}>{logoUrl ? 'Changer le logo' : 'Ajouter un logo'}</button><button type="button" className="company-sav-section-action" onClick={() => openEditor('company')}>Modifier le nom</button></div></div><div className="technician-profile-facts"><div><span>Nom</span><b>{companyName}</b></div><div><span>Identifiant</span><b>#{company.id}</b></div></div></section>
       </div>
     </section>
-    {editor && <MutationDrawer title={editor === 'company' ? 'entreprise' : editor === 'convention' ? 'convention' : 'appareil SAV'} mode={editor === 'company' || editor === 'device-edit' ? 'edit' : 'create'} fields={fields} initialValues={initialValues} busy={busy} error={formError} onClose={closeEditor} onSubmit={handleSubmit} />}
+    {editor && <MutationDrawer title={editor === 'company' ? 'entreprise' : editor === 'logo' ? 'logo de l’entreprise' : editor === 'convention' ? 'convention' : 'appareil SAV'} mode={editor === 'company' || editor === 'logo' || editor === 'device-edit' ? 'edit' : 'create'} fields={fields} initialValues={initialValues} busy={busy} error={formError} onClose={closeEditor} onSubmit={handleSubmit} />}
     {confirmEnd && <div className="mutation-overlay" role="presentation"><section className="mutation-drawer company-sav-confirm" role="dialog" aria-modal="true" aria-label="Terminer la convention"><div className="mutation-head"><div><span className="eyebrow">COUVERTURE SAV</span><h2>Terminer la convention ?</h2></div></div><p>Les réparations de {companyName} ne seront plus couvertes par cette convention.</p><div className="mutation-actions"><button className="button subtle" type="button" onClick={() => setConfirmEnd(false)} disabled={busy}>Annuler</button><button className="button danger" type="button" onClick={handleEnd} disabled={busy}>Terminer la convention</button></div></section></div>}
   </div>;
 }

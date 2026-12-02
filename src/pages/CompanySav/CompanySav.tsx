@@ -14,6 +14,7 @@ export function CompanySav(props: ScreenPageProps) {
   const { base, token, query } = props;
   const [companies, setCompanies] = useState<Company[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [editOnOpen, setEditOnOpen] = useState(false);
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -35,24 +36,29 @@ export function CompanySav(props: ScreenPageProps) {
 
   const rows = useMemo<ApiRow[]>(() => companies
     .filter(company => company.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
-    .map(company => ({ ID: company.id, Entreprise: company.name, 'Appareils SAV': company.device_products_count ?? 0 })), [companies, query]);
+    .map(company => ({ ID: company.id, Logo: company.logo_url ?? '', Entreprise: company.name, 'Appareils SAV': company.device_products_count ?? 0, 'Demandes SAV': company.service_requests_count ?? 0 })), [companies, query]);
 
-  const handleSelect = (row: ApiRow) => setSelectedId(Number(row.ID));
+  const handleSelect = (row: ApiRow) => { setEditOnOpen(false); setSelectedId(Number(row.ID)); };
+  const handleEdit = (row: ApiRow) => { setEditOnOpen(true); setSelectedId(Number(row.ID)); };
   const handleCloseDetails = () => { setSelectedId(null); void loadCompanies(); };
   const handleCreate = () => { setFormError(''); setCreating(true); };
   const handleClose = () => { if (!busy) setCreating(false); };
   const handleSubmit = async (values: Record<string, unknown>) => {
     setBusy(true); setFormError('');
     try {
-      const response = await apiRequest<{ data: Company }>(base, token, '/admin/sav-companies', { method: 'POST', body: JSON.stringify({ name: String(values.name).trim() }) });
+      if (!(values.logo instanceof File)) { setFormError('Ajoutez le logo de l’entreprise.'); return; }
+      const body = new FormData();
+      body.append('name', String(values.name).trim());
+      body.append('logo', values.logo);
+      const response = await apiRequest<{ data: Company }>(base, token, '/admin/sav-companies', { method: 'POST', body });
       await loadCompanies(); setCreating(false); setSelectedId(response.data.id);
     } catch (reason) { setFormError(errorLabel(reason)); }
     finally { setBusy(false); }
   };
 
   return <section className="company-sav">
-    <CustomTable columns={[{ key: 'Entreprise', label: 'ENTREPRISE' }, { key: 'Appareils SAV', label: 'APPAREILS SAV' }]} rows={rows} onRefresh={loadCompanies} onSelect={handleSelect} onCreate={handleCreate} rowClick={false} loading={loading} error={error} emptyMessage="Aucune entreprise enregistrée." viewLabel="Voir la fiche entreprise" />
-    {creating && <MutationDrawer title="entreprise" mode="create" fields={[{ name: 'name', label: 'Nom de l’entreprise', required: true }]} initialValues={{ name: '' }} busy={busy} error={formError} onClose={handleClose} onSubmit={handleSubmit} />}
-    {selected && <CompanySavCompanyDetails base={base} token={token} company={selected} onClose={handleCloseDetails} />}
+    <CustomTable columns={[{ key: 'Logo', label: 'LOGO', image: true }, { key: 'Entreprise', label: 'ENTREPRISE' }, { key: 'Appareils SAV', label: 'APPAREILS SAV' }, { key: 'Demandes SAV', label: 'TOTAL DES DEMANDES SAV' }]} rows={rows} onRefresh={loadCompanies} onSelect={handleSelect} onEdit={handleEdit} onCreate={handleCreate} rowClick={false} loading={loading} error={error} emptyMessage="Aucune entreprise enregistrée." viewLabel="Voir la fiche entreprise" editLabel="Modifier l’entreprise" />
+    {creating && <MutationDrawer title="entreprise" mode="create" fields={[{ name: 'name', label: 'Nom de l’entreprise', required: true }, { name: 'logo', label: 'Logo de l’entreprise', type: 'file', required: true, help: 'PNG, JPG ou WebP · 2 Mo maximum' }]} initialValues={{ name: '', logo: null }} busy={busy} error={formError} onClose={handleClose} onSubmit={handleSubmit} />}
+    {selected && <CompanySavCompanyDetails base={base} token={token} company={selected} editOnOpen={editOnOpen} onClose={handleCloseDetails} />}
   </section>;
 }

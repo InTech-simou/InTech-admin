@@ -1,4 +1,12 @@
 .company-sav-profile-drawer { width: min(760px, 100%); }
+.company-sav .data-table-panel table { min-width: 780px; }
+.company-sav .table-row-actions-heading { width: 96px; min-width: 96px; white-space: nowrap; }
+.company-sav .table-row-actions { min-width: 96px; }
+.table-image-cell { display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; border-radius: 9px; background: #f0ebfa; color: #7357c7; font-size: 13px; font-weight: 700; }
+.table-image-cell img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.company-sav-avatar { overflow: hidden; }
+.company-sav-avatar img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.company-sav-section-links { display: flex; align-items: center; gap: 15px; }
 .company-sav-profile-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .company-sav-section-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
 .company-sav-section-title h4 { margin: 0; }
