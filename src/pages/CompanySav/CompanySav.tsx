@@ -38,7 +38,7 @@ export function CompanySav(props: ScreenPageProps) {
     .map(company => ({ ID: company.id, Entreprise: company.name, 'Appareils SAV': company.device_products_count ?? 0 })), [companies, query]);
 
   const handleSelect = (row: ApiRow) => setSelectedId(Number(row.ID));
-  const handleBack = () => { setSelectedId(null); void loadCompanies(); };
+  const handleCloseDetails = () => { setSelectedId(null); void loadCompanies(); };
   const handleCreate = () => { setFormError(''); setCreating(true); };
   const handleClose = () => { if (!busy) setCreating(false); };
   const handleSubmit = async (values: Record<string, unknown>) => {
@@ -50,11 +50,9 @@ export function CompanySav(props: ScreenPageProps) {
     finally { setBusy(false); }
   };
 
-  if (selected) return <CompanySavCompanyDetails base={base} token={token} company={selected} onBack={handleBack} />;
-
   return <section className="company-sav">
-    <div className="company-sav-intro"><p>Chaque entreprise possède sa convention et sa propre liste d’appareils pour les demandes SAV.</p><button className="button primary" type="button" onClick={handleCreate}>Ajouter une entreprise</button></div>
-    <CustomTable columns={[{ key: 'Entreprise', label: 'Entreprise' }, { key: 'Appareils SAV', label: 'Appareils SAV' }]} rows={rows} onRefresh={loadCompanies} onSelect={handleSelect} loading={loading} error={error} emptyMessage="Aucune entreprise enregistrée." viewLabel="Voir la fiche entreprise" />
+    <CustomTable columns={[{ key: 'Entreprise', label: 'ENTREPRISE' }, { key: 'Appareils SAV', label: 'APPAREILS SAV' }]} rows={rows} onRefresh={loadCompanies} onSelect={handleSelect} onCreate={handleCreate} rowClick={false} loading={loading} error={error} emptyMessage="Aucune entreprise enregistrée." viewLabel="Voir la fiche entreprise" />
     {creating && <MutationDrawer title="entreprise" mode="create" fields={[{ name: 'name', label: 'Nom de l’entreprise', required: true }]} initialValues={{ name: '' }} busy={busy} error={formError} onClose={handleClose} onSubmit={handleSubmit} />}
+    {selected && <CompanySavCompanyDetails base={base} token={token} company={selected} onClose={handleCloseDetails} />}
   </section>;
 }
