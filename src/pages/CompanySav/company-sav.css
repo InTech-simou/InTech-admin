@@ -1,0 +1,17 @@
+.company-sav { display: grid; gap: 20px; }
+.company-sav-toolbar { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px; }
+.company-sav-toolbar h2 { margin: 0 0 5px; font-size: 20px; color: #24213c; }
+.company-sav-toolbar p { margin: 0; color: #77768b; font-size: 14px; }
+.company-sav-selector { display: grid; gap: 6px; min-width: 220px; color: #56536b; font-size: 13px; font-weight: 600; }
+.company-sav-selector select { min-height: 40px; border: 1px solid #dddbea; border-radius: 9px; padding: 0 12px; background: white; color: #27233e; }
+.company-sav-error { padding: 12px 15px; border-radius: 9px; background: #fff0f0; color: #a32933; }
+.company-sav-table-wrap { overflow-x: auto; border: 1px solid #e8e7ef; border-radius: 12px; background: white; }
+.company-sav-table { width: 100%; border-collapse: collapse; min-width: 760px; text-align: left; }
+.company-sav-table th { padding: 15px 18px; background: #f8f7fb; color: #86849b; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.company-sav-table td { padding: 16px 18px; border-top: 1px solid #eeedf3; color: #38364c; font-size: 14px; }
+.company-sav-table td strong, .company-sav-table td small { display: block; }
+.company-sav-table td small { margin-top: 4px; color: #8b899a; font-size: 12px; }
+.company-sav-status { display: inline-block; padding: 6px 10px; border-radius: 20px; background: #fff3e7; color: #99611c; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.company-sav-status.is-active { background: #e8f8ec; color: #248749; }
+.company-sav-table button { border: 1px solid #7258df; border-radius: 8px; padding: 8px 12px; background: #f3efff; color: #6043cf; font-weight: 600; cursor: pointer; }
+.company-sav-table button:disabled { opacity: .5; cursor: default; }
