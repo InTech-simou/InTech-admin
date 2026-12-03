@@ -66,16 +66,16 @@ export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
   switch (page) {
     case 'Demandes':
     case 'Assignation': {
-      const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item;
+      const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item.sav_company_request || item;
       const client = item.user || {};
       const clientName = [client.first_name, client.last_name].filter(Boolean).join(' ');
       return {
         Référence: first(item.reference_code, item.id),
         Client: first(clientName, item.contact_name),
         Téléphone: first(client.phone_number, item.contact_phone_number),
-        Appareil: item.device_product?.name_fr || deviceLabel(first(item.device_type, child.device_model)),
-        Type: item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type, child.service_type),
-        Statut: first(child.status, item.status),
+        Appareil: child.device_product?.name_fr || item.device_product?.name_fr || deviceLabel(first(item.device_type, child.device_model)),
+        Type: item.reparation_type === 'company_sav' ? `SAV · ${item.sav_company?.name || 'Entreprise'}` : item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type, child.service_type),
+        Statut: child.verification_status === 'NEEDS_CLIENT_CALL' ? 'À appeler' : child.verification_status === 'VERIFIED' ? 'Vérifiée' : first(child.status, item.status),
         Technicien: first(child.technician?.user?.first_name && `${child.technician.user.first_name} ${child.technician.user.last_name || ''}`, 'Non assigné'),
         Créée: dateLabel(item.created_at),
         _id: page === 'Assignation' ? (item.request_id || item.service_request_id || item.id) : item.id,

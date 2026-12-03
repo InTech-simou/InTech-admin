@@ -3,10 +3,11 @@ import { Activity, ArrowRight2 as ArrowUpRight, Calendar as CalendarClock, TickC
 import { apiRequest, normalizeApiBase } from '../../../../config/api';
 import { deviceLabel, specialtyLabel } from '../../../../lib/labels';
 import type { ApiRecord, RequestSummary } from '../../../../types';
+import { CompanySavVerification } from '../CompanySavVerification';
 
 interface RequestDetailsProps { base: string; token: string; id: string | number | undefined; selected: RequestSummary; canAssign: boolean; onGoAssign: () => void }
 const statusNames: Record<string, string> = { Pending: 'En attente', 'Technician Assigned': 'Technicien assigné', 'On Way': 'En route', Arrived: 'Technicien arrivé', 'Diagnostic Report': 'Diagnostic en cours', 'Waiting Confirmation': 'Validation client attendue', 'Offer Rejected': 'Proposition refusée', 'Waiting Start Reparation': 'Réparation à démarrer', 'Waiting Location Confirmation': 'Confirmation du lieu attendue', 'Waiting Prestation Confirmation': 'Validation du prix attendue', 'Final Price Rejected': 'Prix final refusé', 'Waiting for technician to mark it complete': 'Finalisation technicien', Completed: 'Terminée', Cancelled: 'Annulée', 'Under Diagnostic': 'Diagnostic atelier', 'Waiting Client Confirmation': 'Validation client attendue', Ongoing: 'Réparation en cours', 'Waiting Acceptance': 'Acceptation attendue', Accepted: 'Acceptée', 'In Repair': 'Réparation en cours', 'Ready For Pickup': 'Prête à récupérer', 'Not Repairable': 'Non réparable' };
-const serviceNames: Record<string, string> = { domicile: 'Réparation à domicile', ac: 'Climatisation', workshop: 'Atelier', warranty: 'Garantie' };
+const serviceNames: Record<string, string> = { domicile: 'Réparation à domicile', ac: 'Climatisation', workshop: 'Atelier', warranty: 'Garantie', company_sav: 'SAV entreprise' };
 const dateLabel = (value: unknown) => { if (!value) return '—'; const date = new Date(String(value)); return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('fr-DZ', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Algiers' }); };
 const amountLabel = (value: unknown) => value == null || value === '' ? null : `${Number(value).toLocaleString('fr-DZ')} DA`;
 const fullName = (record: ApiRecord | undefined) => [record?.first_name, record?.last_name].filter(Boolean).join(' ');
@@ -42,12 +43,12 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   }, [base, token, id, reloadKey]);
 
   const item = request || {};
-  const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || {};
+  const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item.sav_company_request || {};
   const client = item.user || {};
   const technician = child.technician || {};
   const technicianUser = technician.user || technician;
   const technicianId = technician.id ?? child.technician_id;
-  const currentStatus = child.status || selected.status || '—';
+  const currentStatus = child.verification_status === 'NEEDS_CLIENT_CALL' ? 'À appeler' : child.verification_status === 'VERIFIED' ? 'Vérifiée' : child.status || selected.status || '—';
   const canceled = /cancel/i.test(String(currentStatus));
   const closed = canceled || /completed/i.test(String(currentStatus));
   const statusTone = canceled ? 'cancelled' : /completed/i.test(String(currentStatus)) ? 'complete' : /pending|waiting/i.test(String(currentStatus)) ? 'waiting' : 'active';
@@ -58,6 +59,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
     : /waiting confirmation|waiting prestation confirmation/i.test(String(currentStatus)) ? 'La validation du client est attendue avant de poursuivre la réparation.'
     : /waiting for technician to mark it complete/i.test(String(currentStatus)) ? 'Le technicien doit confirmer la fin de l’intervention.'
     : child.assignment_status === 'pending' && technicianId ? 'La demande a été proposée au technicien. Sa réponse est encore attendue.'
+    : item.reparation_type === 'company_sav' ? 'Appelez le client et vérifiez les informations. L’assignation à un technicien de l’entreprise sera ajoutée ensuite.'
     : !technicianId ? canAssign ? 'Aucun technicien n’est associé. Ouvrez Assignation pour choisir un technicien éligible.' : 'Aucun technicien n’est associé. Transmettez ce dossier à l’équipe chargée des assignations.'
     : 'Suivez l’avancement et les prochaines mises à jour du technicien.';
   const timeline = useMemo(() => {
@@ -90,10 +92,12 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
       <div className="request-detail-hero">
         <div><span className="eyebrow">DEMANDE · {serviceNames[item.reparation_type] || item.reparation_type || 'SAV'}</span><h2>{item.reference_code || selected.id}</h2></div>
         <span className={`request-status ${statusTone}`}><i />{statusNames[currentStatus] || currentStatus}</span>
-        <p>{item.problem_description || 'Aucune description du problème n’a été fournie.'}</p>
+        <p>{item.reparation_type === 'company_sav' ? (child.service_kind === 'installation' ? 'Installation demandée' : 'Réparation demandée') : item.problem_description || 'Aucune description du problème n’a été fournie.'}</p>
         <div className="request-next-step"><span><Activity size={14} /></span><p><b>Prochaine étape</b>{nextStep}</p></div>
-        {!closed && canAssign && <button className="button primary" onClick={onGoAssign}><Wrench size={15} />{technicianId ? 'Voir l’assignation' : 'Ouvrir l’assignation'}<ArrowUpRight size={14} /></button>}
+        {!closed && canAssign && item.reparation_type !== 'company_sav' && <button className="button primary" onClick={onGoAssign}><Wrench size={15} />{technicianId ? 'Voir l’assignation' : 'Ouvrir l’assignation'}<ArrowUpRight size={14} /></button>}
       </div>
+
+      {item.reparation_type === 'company_sav' && <CompanySavVerification base={base} token={token} request={item} onVerified={reload} />}
 
       <DetailSection title="Client et contact" icon={<UserRound size={16} />}>
         <div className="request-detail-grid"><DetailValue label="Client" value={fullName(client) || item.contact_name} /><DetailValue label="Téléphone client" value={client.phone_number || item.contact_phone_number} /><DetailValue label="Email" value={client.email} /><DetailValue label="Référence client" value={client.reference_code} /><DetailValue label="Contact sur place" value={item.contact_name} /><DetailValue label="Téléphone sur place" value={item.contact_phone_number} /></div>

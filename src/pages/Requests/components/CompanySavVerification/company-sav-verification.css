@@ -1,0 +1,10 @@
+.company-sav-verify-form { display: grid; gap: 12px; margin-top: 18px; }
+.company-sav-verify-form label { display: grid; gap: 6px; color: #554d67; font-size: 12px; font-weight: 700; }
+.company-sav-verify-form input,
+.company-sav-verify-form select,
+.company-sav-verify-form textarea { width: 100%; min-height: 42px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #e1dced; border-radius: 10px; background: #fff; color: #252037; font: inherit; font-weight: 400; }
+.company-sav-verify-form textarea { resize: vertical; }
+.company-sav-verify-form input:focus-visible,
+.company-sav-verify-form select:focus-visible,
+.company-sav-verify-form textarea:focus-visible { outline: 2px solid #755be3; outline-offset: 2px; }
+.company-sav-verify-form .button { justify-self: start; margin-top: 5px; }
