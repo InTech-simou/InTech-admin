@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../../../../config/api';
+import { formatAvailability } from '../../../../lib/availability';
+import { AvailabilitySlots } from '../AvailabilitySlots';
 import type { ApiRecord } from '../../../../types';
 import './company-sav-verification.css';
 
@@ -17,7 +19,7 @@ export function CompanySavVerification(props: Props) {
   const [phone, setPhone] = useState(String(sav.contact_phone || ''));
   const [address, setAddress] = useState(String(sav.address || ''));
   const [details, setDetails] = useState(String(sav.details || ''));
-  const [preferredAvailability, setPreferredAvailability] = useState(String(sav.preferred_availability || ''));
+  const [preferredAvailability, setPreferredAvailability] = useState(formatAvailability(sav.preferred_availability));
   const [kind, setKind] = useState(String(sav.service_kind || 'repair'));
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -47,7 +49,7 @@ export function CompanySavVerification(props: Props) {
     setPhone(String(sav.contact_phone || ''));
     setAddress(String(sav.address || ''));
     setDetails(String(sav.details || ''));
-    setPreferredAvailability(String(sav.preferred_availability || ''));
+    setPreferredAvailability(formatAvailability(sav.preferred_availability));
     setKind(String(sav.service_kind || 'repair'));
   }, [sav.id]);
 
@@ -58,7 +60,7 @@ export function CompanySavVerification(props: Props) {
       <div className="request-detail-value"><span>Entreprise</span><b>{request.sav_company?.name || '—'}</b></div>
       <div className="request-detail-value"><span>Appareil déclaré</span><b>{sav.device_product?.name_fr || '—'}</b></div>
       <div className="request-detail-value"><span>État</span><b>{sav.verification_status === 'VERIFIED' ? 'Vérifiée' : 'À appeler'}</b></div>
-      <div className="request-detail-value"><span>Créneau souhaité</span><b>{sav.preferred_availability || 'À confirmer par téléphone'}</b></div>
+      <AvailabilitySlots label="Créneau souhaité" value={sav.preferred_availability} fallback="À confirmer par téléphone" />
     </div>
     {sav.verification_status === 'NEEDS_CLIENT_CALL' && <div className="company-sav-verify-form">
       <label>Nom du contact<input value={name} onChange={event => setName(event.target.value)} /></label>
@@ -66,7 +68,7 @@ export function CompanySavVerification(props: Props) {
       <label>Adresse<input value={address} onChange={event => setAddress(event.target.value)} /></label>
       <label>Intervention<select value={kind} onChange={event => setKind(event.target.value)}><option value="repair">Réparation</option><option value="installation">Installation</option></select></label>
       <label>Précisions<textarea value={details} onChange={event => setDetails(event.target.value)} rows={3} /></label>
-      <label>Créneau souhaité<input value={preferredAvailability} onChange={event => setPreferredAvailability(event.target.value)} /></label>
+      <label>Créneau souhaité<textarea value={preferredAvailability} onChange={event => setPreferredAvailability(event.target.value)} rows={2} /></label>
       {message && <p role="alert" className="request-detail-error">{message}</p>}
       <button type="button" className="button primary" onClick={verify} disabled={busy}>{busy ? 'Enregistrement…' : 'Confirmer après l’appel'}</button>
     </div>}
