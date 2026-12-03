@@ -5,6 +5,8 @@ import { MutationDrawer } from '../../components/MutationDrawer';
 import type { ApiRow } from '../../types';
 import type { ScreenPageProps } from '../../types/page';
 import { CompanySavCompanyDetails } from './CompanySavCompanyDetails';
+import { CompanyTechnicianLinkDrawer } from './CompanyTechnicianLinkDrawer';
+import { Profile2User } from 'iconsax-react';
 import type { Company } from './types';
 import './company-sav.css';
 
@@ -16,6 +18,7 @@ export function CompanySav(props: ScreenPageProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [editOnOpen, setEditOnOpen] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [linkCompanyId, setLinkCompanyId] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -57,8 +60,9 @@ export function CompanySav(props: ScreenPageProps) {
   };
 
   return <section className="company-sav">
-    <CustomTable columns={[{ key: 'Logo', label: 'LOGO', image: true }, { key: 'Entreprise', label: 'ENTREPRISE' }, { key: 'Appareils SAV', label: 'APPAREILS SAV' }, { key: 'Demandes SAV', label: 'TOTAL DES DEMANDES SAV' }]} rows={rows} onRefresh={loadCompanies} onSelect={handleSelect} onEdit={handleEdit} onCreate={handleCreate} rowClick={false} loading={loading} error={error} emptyMessage="Aucune entreprise enregistrée." viewLabel="Voir la fiche entreprise" editLabel="Modifier l’entreprise" />
+    <CustomTable columns={[{ key: 'Logo', label: 'LOGO', image: true }, { key: 'Entreprise', label: 'ENTREPRISE' }, { key: 'Appareils SAV', label: 'APPAREILS SAV' }, { key: 'Demandes SAV', label: 'TOTAL DES DEMANDES SAV' }]} rows={rows} onRefresh={loadCompanies} onSelect={handleSelect} onEdit={handleEdit} onCreate={handleCreate} rowClick={false} loading={loading} error={error} emptyMessage="Aucune entreprise enregistrée." viewLabel="Voir la fiche entreprise" editLabel="Modifier l’entreprise" rowActions={row => <button type="button" role="menuitem" className="request-assignment-menu-item" onClick={() => setLinkCompanyId(Number(row.ID))}><Profile2User size={14} /><span>Gérer les techniciens</span></button>} />
     {creating && <MutationDrawer title="entreprise" mode="create" fields={[{ name: 'name', label: 'Nom de l’entreprise', required: true }, { name: 'logo', label: 'Logo de l’entreprise', type: 'file', required: true, help: 'PNG, JPG ou WebP · 2 Mo maximum' }]} initialValues={{ name: '', logo: null }} busy={busy} error={formError} onClose={handleClose} onSubmit={handleSubmit} />}
     {selected && <CompanySavCompanyDetails base={base} token={token} company={selected} editOnOpen={editOnOpen} onClose={handleCloseDetails} />}
+    {linkCompanyId !== null && <CompanyTechnicianLinkDrawer base={base} token={token} company={companies.find(item => item.id === linkCompanyId)} onClose={() => setLinkCompanyId(null)} onChanged={loadCompanies} />}
   </section>;
 }

@@ -1,1 +1,0 @@
-export { CompanySavTechnicians } from './CompanySavTechnicians';
