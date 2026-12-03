@@ -2,7 +2,6 @@
 
 ## Open test fixes (3 December 2026)
 
-- **SAV technician notification:** The client received the acceptance notification, but the technician did not receive the assignment notification during the local phone test. The assignment notification code is in the current backend/mobile PRs, but delivery and the in-app notification list still need an end-to-end check on Sofiane's phone. Check whether the notification row is saved for the technician, whether his account has a current push token, and whether tapping the notification opens the SAV mission. Do not mark this fixed from backend tests alone.
 - **SAV request GPS position:** A location chosen in the client request flow appears to open a map search for the place name instead of its exact coordinates. Verify what latitude/longitude the app sends, what the backend saves, and what the dashboard and technician map links use. Keep the address label for display, but navigate using the saved coordinates. Test with a new request from a phone.
 
 ## Next implementation slice
