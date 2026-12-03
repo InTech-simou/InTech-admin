@@ -1,5 +1,14 @@
 # INTECH feature work still to do
 
+## Open test fixes (3 December 2026)
+
+- **SAV technician notification:** The client received the acceptance notification, but the technician did not receive the assignment notification during the local phone test. The assignment notification code is in the current backend/mobile PRs, but delivery and the in-app notification list still need an end-to-end check on Sofiane's phone. Check whether the notification row is saved for the technician, whether his account has a current push token, and whether tapping the notification opens the SAV mission. Do not mark this fixed from backend tests alone.
+- **SAV request GPS position:** A location chosen in the client request flow appears to open a map search for the place name instead of its exact coordinates. Verify what latitude/longitude the app sends, what the backend saves, and what the dashboard and technician map links use. Keep the address label for display, but navigate using the saved coordinates. Test with a new request from a phone.
+
+## Next implementation slice
+
+- **Company SAV repair workflow:** After technician acceptance, let the technician open the SAV job, record the actual device model and serial number (with a nameplate photo), then progress through diagnosis, repair and completion. Keep this separate from the client's payable repair flow: company SAV coverage does not automatically create ownership, a retail product warranty, or a client charge. Start with device identification and a persisted job status, then test it on both phones and the dashboard before expanding the flow.
+
 - **Company SAV request flow:** A client scans a company QR, sees that company's logo and device choices only in its guarantee claim flow, and submits a request. INTECH calls to verify the request before assigning a company technician. The request must save `sav_company_id`, so company repair totals and later billing use real records.
 - **Company dashboard and billing:** Provide a company-scoped account with its own requests, repair statistics, and INTECH invoices. Do not expose other companies or INTECH-wide data.
 - **INTECH guarantee booking dates:** When a client requests INTECH guarantee service, show availability only for days with an eligible technician slot. Grey out fully booked days and make them unselectable. Recheck capacity on the server at submission time to prevent double booking.
