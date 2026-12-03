@@ -4,6 +4,7 @@ import { apiRequest, normalizeApiBase } from '../../../../config/api';
 import { deviceLabel, specialtyLabel } from '../../../../lib/labels';
 import type { ApiRecord, RequestSummary } from '../../../../types';
 import { CompanySavVerification } from '../CompanySavVerification';
+import { AssignTechnicianDrawer } from '../AssignTechnicianDrawer';
 import { AvailabilitySlots } from '../AvailabilitySlots';
 
 interface RequestDetailsProps { base: string; token: string; id: string | number | undefined; selected: RequestSummary; canAssign: boolean; onGoAssign: () => void }
@@ -27,6 +28,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   const [request, setRequest] = useState<ApiRecord | null>(null);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [assignSav, setAssignSav] = useState(false);
   const reload = useCallback(() => setReloadKey(value => value + 1), []);
   useEffect(() => { setRequest(null); }, [id]);
   useEffect(() => {
@@ -49,7 +51,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   const technician = child.technician || {};
   const technicianUser = technician.user || technician;
   const technicianId = technician.id ?? child.technician_id;
-  const currentStatus = child.verification_status === 'NEEDS_CLIENT_CALL' ? 'À appeler' : child.verification_status === 'VERIFIED' ? 'Vérifiée' : child.status || selected.status || '—';
+  const currentStatus = item.reparation_type === 'company_sav' && child.assignment_status === 'accepted' ? 'Technicien assigné' : item.reparation_type === 'company_sav' && child.assignment_status === 'pending' ? 'Réponse attendue' : child.verification_status === 'NEEDS_CLIENT_CALL' ? 'À appeler' : child.verification_status === 'VERIFIED' ? 'Vérifiée' : child.status || selected.status || '—';
   const canceled = /cancel/i.test(String(currentStatus));
   const closed = canceled || /completed/i.test(String(currentStatus));
   const statusTone = canceled ? 'cancelled' : /completed/i.test(String(currentStatus)) ? 'complete' : /pending|waiting/i.test(String(currentStatus)) ? 'waiting' : 'active';
@@ -60,7 +62,9 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
     : /waiting confirmation|waiting prestation confirmation/i.test(String(currentStatus)) ? 'La validation du client est attendue avant de poursuivre la réparation.'
     : /waiting for technician to mark it complete/i.test(String(currentStatus)) ? 'Le technicien doit confirmer la fin de l’intervention.'
     : child.assignment_status === 'pending' && technicianId ? 'La demande a été proposée au technicien. Sa réponse est encore attendue.'
-    : item.reparation_type === 'company_sav' ? 'Appelez le client et vérifiez les informations. L’assignation à un technicien de l’entreprise sera ajoutée ensuite.'
+    : item.reparation_type === 'company_sav' && child.verification_status !== 'VERIFIED' ? 'Appelez le client et vérifiez les informations avant l’assignation.'
+    : item.reparation_type === 'company_sav' && child.assignment_status === 'accepted' ? 'Le technicien a accepté cette demande SAV.'
+    : item.reparation_type === 'company_sav' ? 'Assignez un technicien lié à cette entreprise.'
     : !technicianId ? canAssign ? 'Aucun technicien n’est associé. Ouvrez Assignation pour choisir un technicien éligible.' : 'Aucun technicien n’est associé. Transmettez ce dossier à l’équipe chargée des assignations.'
     : 'Suivez l’avancement et les prochaines mises à jour du technicien.';
   const timeline = useMemo(() => {
@@ -95,10 +99,12 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
         <span className={`request-status ${statusTone}`}><i />{statusNames[currentStatus] || currentStatus}</span>
         <p>{item.reparation_type === 'company_sav' ? child.details || (child.service_kind === 'installation' ? 'Installation demandée' : 'Réparation demandée') : item.problem_description || 'Aucune description du problème n’a été fournie.'}</p>
         <div className="request-next-step"><span><Activity size={14} /></span><p><b>Prochaine étape</b>{nextStep}</p></div>
+        {!closed && canAssign && item.reparation_type === 'company_sav' && child.verification_status === 'VERIFIED' && child.assignment_status !== 'accepted' && <button className="button primary" onClick={() => setAssignSav(true)}><Wrench size={15} />Assigner un technicien de l’entreprise<ArrowUpRight size={14} /></button>}
         {!closed && canAssign && item.reparation_type !== 'company_sav' && <button className="button primary" onClick={onGoAssign}><Wrench size={15} />{technicianId ? 'Voir l’assignation' : 'Ouvrir l’assignation'}<ArrowUpRight size={14} /></button>}
       </div>
 
       {item.reparation_type === 'company_sav' && <CompanySavVerification base={base} token={token} request={item} onVerified={reload} />}
+      {assignSav && <AssignTechnicianDrawer base={base} token={token} row={{ _raw: JSON.stringify(item), Référence: item.reference_code || item.id, Appareil: child.device_product?.name_fr || 'Appareil SAV' }} onClose={() => setAssignSav(false)} onAssigned={() => { setAssignSav(false); reload(); }} />}
 
       <DetailSection title="Client et contact" icon={<UserRound size={16} />}>
         <div className="request-detail-grid"><DetailValue label="Client" value={fullName(client) || item.contact_name} /><DetailValue label="Téléphone client" value={client.phone_number || item.contact_phone_number} /><DetailValue label="Email" value={client.email} /><DetailValue label="Référence client" value={client.reference_code} /><DetailValue label="Contact sur place" value={item.contact_name} /><DetailValue label="Téléphone sur place" value={item.contact_phone_number} /></div>

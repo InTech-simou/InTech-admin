@@ -72,6 +72,6 @@ export function CompanySavVerification(props: Props) {
       {message && <p role="alert" className="request-detail-error">{message}</p>}
       <button type="button" className="button primary" onClick={verify} disabled={busy}>{busy ? 'Enregistrement…' : 'Confirmer après l’appel'}</button>
     </div>}
-    <p className="request-detail-hint">L’assignation à un technicien de cette entreprise sera disponible dans la prochaine étape de développement.</p>
+    {sav.verification_status === 'VERIFIED' && !sav.technician_id && <p className="request-detail-hint">Demande vérifiée. Assignez maintenant un technicien lié à cette entreprise.</p>}
   </section>;
 }

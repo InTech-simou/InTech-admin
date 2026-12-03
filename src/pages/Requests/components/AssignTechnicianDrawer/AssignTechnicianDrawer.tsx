@@ -18,8 +18,10 @@ function eligibleList(result: ApiRecord): ApiRecord[] {
 
 export function AssignTechnicianDrawer({ base, token, row, onClose, onAssigned }: AssignTechnicianDrawerProps) {
   const request = rowRequest(row);
-  const child = request.ac_request || request.domicile_request || request;
-  const type = request.ac_request || request.type === 'ac' || request.reparation_type === 'ac' ? 'ac' : 'domicile';
+  const child = request.sav_company_request || request.ac_request || request.domicile_request || request;
+  const type = request.sav_company_request || request.reparation_type === 'company_sav' ? 'company_sav' : request.ac_request || request.type === 'ac' || request.reparation_type === 'ac' ? 'ac' : 'domicile';
+  const eligiblePath = type === 'company_sav' ? `/admin/company-sav-requests/${child.id}/eligible-technicians` : `/admin/assignments/${type}/${child.id}/eligible-technicians`;
+  const assignPath = type === 'company_sav' ? `/admin/company-sav-requests/${child.id}/assign` : `/admin/assignments/${type}/${child.id}/assign`;
   const [technicians, setTechnicians] = useState<ApiRecord[]>([]);
   const [technicianId, setTechnicianId] = useState('');
   const [search, setSearch] = useState('');
@@ -31,12 +33,12 @@ export function AssignTechnicianDrawer({ base, token, row, onClose, onAssigned }
   useEffect(() => {
     let alive = true;
     setSearch(''); setError(''); setTechnicianId(''); setLoading(true); setTechnicians([]);
-    apiRequest<ApiRecord>(base, token, `/admin/assignments/${type}/${child.id}/eligible-technicians`)
+    apiRequest<ApiRecord>(base, token, eligiblePath)
       .then(result => { if (alive) setTechnicians(eligibleList(result)); })
       .catch(cause => { if (alive) setError(cause instanceof Error ? cause.message : String(cause)); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
-  }, [base, token, type, child.id, retryKey]);
+  }, [base, token, eligiblePath, retryKey]);
 
   const selectedTechnician = technicians.find(technician => String(technician.id) === technicianId);
   const filteredTechnicians = useMemo(() => {
@@ -49,7 +51,7 @@ export function AssignTechnicianDrawer({ base, token, row, onClose, onAssigned }
     if (!technicianId) return;
     setBusy(true); setError('');
     try {
-      await apiRequest(base, token, `/admin/assignments/${type}/${child.id}/assign`, { method: 'POST', body: JSON.stringify({ technician_id: Number(technicianId) }) });
+      await apiRequest(base, token, assignPath, { method: 'POST', body: JSON.stringify({ technician_id: Number(technicianId) }) });
       onAssigned();
     } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)); }
     finally { setBusy(false); }
@@ -58,8 +60,8 @@ export function AssignTechnicianDrawer({ base, token, row, onClose, onAssigned }
   return <div className="mutation-overlay request-assign-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !busy) onClose(); }}>
     <section className="mutation-drawer" role="dialog" aria-modal="true" aria-label="Assigner la demande à un technicien">
       <div className="mutation-head"><div><span className="eyebrow">AFFECTATION MANUELLE</span><h2>Assigner un technicien</h2></div><button type="button" className="icon-button" aria-label="Fermer" onClick={onClose}><X size={19} /></button></div>
-      <div className="request-assign-summary"><span><Wrench size={16} /></span><div><b>{row.Référence || row._id}</b><small>{row.Appareil || 'Demande de service'} · {type === 'ac' ? 'Climatisation' : 'À domicile'}</small></div></div>
-      <p className="request-assign-explanation">Choisissez un technicien éligible. Il recevra une notification et devra accepter ou refuser la demande.</p>
+      <div className="request-assign-summary"><span><Wrench size={16} /></span><div><b>{row.Référence || row._id}</b><small>{row.Appareil || 'Demande de service'} · {type === 'company_sav' ? `SAV · ${request.sav_company?.name || 'Entreprise'}` : type === 'ac' ? 'Climatisation' : 'À domicile'}</small></div></div>
+      <p className="request-assign-explanation">{type === 'company_sav' ? 'Choisissez un technicien lié à cette entreprise. La demande apparaîtra dans son application pour acceptation.' : 'Choisissez un technicien éligible. Il recevra une notification et devra accepter ou refuser la demande.'}</p>
       {loading ? <div className="request-assign-state"><RefreshCw className="spin" size={18} />Chargement des techniciens éligibles…</div> : error && technicians.length === 0 ? <div className="request-detail-error"><AlertTriangle size={17} /><div><b>La liste des techniciens n’a pas pu être chargée</b><p>{error}</p><button type="button" className="button subtle" onClick={() => setRetryKey(value => value + 1)}><RefreshCw size={14} />Réessayer</button></div></div> : technicians.length === 0 ? <div className="request-assign-empty"><AlertTriangle size={18} /><b>Aucun technicien éligible</b><span>Vérifiez les spécialités, la zone et la disponibilité des techniciens.</span></div> : <form onSubmit={submit}>
         <div className="request-tech-list-head"><div><b>Techniciens éligibles</b><span>{technicians.length} profil{technicians.length > 1 ? 's' : ''} · classés par correspondance et activité</span></div></div>
         <label className="request-tech-search"><Search size={15} /><input type="search" placeholder="Rechercher par nom, spécialité ou téléphone" value={search} onChange={event => setSearch(event.target.value)} /></label>

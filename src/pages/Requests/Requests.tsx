@@ -49,7 +49,8 @@ export function Requests(props: ScreenPageProps) {
   function canAssign(row: ApiRow) {
     try {
       const request = row._raw ? JSON.parse(row._raw) as ApiRecord : {};
-      const child = request.ac_request || request.domicile_request;
+      const child = request.sav_company_request || request.ac_request || request.domicile_request;
+      if (request.reparation_type === 'company_sav') return Boolean(child?.id && child.verification_status === 'VERIFIED' && child.assignment_status !== 'accepted');
       return Boolean(child?.id && (!child.technician_id || ['pending', 'rejected'].includes(String(child.assignment_status).toLowerCase())) && !['completed', 'cancelled'].includes(String(child.status).toLowerCase()));
     } catch { return false; }
   }

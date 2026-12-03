@@ -39,3 +39,5 @@
 .company-sav-qr-art { display: grid; place-items: center; width: 166px; height: 166px; border: 1px solid #e9e4f4; border-radius: 13px; background: white; }
 @media (max-width: 600px) { .company-sav-profile-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .company-sav-device-row { grid-template-columns: 36px minmax(0, 1fr) auto 24px; gap: 8px; } .company-sav-device-photo { width: 36px; height: 36px; } .company-sav-photo-action { grid-column: 2; justify-self: start; } }
 @media (max-width: 600px) { .company-sav-qr { grid-template-columns: 1fr; } .company-sav-qr-art { order: -1; } }
+.company-sav-technician-add { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
+.company-sav-technician-add select { flex: 1; min-width: 0; border: 1px solid #dedcec; border-radius: 8px; padding: 10px 12px; background: #fff; color: #2d2a45; }
