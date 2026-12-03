@@ -114,7 +114,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
 
       <DetailSection title="Adresse et disponibilité" icon={<MapPin size={16} />}>
         <div className="request-detail-grid"><DetailValue label="Adresse d’intervention" value={address || child.city || item.city} /><DetailValue label="Wilaya" value={location.wilaya_name || location.province_name || child.province_name || child.province} /><AvailabilitySlots label="Créneau souhaité" value={child.preferred_availability || child.availability} /><AvailabilitySlots label="Créneau confirmé" value={child.confirmed_availability} /><DetailValue label="Lieu de réparation" value={child.repair_location} /></div>
-        {latitude != null && longitude != null ? <a className="request-detail-contact" href={`https://maps.google.com/?q=${latitude},${longitude}`} target="_blank" rel="noreferrer"><MapPin size={14} />Voir la position sur la carte</a> : !!address && <a className="request-detail-contact" href={`https://maps.google.com/?q=${encodeURIComponent(String(address))}`} target="_blank" rel="noreferrer"><MapPin size={14} />Rechercher l’adresse sur la carte</a>}
+        {latitude != null && longitude != null ? <a className="request-detail-contact" href={`https://maps.google.com/?q=${latitude},${longitude}`} target="_blank" rel="noreferrer"><MapPin size={14} />Voir la position sur la carte</a> : !!address && <p className="request-detail-hint">Position GPS non enregistrée pour cette demande.</p>}
       </DetailSection>
 
       <DetailSection title="Prise en charge" icon={<Activity size={16} />}>
