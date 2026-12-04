@@ -44,6 +44,7 @@ const routes: [string, PageName][] = [
   ["settings", "Réglages"],
   ["administrators", "Administrateurs"],
   ["profile", "Mon profil"],
+  ["company-sav", "SAV entreprises"],
 ];
 
 export function AppRouter() {

@@ -5,7 +5,8 @@ export type PageName =
   | 'Prestations' | 'Domaines de diagnostic' | 'Appareils' | 'Forfaits'
   | 'Demandes forfaits' | 'Prix par wilaya' | 'Catégories' | 'Marques'
   | 'Produits' | 'Commandes' | 'Pièces de rechange' | 'Magasins partenaires'
-  | 'Codes promo' | 'Réglages' | 'Administrateurs' | 'Mon profil';
+  | 'Codes promo' | 'Réglages' | 'Administrateurs' | 'Mon profil'
+  | 'SAV entreprises';
 
 export interface NavigationGroup {
   label: string;

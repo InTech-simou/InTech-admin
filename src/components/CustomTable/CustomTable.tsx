@@ -10,6 +10,7 @@ export interface TableColumn {
   label: string;
   status?: boolean;
   pill?: boolean;
+  image?: boolean;
 }
 
 interface CustomTableProps {
@@ -189,7 +190,9 @@ export function CustomTable({
                     const value = row[column.key as keyof ApiRow];
                     return (
                       <td key={column.key}>
-                        {column.status ? (
+                        {column.image ? (
+                          <span className="table-image-cell">{value ? <img src={String(value)} alt={`Logo ${String(row.Entreprise ?? '')}`} /> : <span aria-label="Logo non ajouté">{String(row.Entreprise ?? '?').trim().charAt(0).toUpperCase()}</span>}</span>
+                        ) : column.status ? (
                           <Status>{String(value ?? "—")}</Status>
                         ) : column.pill ? (
                           <span className={`table-service-pill service-${String(value ?? '').toLowerCase().replace(/[^a-z]+/g, '-')}`}>{serviceLabels[String(value)] || String(value ?? '—')}</span>
