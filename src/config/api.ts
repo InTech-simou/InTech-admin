@@ -1,5 +1,6 @@
 import type { ApiRecord, ApiRow, PageName, RequestSummary } from '../types';
 import { deviceLabel, specialtyLabel } from '../lib/labels';
+import { savRequestStatus } from '../lib/savStatus';
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 const TOKEN_KEY = 'intech-admin-session-token';
 
@@ -75,7 +76,7 @@ export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
         Téléphone: first(client.phone_number, item.contact_phone_number),
         Appareil: child.device_product?.name_fr || item.device_product?.name_fr || deviceLabel(first(item.device_type, child.device_model)),
         Type: item.reparation_type === 'company_sav' ? `SAV · ${item.sav_company?.name || 'Entreprise'}` : item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type, child.service_type),
-        Statut: item.reparation_type === 'company_sav' && child.assignment_status === 'accepted' ? 'Technicien assigné' : item.reparation_type === 'company_sav' && child.assignment_status === 'pending' ? 'Réponse attendue' : child.verification_status === 'NEEDS_CLIENT_CALL' ? 'À appeler' : child.verification_status === 'VERIFIED' ? 'Vérifiée' : first(child.status, item.status),
+        Statut: item.reparation_type === 'company_sav' ? savRequestStatus(child) : first(child.status, item.status),
         Technicien: first(child.technician?.user?.first_name && `${child.technician.user.first_name} ${child.technician.user.last_name || ''}`, 'Non assigné'),
         Créée: dateLabel(item.created_at),
         _id: page === 'Assignation' ? (item.request_id || item.service_request_id || item.id) : item.id,

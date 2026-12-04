@@ -12,7 +12,7 @@ const labels: Record<string, string> = {
 const tones: Record<string, string> = {
   'Non assignée': 'amber', 'En attente': 'amber', 'Invitation en attente': 'amber', 'Acceptation attendue': 'amber',
   'Technicien assigné': 'blue', 'En route': 'blue', 'Arrivé': 'blue', Confirmée: 'blue', Expédiée: 'blue',
-  'Diagnostic en cours': 'violet', 'Diagnostic atelier': 'violet', 'Réparation en cours': 'violet', Ongoing: 'violet', 'Finalisation': 'violet',
+  'Diagnostic en cours': 'violet', 'Diagnostic enregistré': 'violet', 'Appareil identifié': 'blue', 'Diagnostic atelier': 'violet', 'Réparation en cours': 'violet', Ongoing: 'violet', 'Finalisation': 'violet',
   'Terminée': 'green', 'Actif': 'green', 'Activé': 'green', 'Acceptée': 'green', 'Livrée': 'green',
   'À configurer': 'amber', 'Recommandé': 'violet', 'Bloqué': 'red', 'Annulée': 'red', 'Proposition refusée': 'red', 'Prix final refusé': 'red', 'Non réparable': 'red', Inactif: 'neutral',
 };

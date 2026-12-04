@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { Activity, ArrowRight2 as ArrowUpRight, Calendar as CalendarClock, TickCircle as CheckCircle2, Danger as CircleAlert, Clock as Clock3, Location as MapPin, Call as Phone, Refresh as RefreshCw, Profile as UserRound, Setting2 as Wrench } from 'iconsax-react';
 import { apiRequest, normalizeApiBase } from '../../../../config/api';
 import { deviceLabel, specialtyLabel } from '../../../../lib/labels';
+import { savRequestStatus } from '../../../../lib/savStatus';
 import type { ApiRecord, RequestSummary } from '../../../../types';
 import { CompanySavVerification } from '../CompanySavVerification';
 import { AssignTechnicianDrawer } from '../AssignTechnicianDrawer';
@@ -51,7 +52,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   const technician = child.technician || {};
   const technicianUser = technician.user || technician;
   const technicianId = technician.id ?? child.technician_id;
-  const currentStatus = item.reparation_type === 'company_sav' && child.diagnostic ? 'Diagnostic enregistré' : item.reparation_type === 'company_sav' && child.assignment_status === 'accepted' ? 'Technicien assigné' : item.reparation_type === 'company_sav' && child.assignment_status === 'pending' ? 'Réponse attendue' : child.verification_status === 'NEEDS_CLIENT_CALL' ? 'À appeler' : child.verification_status === 'VERIFIED' ? 'Vérifiée' : child.status || selected.status || '—';
+  const currentStatus = item.reparation_type === 'company_sav' ? savRequestStatus(child) : child.status || selected.status || '—';
   const canceled = /cancel/i.test(String(currentStatus));
   const closed = canceled || /completed/i.test(String(currentStatus));
   const statusTone = canceled ? 'cancelled' : /completed/i.test(String(currentStatus)) ? 'complete' : /pending|waiting/i.test(String(currentStatus)) ? 'waiting' : 'active';
@@ -62,7 +63,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
     : /waiting confirmation|waiting prestation confirmation/i.test(String(currentStatus)) ? 'La validation du client est attendue avant de poursuivre la réparation.'
     : /waiting for technician to mark it complete/i.test(String(currentStatus)) ? 'Le technicien doit confirmer la fin de l’intervention.'
     : child.assignment_status === 'pending' && technicianId ? 'La demande a été proposée au technicien. Sa réponse est encore attendue.'
-    : item.reparation_type === 'company_sav' && child.diagnostic ? 'Le diagnostic SAV est enregistré. La réparation est la prochaine étape.'
+    : item.reparation_type === 'company_sav' && (child.repair_status === 'DIAGNOSED' || child.diagnostic) ? 'Le diagnostic SAV est enregistré. La réparation est la prochaine étape.'
     : item.reparation_type === 'company_sav' && child.verification_status !== 'VERIFIED' ? 'Appelez le client et vérifiez les informations avant l’assignation.'
     : item.reparation_type === 'company_sav' && child.assignment_status === 'accepted' ? 'Le technicien a accepté cette demande SAV.'
     : item.reparation_type === 'company_sav' ? 'Assignez un technicien lié à cette entreprise.'
@@ -114,7 +115,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
 
       <DetailSection title="Appareil et problème" icon={<Wrench size={16} />}>
         <div className="request-detail-grid"><DetailValue label="Appareil" value={child.device_product?.name_fr || item.device_product?.name_fr || deviceLabel(item.device_type || selected.device)} /><DetailValue label="Modèle" value={child.device_product?.model_number || child.device_model || item.device_model || selected.model} /><DetailValue label="Spécialité" value={item.field ? specialtyLabel(item.field) : null} /><DetailValue label="Type de service" value={child.service_kind === 'repair' ? 'Réparation' : child.service_kind === 'installation' ? 'Installation' : child.service_type === 'flexible' ? 'Flexible' : child.service_type === 'warranty' ? 'Garanti' : child.service_type || serviceNames[item.reparation_type]} /></div>
-        {item.reparation_type === 'company_sav' && child.device_identified_at && <><div className="request-detail-grid"><DetailValue label="Modèle relevé par le technicien" value={child.observed_model_number} /><DetailValue label="Numéro de série relevé" value={child.observed_serial_number} /><DetailValue label="Étape de réparation" value="Appareil identifié" /></div>{child.nameplate_image_path && <div className="request-media-grid"><a href={mediaUrl(base, child.nameplate_image_path)} target="_blank" rel="noreferrer"><img src={mediaUrl(base, child.nameplate_image_path)} alt="Plaque signalétique photographiée par le technicien" loading="lazy" /></a></div>}</>}
+        {item.reparation_type === 'company_sav' && child.device_identified_at && <><div className="request-detail-grid"><DetailValue label="Modèle relevé par le technicien" value={child.observed_model_number} /><DetailValue label="Numéro de série relevé" value={child.observed_serial_number} /><DetailValue label="Étape de réparation" value={currentStatus} /></div>{child.nameplate_image_path && <div className="request-media-grid"><a href={mediaUrl(base, child.nameplate_image_path)} target="_blank" rel="noreferrer"><img src={mediaUrl(base, child.nameplate_image_path)} alt="Plaque signalétique photographiée par le technicien" loading="lazy" /></a></div>}</>}
         {item.reparation_type === 'company_sav' && child.diagnostic && <><div className="request-detail-grid"><DetailValue label="Types de panne" value={child.diagnostic.domains?.map((entry: { fr: string }) => entry.fr).join(', ')} /><DetailValue label="Vérifications" value={child.diagnostic.issues?.map((entry: { fr: string }) => entry.fr).join(', ')} /><DetailValue label="Observations du technicien" value={child.diagnostic.notes} /></div>{!!child.diagnostic.photos?.length && <div className="request-media-grid">{child.diagnostic.photos.map((path: string) => <a key={path} href={mediaUrl(base, path)} target="_blank" rel="noreferrer"><img src={mediaUrl(base, path)} alt="Photo du diagnostic SAV" loading="lazy" /></a>)}</div>}</>}
         {problems.length > 0 && <div className="request-problem-tags">{problems.map(problem => <span key={problem}>{problem.replaceAll('_', ' ')}</span>)}</div>}
         {media.length > 0 && <div className="request-media-grid">{media.map((entry, index) => { const raw = typeof entry === 'string' ? entry : (entry as ApiRecord)?.url || (entry as ApiRecord)?.original_url || (entry as ApiRecord)?.image_url || (entry as ApiRecord)?.path; const src = mediaUrl(base, raw); return src ? <a href={src} target="_blank" rel="noreferrer" key={`${src}-${index}`}><img src={src} alt={`Photo du dossier ${index + 1}`} loading="lazy" /></a> : null; })}</div>}
