@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Activity, ArrowRight2 as ArrowUpRight, Calendar as CalendarClock, TickCircle as CheckCircle2, Danger as CircleAlert, Clock as Clock3, Location as MapPin, Call as Phone, Refresh as RefreshCw, Profile as UserRound, Setting2 as Wrench } from 'iconsax-react';
-import { apiRequest, normalizeApiBase } from '../../../../config/api';
+import { API_BASE_URL, apiRequest, normalizeApiBase } from '../../../../config/api';
 import { deviceLabel, specialtyLabel } from '../../../../lib/labels';
 import { savRequestStatus } from '../../../../lib/savStatus';
 import type { ApiRecord, RequestSummary } from '../../../../types';
@@ -15,7 +15,7 @@ const dateLabel = (value: unknown) => { if (!value) return '—'; const date = n
 const amountLabel = (value: unknown) => value == null || value === '' ? null : `${Number(value).toLocaleString('fr-DZ')} DA`;
 const fullName = (record: ApiRecord | undefined) => [record?.first_name, record?.last_name].filter(Boolean).join(' ');
 const listify = (value: unknown): unknown[] => { if (Array.isArray(value)) return value; if (typeof value === 'string' && value.trim()) { try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : [value]; } catch { return [value]; } } return []; };
-const mediaUrl = (base: string, value: unknown) => { if (!value) return ''; const raw = String(value); if (/^https?:\/\//i.test(raw)) return raw; const path = raw.startsWith('/storage/') ? raw : `/storage/${raw.replace(/^\/?storage\//, '').replace(/^\//, '')}`; try { return new URL(path, `${normalizeApiBase(base)}/`).toString(); } catch { return raw; } };
+const mediaUrl = (base: string, value: unknown) => { if (!value) return ''; const raw = String(value); if (/^https?:\/\//i.test(raw)) return raw; const path = raw.startsWith('/storage/') ? raw : `/storage/${raw.replace(/^\/?storage\//, '').replace(/^\//, '')}`; const apiOrigin = normalizeApiBase(base || API_BASE_URL); try { return new URL(path, `${apiOrigin}/`).toString(); } catch { return ''; } };
 
 function DetailSection({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
   return <section className="request-detail-section"><div className="request-detail-section-head"><span>{icon}</span><h3>{title}</h3></div>{children}</section>;
