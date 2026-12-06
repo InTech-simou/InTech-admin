@@ -72,7 +72,7 @@ export function DashboardLayout() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   useEffect(() => {
-    if (!session) { setUnreadCount(0); return; }
+    if (!session || session.user.admin_role === 'sav_company') { setUnreadCount(0); return; }
     let active = true;
     let initialized = false;
     let inFlight = false;
@@ -204,9 +204,9 @@ export function DashboardLayout() {
             <b>
               intech<span className="brand-period">.</span>
             </b>{" "}
-            Espace d’administration
+            {sessionUser.admin_role === 'sav_company' ? 'Espace entreprise' : 'Espace d’administration'}
           </span>
-          <span>API InTech · mode lecture</span>
+          <span>{sessionUser.admin_role === 'sav_company' ? 'Powered by INTECH' : 'API InTech · mode lecture'}</span>
         </footer>
       </div>
       {selected && (
@@ -242,6 +242,7 @@ export function DashboardLayout() {
               id={selected.apiId}
               selected={selected}
               canAssign={hasPermission(sessionUser, "assignments")}
+              readOnly={sessionUser.admin_role === 'sav_company'}
               onGoAssign={() => go("Assignation")}
             />
           </section>

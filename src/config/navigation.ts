@@ -8,7 +8,7 @@ import {
 import type { NavigationGroup, PageName } from '../types';
 
 export const navGroups: NavigationGroup[] = [
-  { label: 'ACTIVITÉ', items: [['Vue d’ensemble', LayoutDashboard], ['Demandes', ClipboardList], ['Techniciens', Wrench], ['Clients', Users], ['Assignation', ArrowDownUp], ['SAV entreprises', Store]] },
+  { label: 'ACTIVITÉ', items: [['Demandes SAV', ClipboardList], ['Vue d’ensemble', LayoutDashboard], ['Demandes', ClipboardList], ['Techniciens', Wrench], ['Clients', Users], ['Assignation', ArrowDownUp], ['SAV entreprises', Store]] },
   { label: 'CONFIGURATION', items: [['Prestations', BriefcaseBusiness], ['Domaines de diagnostic', Activity], ['Appareils', Laptop], ['Forfaits', Coins], ['Demandes forfaits', CreditCard], ['Prix par wilaya', MapPin]] },
   { label: 'BOUTIQUE', items: [['Catégories', Boxes], ['Marques', BadgeCheck], ['Produits', Package], ['Commandes', ShoppingBag], ['Pièces de rechange', Store], ['Magasins partenaires', Store], ['Codes promo', Tag]] },
 ];
@@ -36,6 +36,7 @@ export const pageRoutes: Record<PageName, string> = {
   Administrateurs: '/administrators',
   'Mon profil': '/profile',
   'SAV entreprises': '/company-sav',
+  'Demandes SAV': '/company-requests',
 };
 export const pagePermission: Partial<Record<PageName, string>> = {
   Demandes: 'requests', 'Vue d’ensemble': 'requests', Assignation: 'assignments', Clients: 'clients', Techniciens: 'technicians',
@@ -44,6 +45,7 @@ export const pagePermission: Partial<Record<PageName, string>> = {
   'Codes promo': 'promo_codes', 'Pièces de rechange': 'prestation_options', 'Magasins partenaires': 'spare_parts_shops',
   Catégories: 'shop', Marques: 'shop', Produits: 'shop', Commandes: 'shop', Réglages: 'settings', Administrateurs: 'super_admin',
   'SAV entreprises': 'super_admin',
+  'Demandes SAV': 'company_portal',
 };
 export const pageDescriptions: Record<string, string> = {
   Demandes: 'Consultez les demandes de réparation et leur avancement.',
@@ -59,4 +61,5 @@ export const pageDescriptions: Record<string, string> = {
   Réglages: 'Paramétrez les règles de gestion du service.',
   'Mon profil': 'Consultez les informations de votre compte et vos accès.',
   'SAV entreprises': 'Gérez la couverture SAV des appareils placés dans les magasins.',
+  'Demandes SAV': 'Suivez les réparations des appareils couverts par votre entreprise.',
 };

@@ -6,7 +6,7 @@ export type PageName =
   | 'Demandes forfaits' | 'Prix par wilaya' | 'Catégories' | 'Marques'
   | 'Produits' | 'Commandes' | 'Pièces de rechange' | 'Magasins partenaires'
   | 'Codes promo' | 'Réglages' | 'Administrateurs' | 'Mon profil'
-  | 'SAV entreprises';
+  | 'SAV entreprises' | 'Demandes SAV';
 
 export interface NavigationGroup {
   label: string;
@@ -21,6 +21,7 @@ export interface AdminUser {
   phone_number?: string;
   admin_role?: string;
   admin_permissions?: string[];
+  sav_company?: { id: number; name: string; logo_url?: string | null } | null;
 }
 
 export interface ApiSession {

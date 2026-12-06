@@ -8,7 +8,7 @@ import { CompanySavVerification } from '../CompanySavVerification';
 import { AssignTechnicianDrawer } from '../AssignTechnicianDrawer';
 import { AvailabilitySlots } from '../AvailabilitySlots';
 
-interface RequestDetailsProps { base: string; token: string; id: string | number | undefined; selected: RequestSummary; canAssign: boolean; onGoAssign: () => void }
+interface RequestDetailsProps { base: string; token: string; id: string | number | undefined; selected: RequestSummary; canAssign: boolean; onGoAssign: () => void; readOnly?: boolean }
 const statusNames: Record<string, string> = { Pending: 'En attente', 'Technician Assigned': 'Technicien assigné', 'On Way': 'En route', Arrived: 'Technicien arrivé', 'Diagnostic Report': 'Diagnostic en cours', 'Waiting Confirmation': 'Validation client attendue', 'Offer Rejected': 'Proposition refusée', 'Waiting Start Reparation': 'Réparation à démarrer', 'Waiting Location Confirmation': 'Confirmation du lieu attendue', 'Waiting Prestation Confirmation': 'Validation du prix attendue', 'Final Price Rejected': 'Prix final refusé', 'Waiting for technician to mark it complete': 'Finalisation technicien', Completed: 'Terminée', Cancelled: 'Annulée', 'Under Diagnostic': 'Diagnostic atelier', 'Waiting Client Confirmation': 'Validation client attendue', Ongoing: 'Réparation en cours', 'Waiting Acceptance': 'Acceptation attendue', Accepted: 'Acceptée', 'In Repair': 'Réparation en cours', 'Ready For Pickup': 'Prête à récupérer', 'Not Repairable': 'Non réparable' };
 const serviceNames: Record<string, string> = { domicile: 'Réparation à domicile', ac: 'Climatisation', workshop: 'Atelier', warranty: 'Garantie', company_sav: 'SAV entreprise' };
 const dateLabel = (value: unknown) => { if (!value) return '—'; const date = new Date(String(value)); return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('fr-DZ', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Algiers' }); };
@@ -25,7 +25,7 @@ function DetailValue({ label, value }: { label: string; value: unknown }) {
   return <div className="request-detail-value"><span>{label}</span><b style={{ whiteSpace: 'pre-line' }}>{String(value)}</b></div>;
 }
 
-export function RequestDetails({ base, token, id, selected, canAssign, onGoAssign }: RequestDetailsProps) {
+export function RequestDetails({ base, token, id, selected, canAssign, onGoAssign, readOnly = false }: RequestDetailsProps) {
   const [request, setRequest] = useState<ApiRecord | null>(null);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
@@ -42,9 +42,9 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   useEffect(() => {
     let alive = true; setError('');
     if (!id) { setError('La référence API de cette demande est indisponible.'); return () => { alive = false; }; }
-    apiRequest<ApiRecord>(base, token, `/admin/requests/${id}`).then(result => { if (alive) setRequest(result.request || result); }).catch(cause => { if (alive) setError(cause instanceof Error ? cause.message : String(cause)); });
+    apiRequest<ApiRecord>(base, token, readOnly ? `/admin/company-portal/requests/${id}` : `/admin/requests/${id}`).then(result => { if (alive) setRequest(result.request || result); }).catch(cause => { if (alive) setError(cause instanceof Error ? cause.message : String(cause)); });
     return () => { alive = false; };
-  }, [base, token, id, reloadKey]);
+  }, [base, token, id, reloadKey, readOnly]);
 
   const item = request || {};
   const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item.sav_company_request || {};
@@ -108,7 +108,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
         {!closed && canAssign && item.reparation_type !== 'company_sav' && <button className="button primary" onClick={onGoAssign}><Wrench size={15} />{technicianId ? 'Voir l’assignation' : 'Ouvrir l’assignation'}<ArrowUpRight size={14} /></button>}
       </div>
 
-      {item.reparation_type === 'company_sav' && <CompanySavVerification base={base} token={token} request={item} onVerified={reload} />}
+      {item.reparation_type === 'company_sav' && !readOnly && <CompanySavVerification base={base} token={token} request={item} onVerified={reload} />}
       {assignSav && <AssignTechnicianDrawer base={base} token={token} row={{ _raw: JSON.stringify(item), Référence: item.reference_code || item.id, Appareil: child.device_product?.name_fr || 'Appareil SAV' }} onClose={() => setAssignSav(false)} onAssigned={() => { setAssignSav(false); reload(); }} />}
 
       <DetailSection title="Client et contact" icon={<UserRound size={16} />}>

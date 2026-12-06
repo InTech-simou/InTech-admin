@@ -38,6 +38,7 @@ export async function apiRequest<T = ApiRecord>(base: string, token: string | nu
 }
 
 export const endpointForPage: Partial<Record<PageName, [string, string | null]>> = {
+  'Demandes SAV': ['/admin/company-portal/requests?per_page=100', 'requests'],
   Demandes: ['/admin/requests?per_page=100', 'requests'],
   Assignation: ['/admin/assignments/unassigned?per_page=100', 'requests'],
   Clients: ['/admin/clients?per_page=100', 'clients'],
@@ -83,6 +84,7 @@ function prestationDeviceSummary(item: ApiRecord): string {
 export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
   if (!item || typeof item !== 'object') return { ID: String(item ?? '—') };
   switch (page) {
+    case 'Demandes SAV':
     case 'Demandes':
     case 'Assignation': {
       const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item.sav_company_request || item;
