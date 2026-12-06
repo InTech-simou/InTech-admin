@@ -6,6 +6,8 @@ import { Categories } from '../../pages/Categories';
 import { Clients } from '../../pages/Clients';
 import { CompanySav } from '../../pages/CompanySav';
 import { CompanyRequests } from '../../pages/CompanyRequests';
+import { CompanyHome } from '../../pages/CompanyHome';
+import { CompanyCatalog } from '../../pages/CompanyCatalog';
 import { Devices } from '../../pages/Devices';
 import { DiagnosticDomains } from '../../pages/DiagnosticDomains';
 import { Orders } from '../../pages/Orders';
@@ -37,6 +39,8 @@ export function ScreenRoute({ page }: { page: PageName }) {
     case 'Clients': return <Clients {...props} />;
     case 'SAV entreprises': return <CompanySav {...props} />;
     case 'Demandes SAV': return <CompanyRequests {...props} />;
+    case 'Accueil entreprise': return <CompanyHome {...props} />;
+    case 'Appareils SAV': case 'Techniciens SAV': case 'Pièces SAV': return <CompanyCatalog {...props} page={page} />;
     case 'Techniciens': return <Technicians {...props} />;
     case 'Prestations': return <Prestations {...props} />;
     case 'Domaines de diagnostic': return <DiagnosticDomains {...props} />;

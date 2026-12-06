@@ -135,7 +135,7 @@ export function DashboardLayout() {
         <Topbar
           user={sessionUser}
           onMenu={() => setMobileNav(true)}
-          onHome={() => go('Vue d’ensemble')}
+          onHome={() => go(sessionUser.admin_role === 'sav_company' ? 'Accueil entreprise' : 'Vue d’ensemble')}
           onNotifications={() => setNotificationsOpen((open) => !open)}
           unreadCount={unreadCount}
           onLogout={() => {

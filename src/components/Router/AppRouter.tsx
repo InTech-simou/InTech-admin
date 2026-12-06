@@ -47,6 +47,10 @@ const routes: [string, PageName][] = [
   ["profile", "Mon profil"],
   ["company-sav", "SAV entreprises"],
   ["company-requests", "Demandes SAV"],
+  ["company-home", "Accueil entreprise"],
+  ["company-devices", "Appareils SAV"],
+  ["company-technicians", "Techniciens SAV"],
+  ["company-parts", "Pièces SAV"],
 ];
 
 export function AppRouter() {

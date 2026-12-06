@@ -8,7 +8,8 @@ import {
 import type { NavigationGroup, PageName } from '../types';
 
 export const navGroups: NavigationGroup[] = [
-  { label: 'ACTIVITÉ', items: [['Demandes SAV', ClipboardList], ['Vue d’ensemble', LayoutDashboard], ['Demandes', ClipboardList], ['Techniciens', Wrench], ['Clients', Users], ['Assignation', ArrowDownUp], ['SAV entreprises', Store]] },
+  { label: 'ESPACE ENTREPRISE', items: [['Accueil entreprise', LayoutDashboard], ['Demandes SAV', ClipboardList], ['Appareils SAV', Laptop], ['Techniciens SAV', Wrench], ['Pièces SAV', Package]] },
+  { label: 'ACTIVITÉ', items: [['Vue d’ensemble', LayoutDashboard], ['Demandes', ClipboardList], ['Techniciens', Wrench], ['Clients', Users], ['Assignation', ArrowDownUp], ['SAV entreprises', Store]] },
   { label: 'CONFIGURATION', items: [['Prestations', BriefcaseBusiness], ['Domaines de diagnostic', Activity], ['Appareils', Laptop], ['Forfaits', Coins], ['Demandes forfaits', CreditCard], ['Prix par wilaya', MapPin]] },
   { label: 'BOUTIQUE', items: [['Catégories', Boxes], ['Marques', BadgeCheck], ['Produits', Package], ['Commandes', ShoppingBag], ['Pièces de rechange', Store], ['Magasins partenaires', Store], ['Codes promo', Tag]] },
 ];
@@ -37,6 +38,10 @@ export const pageRoutes: Record<PageName, string> = {
   'Mon profil': '/profile',
   'SAV entreprises': '/company-sav',
   'Demandes SAV': '/company-requests',
+  'Accueil entreprise': '/company-home',
+  'Appareils SAV': '/company-devices',
+  'Techniciens SAV': '/company-technicians',
+  'Pièces SAV': '/company-parts',
 };
 export const pagePermission: Partial<Record<PageName, string>> = {
   Demandes: 'requests', 'Vue d’ensemble': 'requests', Assignation: 'assignments', Clients: 'clients', Techniciens: 'technicians',
@@ -46,6 +51,7 @@ export const pagePermission: Partial<Record<PageName, string>> = {
   Catégories: 'shop', Marques: 'shop', Produits: 'shop', Commandes: 'shop', Réglages: 'settings', Administrateurs: 'super_admin',
   'SAV entreprises': 'super_admin',
   'Demandes SAV': 'company_portal',
+  'Accueil entreprise': 'company_portal', 'Appareils SAV': 'company_portal', 'Techniciens SAV': 'company_portal', 'Pièces SAV': 'company_portal',
 };
 export const pageDescriptions: Record<string, string> = {
   Demandes: 'Consultez les demandes de réparation et leur avancement.',
@@ -62,4 +68,7 @@ export const pageDescriptions: Record<string, string> = {
   'Mon profil': 'Consultez les informations de votre compte et vos accès.',
   'SAV entreprises': 'Gérez la couverture SAV des appareils placés dans les magasins.',
   'Demandes SAV': 'Suivez les réparations des appareils couverts par votre entreprise.',
+  'Appareils SAV': 'Consultez les appareils pris en charge dans votre convention SAV.',
+  'Techniciens SAV': 'Consultez les techniciens liés à votre entreprise.',
+  'Pièces SAV': 'Consultez les pièces compatibles avec vos appareils.',
 };

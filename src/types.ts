@@ -6,7 +6,7 @@ export type PageName =
   | 'Demandes forfaits' | 'Prix par wilaya' | 'Catégories' | 'Marques'
   | 'Produits' | 'Commandes' | 'Pièces de rechange' | 'Magasins partenaires'
   | 'Codes promo' | 'Réglages' | 'Administrateurs' | 'Mon profil'
-  | 'SAV entreprises' | 'Demandes SAV';
+  | 'SAV entreprises' | 'Demandes SAV' | 'Accueil entreprise' | 'Appareils SAV' | 'Techniciens SAV' | 'Pièces SAV';
 
 export interface NavigationGroup {
   label: string;

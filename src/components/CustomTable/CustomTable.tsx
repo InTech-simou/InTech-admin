@@ -169,7 +169,7 @@ export function CustomTable({
                 {columns.map((column) => (
                   <th key={column.key}>{column.label}</th>
                 ))}
-                {(onEdit || onDelete || rowActions) && <th className="table-row-actions-heading">ACTIONS</th>}
+                {(onSelect || onEdit || onDelete || rowActions) && <th className="table-row-actions-heading">ACTIONS</th>}
               </tr>
             </thead>
             <tbody>
