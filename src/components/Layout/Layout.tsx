@@ -161,9 +161,9 @@ export function DashboardLayout() {
           <div className="page-heading">
             <div>
               <h1>
-                {page === "Vue d’ensemble" ? "Tableau de bord" : page}
+                {page === "Vue d’ensemble" || page === "Accueil entreprise" ? "Tableau de bord" : page}
               </h1>
-              {page !== "Vue d’ensemble" && <p>
+              {page !== "Vue d’ensemble" && page !== "Accueil entreprise" && <p>
                 {pageDescriptions[page] || "Suivez et gérez cette partie de votre service InTech."}
               </p>}
             </div>
