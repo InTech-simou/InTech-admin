@@ -1,11 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Warning2 as AlertTriangle, Refresh as LoaderCircle, Save2 as Save, CloseCircle as X } from 'iconsax-react';
 import { TechnicianCapabilitiesPicker } from '../TechnicianCapabilitiesPicker';
+import { TechnicianLocationPicker } from '../TechnicianLocationPicker';
 
 export interface MutationField {
   name: string;
   label: string;
-  type?: 'text' | 'number' | 'password' | 'textarea' | 'select' | 'multi-select' | 'checkbox' | 'date' | 'lines' | 'id-list' | 'file' | 'technician-capabilities';
+  type?: 'text' | 'number' | 'password' | 'textarea' | 'select' | 'multi-select' | 'checkbox' | 'date' | 'lines' | 'id-list' | 'file' | 'technician-capabilities' | 'technician-location';
   required?: boolean;
   defaultValue?: unknown;
   placeholder?: string;
@@ -38,6 +39,11 @@ export function MutationDrawer({ title, mode, fields, initialValues, busy, error
       setValidationError('Choisissez au moins un domaine.');
       return;
     }
+    if (fields.some(field => field.type === 'technician-location') && values.technician_type !== 'workshop'
+      && (values.latitude == null || values.longitude == null)) {
+      setValidationError('Choisissez la position du technicien sur la carte.');
+      return;
+    }
     setValidationError('');
     onSubmit(values);
   }
@@ -58,6 +64,7 @@ export function MutationDrawer({ title, mode, fields, initialValues, busy, error
               const value = values[field.name];
               const update = (next: unknown) => setValues(current => ({ ...current, [field.name]: next }));
               if (field.type === 'technician-capabilities') return <TechnicianCapabilitiesPicker key={field.name} fields={Array.isArray(values.fields) ? values.fields.map(String) : []} devices={Array.isArray(values.devices) ? values.devices.map(String) : []} onChange={(nextFields, nextDevices) => { setValues(current => ({ ...current, fields: nextFields, devices: nextDevices })); setValidationError(''); }} />;
+              if (field.type === 'technician-location') return values.technician_type === 'workshop' ? null : <TechnicianLocationPicker key={field.name} latitude={typeof values.latitude === 'number' ? values.latitude : null} longitude={typeof values.longitude === 'number' ? values.longitude : null} onChange={(latitude, longitude) => { setValues(current => ({ ...current, latitude, longitude })); setValidationError(''); }} />;
               if (field.type === 'checkbox') return <label className="mutation-checkbox" key={field.name}><input type="checkbox" checked={Boolean(value)} onChange={event => update(event.target.checked)} /><span>{field.label}</span></label>;
               if (field.type === 'textarea' || field.type === 'lines' || field.type === 'id-list') return <label className="mutation-field" key={field.name}><span>{field.label}{field.required && <i> *</i>}</span><textarea required={mode === 'create' && field.required} rows={field.type === 'textarea' ? 3 : 2} placeholder={field.placeholder} value={String(value ?? '')} onChange={event => update(event.target.value)} />{field.help && <small>{field.help}</small>}</label>;
               if (field.type === 'file') return <label className="mutation-field" key={field.name}><span>{field.label}</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={event => update(event.target.files?.[0] || null)} />{field.help && <small>{field.help}</small>}</label>;
