@@ -1,5 +1,6 @@
 import type { ApiRecord, ApiRow, PageName, RequestSummary } from '../types';
 import { deviceLabel, specialtyLabel } from '../lib/labels';
+import { savRequestStatus } from '../lib/savStatus';
 import { deviceGroupFor } from './deviceGroups';
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 const TOKEN_KEY = 'intech-admin-session-token';
@@ -84,16 +85,16 @@ export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
   switch (page) {
     case 'Demandes':
     case 'Assignation': {
-      const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item;
+      const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item.sav_company_request || item;
       const client = item.user || {};
       const clientName = [client.first_name, client.last_name].filter(Boolean).join(' ');
       return {
         Référence: first(item.reference_code, item.id),
         Client: first(clientName, item.contact_name),
         Téléphone: first(client.phone_number, item.contact_phone_number),
-        Appareil: item.device_product?.name_fr || deviceLabel(first(item.device_type, child.device_model)),
-        Type: item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type, child.service_type),
-        Statut: first(child.status, item.status),
+        Appareil: child.device_product?.name_fr || item.device_product?.name_fr || deviceLabel(first(item.device_type, child.device_model)),
+        Type: item.reparation_type === 'company_sav' ? `SAV · ${item.sav_company?.name || 'Entreprise'}` : item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type, child.service_type),
+        Statut: item.reparation_type === 'company_sav' ? savRequestStatus(child) : first(child.status, item.status),
         Technicien: first(child.technician?.user?.first_name && `${child.technician.user.first_name} ${child.technician.user.last_name || ''}`, 'Non assigné'),
         Créée: dateLabel(item.created_at),
         _id: page === 'Assignation' ? (item.request_id || item.service_request_id || item.id) : item.id,
@@ -103,7 +104,7 @@ export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
     case 'Clients':
       return { Client: [item.first_name, item.last_name].filter(Boolean).join(' ') || '—', Référence: first(item.reference_code, item.id), Téléphone: first(item.phone_number), Email: first(item.email), Demandes: item.requests_count ?? item.service_requests_count ?? '—', Statut: item.is_blocked ? 'Bloqué' : first(item.account_status, 'Actif'), Inscrit: dateLabel(item.created_at), _id: item.id };
     case 'Techniciens':
-      return { Technicien: [item.user?.first_name, item.user?.last_name].filter(Boolean).join(' ') || '—', Téléphone: first(item.user?.phone_number, item.phone_number), Email: first(item.user?.email, item.email), Type: first(item.technician_type), Spécialités: Array.isArray(item.fields) ? item.fields.map(specialtyLabel).join(', ') : specialtyLabel(first(item.fields)), Statut: item.is_blocked ? 'Bloqué' : first(item.status), Disponible: item.disponible ? 'Oui' : 'Non', Note: item.avg_rating ?? '—', _id: item.id };
+      return { Technicien: [item.user?.first_name, item.user?.last_name].filter(Boolean).join(' ') || '—', Téléphone: first(item.user?.phone_number, item.phone_number), Email: first(item.user?.email, item.email), Type: first(item.technician_type), Entreprise: Array.isArray(item.sav_companies) && item.sav_companies.length ? item.sav_companies.map((company: { name: string }) => company.name).join(', ') : first(item.sav_company?.name, '—'), Spécialités: Array.isArray(item.fields) ? item.fields.map(specialtyLabel).join(', ') : specialtyLabel(first(item.fields)), Statut: item.is_blocked ? 'Bloqué' : first(item.status), Disponible: item.disponible ? 'Oui' : 'Non', Note: item.avg_rating ?? '—', _id: item.id, _savCompanyId: item.sav_company_id ?? undefined };
     case 'Forfaits':
       return { Forfait: first(item.name_fr, item.name), Prix: money(item.price), Points: item.points_granted ?? '—', "Mise en avant": item.is_featured ? 'Oui' : 'Non', Statut: item.is_active ? 'Actif' : 'Inactif', _id: item.id };
     case 'Demandes forfaits':

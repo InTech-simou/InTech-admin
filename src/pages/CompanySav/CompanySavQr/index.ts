@@ -1,0 +1,1 @@
+export { CompanySavQr } from './CompanySavQr';

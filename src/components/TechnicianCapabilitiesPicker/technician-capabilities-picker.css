@@ -1,0 +1,20 @@
+.technician-capabilities { display: grid; grid-column: 1 / -1; gap: 24px; }
+.technician-capabilities-section { min-width: 0; margin: 0; padding: 0; border: 0; }
+.technician-capabilities-section legend { margin-bottom: 5px; color: #342c49; font-size: 13px; font-weight: 700; }
+.technician-capabilities-section legend i { color: #7459dc; font-style: normal; }
+.technician-capabilities-section p { margin: 0 0 12px; color: #817b8d; font-size: 12px; }
+.technician-domain-grid, .technician-device-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.technician-domain-card, .technician-device-card { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 10px; border: 1px solid #e9e5f1; border-radius: 10px; background: #fff; color: #7459dc; text-align: left; cursor: pointer; }
+.technician-domain-card.is-selected, .technician-device-card.is-selected { border-color: #7459dc; background: #f3efff; }
+.technician-domain-card img { width: 34px; height: 34px; object-fit: contain; }
+.technician-device-card img { width: 44px; height: 44px; object-fit: contain; }
+.technician-domain-card span, .technician-device-card span { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.technician-domain-card strong, .technician-device-card strong { color: #302a40; font-size: 12px; }
+.technician-domain-card small, .technician-device-card small { color: #827c8e; font-size: 11px; line-height: 1.35; }
+.technician-device-tabs { display: flex; gap: 7px; margin-bottom: 11px; overflow-x: auto; padding-bottom: 4px; }
+.technician-device-tabs button { flex: none; padding: 7px 12px; border: 1px solid #e8e4f0; border-radius: 20px; background: #fff; color: #615b6d; font-size: 11px; cursor: pointer; }
+.technician-device-tabs button.is-active { border-color: #7459dc; background: #7459dc; color: #fff; }
+.technician-device-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; color: #615b6d; font-size: 11px; }
+.technician-device-toolbar button { padding: 0; border: 0; background: none; color: #7054d8; font: inherit; font-weight: 700; cursor: pointer; }
+.technician-domain-card:focus-visible, .technician-device-card:focus-visible, .technician-device-tabs button:focus-visible, .technician-device-toolbar button:focus-visible { outline: 2px solid #7459dc; outline-offset: 2px; }
+@media (max-width: 640px) { .technician-domain-grid, .technician-device-grid { grid-template-columns: 1fr; } }

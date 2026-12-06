@@ -44,6 +44,18 @@ function payloadFor(values: Record<string, unknown>, fields: MutationField[]): A
   const payload: ApiRecord = {};
   for (const field of fields) {
     const value = values[field.name];
+    if (field.type === 'technician-capabilities') {
+      payload.fields = Array.isArray(values.fields) ? values.fields.map(String) : [];
+      payload.devices = Array.isArray(values.devices) ? values.devices.map(String) : [];
+      continue;
+    }
+    if (field.type === 'technician-location') {
+      if (values.latitude != null && values.longitude != null) {
+        payload.latitude = Number(values.latitude);
+        payload.longitude = Number(values.longitude);
+      }
+      continue;
+    }
     if (field.type === 'file') {
       if (typeof File !== 'undefined' && value instanceof File) payload[field.name] = value;
       continue;

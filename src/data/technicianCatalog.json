@@ -1,0 +1,536 @@
+[
+  {
+    "id": "refrigeration",
+    "name": "Réfrigération",
+    "description": "Réfrigérateur · Congélateur · Vitrine réfrigérée",
+    "icon": "/technician-catalog/domain-refrigeration.png",
+    "groups": [
+      {
+        "id": "refrigeration",
+        "name": "Réfrigération",
+        "devices": [
+          {
+            "id": "one-door",
+            "name": "Une porte",
+            "description": "Une seule porte",
+            "image": "/technician-catalog/device-one-door.png"
+          },
+          {
+            "id": "two-doors",
+            "name": "Deux portes",
+            "description": "Combiné réfrigérateur-congélateur",
+            "image": "/technician-catalog/device-two-doors.png"
+          },
+          {
+            "id": "side-by-side",
+            "name": "Côte à côte",
+            "description": "Portes côte à côte, grand volume",
+            "image": "/technician-catalog/device-side-by-side.png"
+          },
+          {
+            "id": "no-frost",
+            "name": "No Frost",
+            "description": "Système anti-givre automatique",
+            "image": "/technician-catalog/device-no-frost.png"
+          },
+          {
+            "id": "inverter",
+            "name": "Inverter",
+            "description": "Compresseur à vitesse variable",
+            "image": "/technician-catalog/device-inverter.png"
+          }
+        ]
+      },
+      {
+        "id": "freezer",
+        "name": "Congélateur",
+        "devices": [
+          {
+            "id": "chest-freezer",
+            "name": "Coffre",
+            "description": "Congélateur horizontal",
+            "image": "/technician-catalog/device-chest-freezer.png"
+          },
+          {
+            "id": "upright-freezer",
+            "name": "Armoire",
+            "description": "Congélateur vertical",
+            "image": "/technician-catalog/device-upright-freezer.png"
+          }
+        ]
+      },
+      {
+        "id": "display-fridge",
+        "name": "Vitrine réfrigé",
+        "devices": [
+          {
+            "id": "vertical-display",
+            "name": "Verticale",
+            "description": "Présentation en hauteur",
+            "image": "/technician-catalog/device-vertical-display.png"
+          },
+          {
+            "id": "horizontal-display",
+            "name": "Horizontale",
+            "description": "Présentation comptoir",
+            "image": "/technician-catalog/device-horizontal-display.png"
+          },
+          {
+            "id": "glass-front-display",
+            "name": "Façade verre",
+            "description": "Visibilité maximale",
+            "image": "/technician-catalog/device-glass-front-display.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "washing_machines",
+    "name": "Lavage",
+    "description": "Machine à laver · Sèche-linge · Lave-vaisselle",
+    "icon": "/technician-catalog/domain-washing_machines.png",
+    "groups": [
+      {
+        "id": "washing-machine",
+        "name": "Machine à laver",
+        "devices": [
+          {
+            "id": "front-load",
+            "name": "Auto. Frontale",
+            "description": "Chargement par la façade",
+            "image": "/technician-catalog/device-front-load.png"
+          },
+          {
+            "id": "top-load",
+            "name": "Auto. Top",
+            "description": "Chargement par le haut",
+            "image": "/technician-catalog/device-top-load.png"
+          },
+          {
+            "id": "semi-auto",
+            "name": "Semi-auto",
+            "description": "Lavage et essorage séparés",
+            "image": "/technician-catalog/device-semi-auto.png"
+          }
+        ]
+      },
+      {
+        "id": "dryer",
+        "name": "Sèche-linge",
+        "devices": [
+          {
+            "id": "condenser-dryer",
+            "name": "Condensation",
+            "description": "Évacuation par condensation",
+            "image": "/technician-catalog/device-condenser-dryer.png"
+          },
+          {
+            "id": "heat-pump-dryer",
+            "name": "Pompe à chaleur",
+            "description": "Économe en énergie",
+            "image": "/technician-catalog/device-heat-pump-dryer.png"
+          }
+        ]
+      },
+      {
+        "id": "dishwasher",
+        "name": "Lave-vaisselle",
+        "devices": [
+          {
+            "id": "built-in-dishwasher",
+            "name": "Built-in",
+            "description": "Encastré dans la cuisine",
+            "image": "/technician-catalog/device-built-in-dishwasher.png"
+          },
+          {
+            "id": "portable-dishwasher",
+            "name": "Portable",
+            "description": "Pose libre, déplaçable",
+            "image": "/technician-catalog/device-portable-dishwasher.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac_installation",
+    "name": "Climatisation et ventilation",
+    "description": "Climatiseurs · Ventilateurs · Extracteurs",
+    "icon": "/technician-catalog/domain-ac_installation.png",
+    "groups": [
+      {
+        "id": "air-conditioner",
+        "name": "Climatiseur",
+        "devices": [
+          {
+            "id": "split-ac",
+            "name": "Split (ON/OFF - Inverter)",
+            "description": "Mural - Haute efficacité, plusieurs capacités",
+            "image": "/technician-catalog/device-split-ac.png"
+          },
+          {
+            "id": "window-ac",
+            "name": "Window",
+            "description": "Mural - Installation facile, idéal petites pièces",
+            "image": "/technician-catalog/device-window-ac.png"
+          },
+          {
+            "id": "central-ac",
+            "name": "Central (VRV / VRF)",
+            "description": "Systèmes centralisés pour grands espaces",
+            "image": "/technician-catalog/device-central-ac.png"
+          },
+          {
+            "id": "cassette-ac",
+            "name": "Cassette",
+            "description": "Encastré au plafond, diffusion 4 directions",
+            "image": "/technician-catalog/device-cassette-ac.png"
+          },
+          {
+            "id": "portable-ac",
+            "name": "Portable",
+            "description": "Mobile - Facile à déplacer, sans installation",
+            "image": "/technician-catalog/device-portable-ac.png"
+          },
+          {
+            "id": "floor-standing-ac",
+            "name": "Floor Standing",
+            "description": "Grande capacité, idéal pour les grands espaces",
+            "image": "/technician-catalog/device-floor-standing-ac.png"
+          }
+        ]
+      },
+      {
+        "id": "fan",
+        "name": "Ventilateur",
+        "devices": [
+          {
+            "id": "standing-fan",
+            "name": "Sur pied",
+            "description": "Ventilateur au sol",
+            "image": "/technician-catalog/device-standing-fan.png"
+          },
+          {
+            "id": "ceiling-fan",
+            "name": "Plafond",
+            "description": "Fixé au plafond",
+            "image": "/technician-catalog/device-ceiling-fan.png"
+          },
+          {
+            "id": "desk-fan",
+            "name": "Bureau",
+            "description": "Ventilateur de table",
+            "image": "/technician-catalog/device-desk-fan.png"
+          }
+        ]
+      },
+      {
+        "id": "extractor",
+        "name": "Extracteur",
+        "devices": [
+          {
+            "id": "kitchen-hood",
+            "name": "Hotte de cuisine",
+            "description": "Extraction des fumées et odeurs",
+            "image": "/technician-catalog/device-kitchen-hood.png"
+          },
+          {
+            "id": "bathroom-extractor",
+            "name": "Extracteur salle de bain",
+            "description": "Évacuation de l'humidité",
+            "image": "/technician-catalog/device-bathroom-extractor.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kitchen_appliances",
+    "name": "Cuisson",
+    "description": "Fours · Cuisinières · Micro-ondes",
+    "icon": "/technician-catalog/domain-kitchen_appliances.png",
+    "groups": [
+      {
+        "id": "oven",
+        "name": "Four",
+        "devices": [
+          {
+            "id": "electric-oven",
+            "name": "Électrique",
+            "description": "Alimentation électrique",
+            "image": "/technician-catalog/device-electric-oven.png"
+          },
+          {
+            "id": "gas-oven",
+            "name": "Gaz",
+            "description": "Alimentation au gaz",
+            "image": "/technician-catalog/device-gas-oven.png"
+          },
+          {
+            "id": "built-in-oven",
+            "name": "Built-in",
+            "description": "Encastrable dans le mobilier",
+            "image": "/technician-catalog/device-built-in-oven.png"
+          }
+        ]
+      },
+      {
+        "id": "cooker",
+        "name": "Cuisinière",
+        "devices": [
+          {
+            "id": "gas-cooker",
+            "name": "Gaz",
+            "description": "Tout gaz",
+            "image": "/technician-catalog/device-gas-cooker.png"
+          },
+          {
+            "id": "electric-cooker",
+            "name": "Électrique",
+            "description": "Tout électrique",
+            "image": "/technician-catalog/device-electric-cooker.png"
+          },
+          {
+            "id": "mixed-cooker",
+            "name": "Mixte",
+            "description": "Combinaison gaz et électrique",
+            "image": "/technician-catalog/device-mixed-cooker.png"
+          }
+        ]
+      },
+      {
+        "id": "microwave",
+        "name": "Micro-ondes",
+        "devices": [
+          {
+            "id": "standard-microwave",
+            "name": "Standard",
+            "description": "Modèle classique",
+            "image": "/technician-catalog/device-standard-microwave.png"
+          },
+          {
+            "id": "grill-microwave",
+            "name": "Grill",
+            "description": "Avec fonction grill",
+            "image": "/technician-catalog/device-grill-microwave.png"
+          },
+          {
+            "id": "inverter-microwave",
+            "name": "Inverter",
+            "description": "Puissance variable",
+            "image": "/technician-catalog/device-inverter-microwave.png"
+          }
+        ]
+      },
+      {
+        "id": "gas-hob",
+        "name": "Plaque gaz",
+        "devices": [
+          {
+            "id": "2-burner-hob",
+            "name": "2 feux",
+            "description": "Compact, 2 brûleurs",
+            "image": "/technician-catalog/device-2-burner-hob.png"
+          },
+          {
+            "id": "4-burner-hob",
+            "name": "4 feux",
+            "description": "Standard, 4 brûleurs",
+            "image": "/technician-catalog/device-4-burner-hob.png"
+          },
+          {
+            "id": "5-burner-hob",
+            "name": "5 feux",
+            "description": "Premium, 5 brûleurs",
+            "image": "/technician-catalog/device-5-burner-hob.png"
+          }
+        ]
+      },
+      {
+        "id": "grill",
+        "name": "Grill",
+        "devices": [
+          {
+            "id": "electric-grill",
+            "name": "Grill électrique",
+            "description": "Plancha intérieure",
+            "image": "/technician-catalog/device-electric-grill.png"
+          },
+          {
+            "id": "gas-grill",
+            "name": "Grill à gaz",
+            "description": "Pour extérieur",
+            "image": "/technician-catalog/device-gas-grill.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "electromenager",
+    "name": "Électroménager",
+    "description": "Mixeurs · Machines à café · Bouilloires",
+    "icon": "/technician-catalog/domain-electromenager.png",
+    "groups": [
+      {
+        "id": "blender",
+        "name": "Mixeur",
+        "devices": [
+          {
+            "id": "stand-blender",
+            "name": "Blender",
+            "description": "Mixeur sur socle",
+            "image": "/technician-catalog/device-stand-blender.png"
+          },
+          {
+            "id": "hand-blender",
+            "name": "Mixeur plongeant",
+            "description": "Mixeur portatif",
+            "image": "/technician-catalog/device-hand-blender.png"
+          }
+        ]
+      },
+      {
+        "id": "coffee-machine",
+        "name": "Machine à café",
+        "devices": [
+          {
+            "id": "espresso-machine",
+            "name": "Espresso",
+            "description": "Café expresso pression",
+            "image": "/technician-catalog/device-espresso-machine.png"
+          },
+          {
+            "id": "capsule-machine",
+            "name": "Capsule",
+            "description": "À dosettes / capsules",
+            "image": "/technician-catalog/device-capsule-machine.png"
+          },
+          {
+            "id": "filter-machine",
+            "name": "Filtre",
+            "description": "Café filtre traditionnel",
+            "image": "/technician-catalog/device-filter-machine.png"
+          }
+        ]
+      },
+      {
+        "id": "kettle",
+        "name": "Bouilloire",
+        "devices": [
+          {
+            "id": "standard-kettle",
+            "name": "Standard",
+            "description": "Bouilloire classique",
+            "image": "/technician-catalog/device-standard-kettle.png"
+          },
+          {
+            "id": "smart-kettle",
+            "name": "Smart",
+            "description": "Connectée, température réglable",
+            "image": "/technician-catalog/device-smart-kettle.png"
+          }
+        ]
+      },
+      {
+        "id": "food-processor",
+        "name": "Robot",
+        "devices": [
+          {
+            "id": "multi-processor",
+            "name": "Multifonction",
+            "description": "Plusieurs accessoires",
+            "image": "/technician-catalog/device-multi-processor.png"
+          },
+          {
+            "id": "stand-mixer",
+            "name": "Pâtissier",
+            "description": "Bol mélangeur",
+            "image": "/technician-catalog/device-stand-mixer.png"
+          }
+        ]
+      },
+      {
+        "id": "iron",
+        "name": "Fer à repasser",
+        "devices": [
+          {
+            "id": "dry-iron",
+            "name": "Standard",
+            "description": "Fer à sec",
+            "image": "/technician-catalog/device-dry-iron.png"
+          },
+          {
+            "id": "steam-iron",
+            "name": "Vapeur",
+            "description": "Fer à vapeur / centrale",
+            "image": "/technician-catalog/device-steam-iron.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "electronics",
+    "name": "Électronique",
+    "description": "Téléviseurs · Cartes électroniques",
+    "icon": "/technician-catalog/domain-electronics.png",
+    "groups": [
+      {
+        "id": "tv",
+        "name": "TV",
+        "devices": [
+          {
+            "id": "led-tv",
+            "name": "LED",
+            "description": "Écran rétroéclairé LED",
+            "image": "/technician-catalog/device-led-tv.png"
+          },
+          {
+            "id": "oled-tv",
+            "name": "OLED",
+            "description": "Pixels auto-émissifs",
+            "image": "/technician-catalog/device-oled-tv.png"
+          },
+          {
+            "id": "smart-tv",
+            "name": "Smart TV",
+            "description": "Téléviseur connecté",
+            "image": "/technician-catalog/device-smart-tv.png"
+          }
+        ]
+      },
+      {
+        "id": "electronic-board",
+        "name": "Carte électronique",
+        "devices": [
+          {
+            "id": "washing-machine-board",
+            "name": "Carte machine à laver",
+            "description": "Module lave-linge",
+            "image": "/technician-catalog/device-washing-machine-board.png"
+          },
+          {
+            "id": "ac-board",
+            "name": "Carte climatiseur",
+            "description": "Module climatisation",
+            "image": "/technician-catalog/device-ac-board.png"
+          },
+          {
+            "id": "fridge-board",
+            "name": "Carte réfrigérateur",
+            "description": "Module froid",
+            "image": "/technician-catalog/device-fridge-board.png"
+          },
+          {
+            "id": "tv-board",
+            "name": "Carte TV",
+            "description": "Carte mère TV",
+            "image": "/technician-catalog/device-tv-board.png"
+          }
+        ]
+      }
+    ]
+  }
+]
