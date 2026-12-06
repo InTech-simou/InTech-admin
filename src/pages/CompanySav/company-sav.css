@@ -59,3 +59,7 @@
 .company-technician-warning svg { flex: none; }
 .company-technician-drawer .mutation-actions { margin-top: auto; }
 .company-technician-choice:focus-visible, .company-technician-field select:focus-visible { outline: 2px solid #7658dd; outline-offset: 2px; }
+.company-accounts-form { display: grid; gap: 14px; }
+.company-accounts-form .button { justify-self: start; margin-top: 4px; }
+.company-accounts-notice { padding: 11px 13px; border: 1px solid #cfe7d9; border-radius: 9px; background: #f0faf4; color: #256746; font-size: 12px; line-height: 1.5; }
+.company-technician-row .button { flex: none; }
