@@ -12,7 +12,7 @@ export const navGroups: NavigationGroup[] = [
   { label: 'CONFIGURATION', items: [['Prestations', BriefcaseBusiness], ['Domaines de diagnostic', Activity], ['Appareils', Laptop], ['Forfaits', Coins], ['Demandes forfaits', CreditCard], ['Prix par wilaya', MapPin]] },
   { label: 'BOUTIQUE', items: [['Catégories', Boxes], ['Marques', BadgeCheck], ['Produits', Package], ['Commandes', ShoppingBag], ['Pièces de rechange', Store], ['Magasins partenaires', Store], ['Codes promo', Tag]] },
 ];
-export const bottomNav: [PageName, typeof Settings2][] = [['Réglages', Settings2]];
+export const bottomNav: [PageName, typeof Settings2][] = [['Réglages', Settings2], ['Administrateurs', Users]];
 export const pageRoutes: Record<PageName, string> = {
   'Vue d’ensemble': '/',
   Demandes: '/requests',
