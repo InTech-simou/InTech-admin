@@ -2,6 +2,8 @@
 
 ## Open test fixes (3 December 2026)
 
+- **Company and technician link design:** Revisit the visual design of the technician-to-company and company-to-technician dashboard views later. Keep their current behavior and data direction while working on technician creation.
+
 - **SAV request GPS position:** A location chosen in the client request flow appears to open a map search for the place name instead of its exact coordinates. Verify what latitude/longitude the app sends, what the backend saves, and what the dashboard and technician map links use. Keep the address label for display, but navigate using the saved coordinates. Test with a new request from a phone.
 
 ## Next implementation slice

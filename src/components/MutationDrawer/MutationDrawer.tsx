@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Warning2 as AlertTriangle, Refresh as LoaderCircle, Save2 as Save, CloseCircle as X } from 'iconsax-react';
+import { TechnicianCapabilitiesPicker } from '../TechnicianCapabilitiesPicker';
 
 export interface MutationField {
   name: string;
   label: string;
-  type?: 'text' | 'number' | 'password' | 'textarea' | 'select' | 'multi-select' | 'checkbox' | 'date' | 'lines' | 'id-list' | 'file';
+  type?: 'text' | 'number' | 'password' | 'textarea' | 'select' | 'multi-select' | 'checkbox' | 'date' | 'lines' | 'id-list' | 'file' | 'technician-capabilities';
   required?: boolean;
   defaultValue?: unknown;
   placeholder?: string;
@@ -27,11 +28,17 @@ interface MutationDrawerProps {
 
 export function MutationDrawer({ title, mode, fields, initialValues, busy, error, onClose, onSubmit }: MutationDrawerProps) {
   const [values, setValues] = useState<Record<string, unknown>>(initialValues);
+  const [validationError, setValidationError] = useState('');
 
   useEffect(() => setValues(initialValues), [initialValues]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (fields.some(field => field.type === 'technician-capabilities') && (!Array.isArray(values.fields) || values.fields.length === 0)) {
+      setValidationError('Choisissez au moins un domaine.');
+      return;
+    }
+    setValidationError('');
     onSubmit(values);
   }
 
@@ -50,6 +57,7 @@ export function MutationDrawer({ title, mode, fields, initialValues, busy, error
             <div className="mutation-fields">{fields.map(field => {
               const value = values[field.name];
               const update = (next: unknown) => setValues(current => ({ ...current, [field.name]: next }));
+              if (field.type === 'technician-capabilities') return <TechnicianCapabilitiesPicker key={field.name} fields={Array.isArray(values.fields) ? values.fields.map(String) : []} devices={Array.isArray(values.devices) ? values.devices.map(String) : []} onChange={(nextFields, nextDevices) => { setValues(current => ({ ...current, fields: nextFields, devices: nextDevices })); setValidationError(''); }} />;
               if (field.type === 'checkbox') return <label className="mutation-checkbox" key={field.name}><input type="checkbox" checked={Boolean(value)} onChange={event => update(event.target.checked)} /><span>{field.label}</span></label>;
               if (field.type === 'textarea' || field.type === 'lines' || field.type === 'id-list') return <label className="mutation-field" key={field.name}><span>{field.label}{field.required && <i> *</i>}</span><textarea required={mode === 'create' && field.required} rows={field.type === 'textarea' ? 3 : 2} placeholder={field.placeholder} value={String(value ?? '')} onChange={event => update(event.target.value)} />{field.help && <small>{field.help}</small>}</label>;
               if (field.type === 'file') return <label className="mutation-field" key={field.name}><span>{field.label}</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={event => update(event.target.files?.[0] || null)} />{field.help && <small>{field.help}</small>}</label>;
@@ -57,7 +65,7 @@ export function MutationDrawer({ title, mode, fields, initialValues, busy, error
               if (field.type === 'multi-select') return <fieldset className="mutation-field mutation-multi-select" key={field.name}><legend>{field.label}</legend><div>{field.options?.map(option => <label key={option.value}><input type="checkbox" checked={Array.isArray(value) && value.map(String).includes(option.value)} onChange={event => update(event.target.checked ? [...(Array.isArray(value) ? value : []), option.value] : (Array.isArray(value) ? value : []).filter(item => String(item) !== option.value))} /><span>{option.label}</span></label>)}</div>{field.help && <small>{field.help}</small>}</fieldset>;
               return <label className="mutation-field" key={field.name}><span>{field.label}{field.required && <i> *</i>}</span><input required={mode === 'create' && field.required} type={field.type || 'text'} min={field.min} step={field.step} placeholder={field.placeholder} value={String(value ?? '')} onChange={event => update(event.target.value)} />{field.help && <small>{field.help}</small>}</label>;
             })}</div>
-            {error && <div className="api-error" role="alert">{error}</div>}
+            {(error || validationError) && <div className="api-error" role="alert">{error || validationError}</div>}
             <div className="mutation-actions"><button type="button" className="button subtle" onClick={onClose}>Annuler</button><button className="button primary" disabled={busy}>{busy ? <LoaderCircle className="spin" size={15} /> : <Save size={15} />}{busy ? 'Enregistrement…' : 'Enregistrer'}</button></div>
           </form>
         )}
