@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "http://141.136.42.95:8000/api/:path*"
+      "destination": "https://api.intechome.com/api/:path*"
     },
     {
       "source": "/(.*)",
