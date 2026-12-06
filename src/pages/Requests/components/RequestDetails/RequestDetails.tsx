@@ -85,6 +85,8 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   const address = typeof location === 'string' ? location : location.full_address || location.address || location.label || location.address_line || [location.street, location.city || child.city, location.wilaya || location.province].filter(Boolean).join(', ');
   const latitude = child.latitude ?? location.latitude ?? child.current_latitude;
   const longitude = child.longitude ?? location.longitude ?? child.current_longitude;
+  const hasGpsPosition = latitude != null && longitude != null && Number.isFinite(Number(latitude)) && Number.isFinite(Number(longitude));
+  const mapsUrl = hasGpsPosition ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${latitude},${longitude}`)}` : '';
   const media = listify(item.images || item.photos || child.images || child.completion_photos || child.pickup_photos);
   const problems = listify(item.problem).map(String);
   const prices = [['Estimation initiale', child.price_before_discount], ['Prix final client', child.client_final_price ?? child.final_price], ['Frais d’inspection', child.inspection_fee], ['Revenu technicien', child.technician_earnings], ['Coût du gaz', child.gas_cost]].filter(([, value]) => value != null && value !== '');
@@ -127,7 +129,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
 
       <DetailSection title="Adresse et disponibilité" icon={<MapPin size={16} />}>
         <div className="request-detail-grid"><DetailValue label="Adresse d’intervention" value={address || child.city || item.city} /><DetailValue label="Wilaya" value={location.wilaya_name || location.province_name || child.province_name || child.province} /><AvailabilitySlots label="Créneau souhaité" value={child.preferred_availability || child.availability} /><AvailabilitySlots label="Créneau confirmé" value={child.confirmed_availability} /><DetailValue label="Lieu de réparation" value={child.repair_location} /></div>
-        {latitude != null && longitude != null ? <a className="request-detail-contact" href={`https://maps.google.com/?q=${latitude},${longitude}`} target="_blank" rel="noreferrer"><MapPin size={14} />Voir la position sur la carte</a> : !!address && <p className="request-detail-hint">Position GPS non enregistrée pour cette demande.</p>}
+        {hasGpsPosition ? <a className="request-detail-contact" href={mapsUrl} target="_blank" rel="noreferrer"><MapPin size={14} />Voir la position sur la carte ({Number(latitude).toFixed(6)}, {Number(longitude).toFixed(6)})</a> : !!address && <p className="request-detail-hint">Position GPS non enregistrée pour cette demande.</p>}
       </DetailSection>
 
       <DetailSection title="Prise en charge" icon={<Activity size={16} />}>
