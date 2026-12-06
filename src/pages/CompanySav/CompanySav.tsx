@@ -39,7 +39,7 @@ export function CompanySav(props: ScreenPageProps) {
 
   const rows = useMemo<ApiRow[]>(() => companies
     .filter(company => company.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
-    .map(company => ({ ID: company.id, Logo: company.logo_url ?? '', Entreprise: company.name, 'Appareils SAV': company.device_products_count ?? 0, 'Demandes SAV': company.service_requests_count ?? 0 })), [companies, query]);
+    .map(company => ({ ID: company.id, Logo: company.logo_url ?? '', Entreprise: company.name, Techniciens: company.technicians?.length ? company.technicians.map(item => item.name || `#${item.id}`).join(', ') : '—', 'Appareils SAV': company.device_products_count ?? 0, 'Demandes SAV': company.service_requests_count ?? 0 })), [companies, query]);
 
   const handleSelect = (row: ApiRow) => { setEditOnOpen(false); setSelectedId(Number(row.ID)); };
   const handleEdit = (row: ApiRow) => { setEditOnOpen(true); setSelectedId(Number(row.ID)); };
@@ -60,7 +60,7 @@ export function CompanySav(props: ScreenPageProps) {
   };
 
   return <section className="company-sav">
-    <CustomTable columns={[{ key: 'Logo', label: 'LOGO', image: true }, { key: 'Entreprise', label: 'ENTREPRISE' }, { key: 'Appareils SAV', label: 'APPAREILS SAV' }, { key: 'Demandes SAV', label: 'TOTAL DES DEMANDES SAV' }]} rows={rows} onRefresh={loadCompanies} onSelect={handleSelect} onEdit={handleEdit} onCreate={handleCreate} rowClick={false} loading={loading} error={error} emptyMessage="Aucune entreprise enregistrée." viewLabel="Voir la fiche entreprise" editLabel="Modifier l’entreprise" rowActions={row => <button type="button" role="menuitem" className="request-assignment-menu-item" onClick={() => setLinkCompanyId(Number(row.ID))}><Profile2User size={14} /><span>Gérer les techniciens</span></button>} />
+    <CustomTable columns={[{ key: 'Logo', label: 'LOGO', image: true }, { key: 'Entreprise', label: 'ENTREPRISE' }, { key: 'Techniciens', label: 'TECHNICIENS LIÉS' }, { key: 'Appareils SAV', label: 'APPAREILS SAV' }, { key: 'Demandes SAV', label: 'TOTAL DES DEMANDES SAV' }]} rows={rows} onRefresh={loadCompanies} onSelect={handleSelect} onEdit={handleEdit} onCreate={handleCreate} rowClick={false} loading={loading} error={error} emptyMessage="Aucune entreprise enregistrée." viewLabel="Voir la fiche entreprise" editLabel="Modifier l’entreprise" rowActions={row => <button type="button" role="menuitem" className="request-assignment-menu-item" onClick={() => setLinkCompanyId(Number(row.ID))}><Profile2User size={14} /><span>Gérer les techniciens</span></button>} />
     {creating && <MutationDrawer title="entreprise" mode="create" fields={[{ name: 'name', label: 'Nom de l’entreprise', required: true }, { name: 'logo', label: 'Logo de l’entreprise', type: 'file', required: true, help: 'PNG, JPG ou WebP · 2 Mo maximum' }]} initialValues={{ name: '', logo: null }} busy={busy} error={formError} onClose={handleClose} onSubmit={handleSubmit} />}
     {selected && <CompanySavCompanyDetails base={base} token={token} company={selected} editOnOpen={editOnOpen} onClose={handleCloseDetails} />}
     {linkCompanyId !== null && <CompanyTechnicianLinkDrawer base={base} token={token} company={companies.find(item => item.id === linkCompanyId)} onClose={() => setLinkCompanyId(null)} onChanged={loadCompanies} />}
