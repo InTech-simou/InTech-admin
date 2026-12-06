@@ -5560,3 +5560,19 @@ svg polyline:not([stroke]):not([fill]) {
 .mutation-device-empty { margin: 0; padding: 18px 12px; color: #706b7d; font-size: 12px; text-align: center; }
 .mutation-device-picker small { display: block; margin-top: 7px; color: #706b7d; font-size: 10px; font-weight: 400; line-height: 1.45; }
 @media (max-width: 520px) { .mutation-device-options { grid-template-columns: 1fr; } }
+.diagnostic-catalog-intro { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.diagnostic-issues-drawer { width: min(540px, 100%); }
+.diagnostic-issues-description { margin: 0 0 24px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.diagnostic-issues-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.diagnostic-issues-toolbar strong { color: #38324d; font-size: 13px; }
+.diagnostic-issues-empty { padding: 28px 12px; border: 1px dashed #ded9eb; border-radius: 10px; color: var(--muted); text-align: center; font-size: 13px; }
+.diagnostic-issues-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.diagnostic-issues-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #ece9f3; border-radius: 10px; background: #fff; }
+.diagnostic-issue-name { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.diagnostic-issue-name strong { color: #353147; font-size: 13px; overflow-wrap: anywhere; }
+.diagnostic-issue-name span { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.diagnostic-issue-status { padding: 4px 7px; border-radius: 5px; background: #f1f1f3; color: #706d79; font-size: 10px; font-weight: 650; }
+.diagnostic-issue-status.is-active { background: #eaf6ee; color: #30764a; }
+.diagnostic-issue-actions { display: flex; gap: 2px; }
+.diagnostic-issue-actions .is-danger { color: #df4d55; }
+@media (max-width: 520px) { .diagnostic-issues-list li { flex-wrap: wrap; } .diagnostic-issues-toolbar .button { font-size: 11px; } }

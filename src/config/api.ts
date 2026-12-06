@@ -112,7 +112,7 @@ export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
     case 'Prix par wilaya':
       return { Wilaya: first(item.name_fr), "À domicile": money(item.domicile_price), "Climatisation": money(item.ac_price), "Frais d’inspection": money(item.inspection_fee), _id: item.id };
     case 'Domaines de diagnostic':
-      return { Domaine: first(item.name_fr), Description: first(item.description_fr), Pannes: item.issues?.length ?? 0, Statut: item.is_active ? 'Actif' : 'Inactif', Ordre: item.sort_order ?? '—', _id: item.id };
+      return { Domaine: first(item.name_fr), Appareils: prestationDeviceSummary(item), Pannes: item.issues?.length ?? 0, Statut: item.is_active ? 'Actif' : 'Inactif', Ordre: item.sort_order ?? '—', _id: item.id };
     case 'Prestations':
       return { Prestation: first(item.title_fr), 'Afficher dans': item.reparation_type === 'domicile' ? 'À domicile / en atelier' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type), Appareils: prestationDeviceSummary(item), "Sous-options": item.items?.length ?? 0, "Type de saisie": ({ none: 'Aucune saisie', text: 'Texte libre', number: 'Nombre', parts_list: 'Liste de pièces' } as Record<string, string>)[String(item.input_type)] ?? first(item.input_type), Statut: item.is_active ? 'Actif' : 'Inactif', _id: item.id };
     case 'Appareils':
