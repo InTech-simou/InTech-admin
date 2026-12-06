@@ -8,6 +8,10 @@
 
 ## Next implementation slice
 
+- **Admin audit log:** Record who performed important dashboard actions, when, and what changed. Start with technician creation and company link/unlink actions, then cover request verification, assignment, status changes, and company convention changes. Store the actor ID, action, target ID, timestamp, and safe before/after values; show the history to authorized INTECH admins. Never record passwords, OTP codes, or access tokens.
+
+- **Technician creation check (6 December 2026):** Dashboard domain/device selection, map location, and mobile device-group “Select all” were tested by the user and reported working. The company-link visual design remains deferred above.
+
 - **Company SAV repair workflow:** After technician acceptance, let the technician open the SAV job, record the actual device model and serial number (with a nameplate photo), then progress through diagnosis, repair and completion. Keep this separate from the client's payable repair flow: company SAV coverage does not automatically create ownership, a retail product warranty, or a client charge. Start with device identification and a persisted job status, then test it on both phones and the dashboard before expanding the flow.
 
 - **Company SAV request flow:** A client scans a company QR, sees that company's logo and device choices only in its guarantee claim flow, and submits a request. INTECH calls to verify the request before assigning a company technician. The request must save `sav_company_id`, so company repair totals and later billing use real records.
