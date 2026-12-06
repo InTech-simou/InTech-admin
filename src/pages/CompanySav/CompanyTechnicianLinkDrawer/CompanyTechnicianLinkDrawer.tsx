@@ -6,6 +6,7 @@ import type { Company } from '../types';
 type Technician = {
   id: number;
   sav_company_id: number | null;
+  sav_companies?: { id: number; name: string }[];
   active_domicile_count?: number;
   active_ac_count?: number;
   active_sav_count?: number;
@@ -34,10 +35,14 @@ export function CompanyTechnicianLinkDrawer(props: Props) {
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const linked = useMemo(() => technicians.filter(item => item.sav_company_id === companyId), [technicians, companyId]);
-  const available = useMemo(() => technicians.filter(item => !item.sav_company_id), [technicians]);
+  const isLinked = (item: Technician) => item.sav_companies?.length
+    ? item.sav_companies.some(link => link.id === companyId)
+    : item.sav_company_id === companyId;
+  const hasLinks = (item: Technician) => Boolean(item.sav_companies?.length || item.sav_company_id);
+  const cannotLink = (item: Technician) => !hasLinks(item) && activeCount(item) > 0;
+  const linked = useMemo(() => technicians.filter(isLinked), [technicians, companyId]);
+  const available = useMemo(() => technicians.filter(item => !isLinked(item)), [technicians, companyId]);
   const chosen = technicians.find(item => item.id === selectedId);
-  const chosenCompany = company ?? companies.find(item => item.id === companyId);
 
   const loadTechnicians = useCallback(async () => {
     if (!companyId) { setTechnicians([]); return; }
@@ -59,7 +64,7 @@ export function CompanyTechnicianLinkDrawer(props: Props) {
 
   const handleCompanyChange = (id: number) => { setCompanyId(id); setSelectedId(technician?.id ?? null); };
   const handleLink = async () => {
-    if (!companyId || !chosen || activeCount(chosen) > 0) return;
+    if (!companyId || !chosen || isLinked(chosen) || cannotLink(chosen)) return;
     setBusy(true); setError('');
     try {
       await apiRequest(base, token, `/admin/sav-companies/${companyId}/technicians`, { method: 'POST', body: JSON.stringify({ technician_id: chosen.id }) });
@@ -83,17 +88,18 @@ export function CompanyTechnicianLinkDrawer(props: Props) {
         {technician && <div className="company-technician-identity"><Profile2User size={20} /><strong>{technician.name}</strong></div>}
         {!company && <label className="company-technician-field">Entreprise<select value={companyId} onChange={event => handleCompanyChange(Number(event.target.value))}><option value={0}>Choisir une entreprise</option>{companies.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
         {companyId > 0 && <>
-          <p className="company-technician-help">Un technicien lié reçoit les demandes SAV de {chosenCompany?.name ?? 'cette entreprise'}. Ses réparations INTECH en cours doivent être terminées ou réassignées avant la liaison.</p>
+          <p className="company-technician-help">Un technicien peut être lié à plusieurs entreprises. Il reçoit uniquement les demandes SAV des entreprises auxquelles il est lié. Pour une première liaison, ses réparations INTECH en cours doivent être terminées ou réassignées.</p>
           {loading ? <p className="company-technician-help">Chargement des techniciens…</p> : <>
             {linked.length > 0 && <div className="company-technician-section"><h3>Déjà liés · {linked.length}</h3>{linked.map(item => <div className="company-technician-row" key={item.id}><Profile2User size={18} /><span><strong>{nameOf(item)}</strong><small>{item.user?.phone_number || `#${item.id}`}</small></span><button type="button" className="button subtle" disabled={busy} onClick={() => void handleUnlink(item.id)}>Retirer</button></div>)}</div>}
-            {technician && !chosen && <div className="company-technician-warning"><Warning2 size={18} /><span>Ce profil ne peut pas être lié ici. Il doit être approuvé, actif, de type technicien partenaire et sans autre entreprise.</span></div>}
-            {chosen && !chosen.sav_company_id && activeCount(chosen) > 0 && <div className="company-technician-warning"><Briefcase size={18} /><span>{activeCount(chosen)} réparation(s) en cours. Terminez ou réassignez ces demandes avant de lier ce technicien.</span></div>}
-            {!technician && <div className="company-technician-section"><h3>Techniciens disponibles</h3>{available.length ? <div className="company-technician-list">{available.map(item => <button type="button" className={`company-technician-choice ${selectedId === item.id ? 'is-selected' : ''}`} key={item.id} disabled={busy || activeCount(item) > 0} onClick={() => setSelectedId(item.id)}><Profile2User size={18} /><span><strong>{nameOf(item)}</strong><small>{activeCount(item) > 0 ? `${activeCount(item)} réparation(s) en cours · à terminer avant la liaison` : item.user?.phone_number || `#${item.id}`}</small></span>{selectedId === item.id && <TickCircle size={18} />}</button>)}</div> : <p className="company-technician-help">Aucun technicien partenaire libre. Créez un profil dans Techniciens, sans points, puis revenez ici.</p>}</div>}
+            {technician && !chosen && <div className="company-technician-warning"><Warning2 size={18} /><span>Ce profil ne peut pas être lié ici. Il doit être approuvé, actif et de type technicien partenaire.</span></div>}
+            {chosen && !isLinked(chosen) && cannotLink(chosen) && <div className="company-technician-warning"><Briefcase size={18} /><span>{activeCount(chosen)} réparation(s) en cours. Terminez ou réassignez ces demandes avant la première liaison.</span></div>}
+            {technician && chosen && <p className="company-technician-help">Entreprises liées : {chosen.sav_companies?.map(item => item.name).join(', ') || 'Aucune'}</p>}
+            {!technician && <div className="company-technician-section"><h3>Techniciens à ajouter</h3>{available.length ? <div className="company-technician-list">{available.map(item => <button type="button" className={`company-technician-choice ${selectedId === item.id ? 'is-selected' : ''}`} key={item.id} disabled={busy || cannotLink(item)} onClick={() => setSelectedId(item.id)}><Profile2User size={18} /><span><strong>{nameOf(item)}</strong><small>{cannotLink(item) ? `${activeCount(item)} réparation(s) en cours · à terminer avant la première liaison` : item.sav_companies?.length ? `Déjà lié à ${item.sav_companies.map(link => link.name).join(', ')}` : item.user?.phone_number || `#${item.id}`}</small></span>{selectedId === item.id && <TickCircle size={18} />}</button>)}</div> : <p className="company-technician-help">Aucun technicien partenaire à ajouter.</p>}</div>}
           </>}
         </>}
         {error && <p className="technician-kpi-error" role="alert">{error}</p>}
       </div>
-      <div className="mutation-actions"><button type="button" className="button subtle" onClick={onClose} disabled={busy}>Fermer</button><button type="button" className="button primary" onClick={() => void handleLink()} disabled={busy || loading || !companyId || !chosen || !!chosen.sav_company_id || activeCount(chosen) > 0}>{busy ? 'Enregistrement…' : 'Lier à l’entreprise'}</button></div>
+      <div className="mutation-actions"><button type="button" className="button subtle" onClick={onClose} disabled={busy}>Fermer</button><button type="button" className="button primary" onClick={() => void handleLink()} disabled={busy || loading || !companyId || !chosen || isLinked(chosen) || cannotLink(chosen)}>{busy ? 'Enregistrement…' : 'Lier à l’entreprise'}</button></div>
     </section>
   </div>;
 }
