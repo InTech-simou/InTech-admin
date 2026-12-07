@@ -2,7 +2,9 @@ import type { ApiRecord, ApiRow, PageName, RequestSummary } from '../types';
 import { deviceLabel, specialtyLabel } from '../lib/labels';
 import { savRequestStatus } from '../lib/savStatus';
 import { deviceGroupFor } from './deviceGroups';
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+export const API_BASE_URL = import.meta.env.PROD
+  ? window.location.origin
+  : (import.meta.env.VITE_API_BASE_URL || '');
 const TOKEN_KEY = 'intech-admin-session-token';
 
 export function getSavedToken(): string | null {
