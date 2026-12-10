@@ -4,6 +4,7 @@ import { CustomTable } from '../../components/CustomTable';
 import type { ApiRow, PageName } from '../../types';
 import type { ScreenPageProps } from '../../types/page';
 import { specialtyLabel } from '../../lib/labels';
+import { CompanyTechnicianHistory } from './CompanyTechnicianHistory';
 
 type Device = { id: number; name_fr: string; name_ar?: string; brand?: string; model_number?: string; description_fr?: string; device_key?: string; image_url?: string; is_active: boolean };
 type Technician = { id: number; name: string; phone?: string; email?: string; status?: string; service_type?: string; technician_type?: string; fields?: string[]; devices?: string[]; available?: boolean; rating?: number };
@@ -45,5 +46,8 @@ export function CompanyCatalog(props: CompanyCatalogProps) {
       ? [{ key: 'Technicien', label: 'TECHNICIEN' }, { key: 'Téléphone', label: 'TÉLÉPHONE' }, { key: 'Email', label: 'EMAIL' }, { key: 'Profil', label: 'PROFIL' }, { key: 'Spécialités', label: 'SPÉCIALITÉS' }, { key: 'Appareils', label: 'APPAREILS' }, { key: 'Disponible', label: 'DISPONIBLE' }, { key: 'Note', label: 'NOTE' }, { key: 'Statut', label: 'STATUT', status: true }]
       : [{ key: 'Pièce', label: 'PIÈCE' }, { key: 'Nom arabe', label: 'NOM ARABE' }, { key: 'Compatibilité', label: 'APPAREILS COMPATIBLES' }, { key: 'Ordre', label: 'ORDRE' }];
 
-  return <CustomTable columns={columns} rows={rows} total={rows.length} loading={loading} error={error} onRefresh={load} rowClick={false} emptyMessage={page === 'Appareils SAV' ? 'Aucun appareil lié à votre entreprise.' : page === 'Techniciens SAV' ? 'Aucun technicien lié à votre entreprise.' : 'Aucune pièce compatible avec vos appareils.'} />;
+  return <>
+    <CustomTable columns={columns} rows={rows} total={rows.length} loading={loading} error={error} onRefresh={load} rowClick={false} emptyMessage={page === 'Appareils SAV' ? 'Aucun appareil lié à votre entreprise.' : page === 'Techniciens SAV' ? 'Aucun technicien lié à votre entreprise.' : 'Aucune pièce compatible avec vos appareils.'} />
+    {page === 'Techniciens SAV' && <CompanyTechnicianHistory base={base} token={token} query={query} />}
+  </>;
 }
