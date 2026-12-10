@@ -1,6 +1,7 @@
 import { CustomTable } from '../../components';
 import { usePageData } from '../../hooks';
 import type { ScreenPageProps } from '../../types/page';
+import { CompanyReferrals } from './CompanyReferrals';
 
 export function CompanyRequests(props: ScreenPageProps) {
   const data = usePageData({ ...props, page: 'Demandes SAV' });
@@ -13,7 +14,7 @@ export function CompanyRequests(props: ScreenPageProps) {
     { key: 'Créée', label: 'CRÉÉE LE' },
   ];
 
-  return <CustomTable
+  return <><CustomTable
     columns={columns}
     rows={data.visibleRows}
     total={data.meta?.total}
@@ -24,5 +25,5 @@ export function CompanyRequests(props: ScreenPageProps) {
     rowClick={false}
     viewLabel="Voir le dossier SAV"
     emptyMessage="Aucune demande SAV pour votre entreprise."
-  />;
+  /><CompanyReferrals base={props.base} token={props.token} query={props.query} /></>;
 }

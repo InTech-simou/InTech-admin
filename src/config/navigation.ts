@@ -67,7 +67,7 @@ export const pageDescriptions: Record<string, string> = {
   Réglages: 'Paramétrez les règles de gestion du service.',
   'Mon profil': 'Consultez les informations de votre compte et vos accès.',
   'SAV entreprises': 'Gérez la couverture SAV des appareils placés dans les magasins.',
-  'Demandes SAV': 'Suivez les réparations des appareils couverts par votre entreprise.',
+  'Demandes SAV': 'Suivez les réparations couvertes et les contacts hors garantie transmis à INTECH.',
   'Appareils SAV': 'Consultez les appareils pris en charge dans votre convention SAV.',
   'Techniciens SAV': 'Consultez les techniciens liés à votre entreprise.',
   'Pièces SAV': 'Consultez les pièces compatibles avec vos appareils.',
