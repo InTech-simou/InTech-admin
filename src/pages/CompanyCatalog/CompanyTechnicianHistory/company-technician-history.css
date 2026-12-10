@@ -1,8 +1,0 @@
-.company-technician-history { margin-top: 28px; }
-.company-technician-history h2 { margin: 0 0 5px; color: #20213d; font-size: 20px; }
-.company-technician-history > p { margin: 0 0 16px; color: #858198; font-size: 13px; }
-.company-history-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin: 12px 0 24px; color: #777083; font-size: 13px; }
-.company-history-pagination button { padding: 8px 13px; border: 1px solid #e8e4f1; border-radius: 8px; background: #fff; color: #6650b3; font: inherit; cursor: pointer; }
-.company-history-pagination button:hover:not(:disabled) { border-color: #7455d8; }
-.company-history-pagination button:focus-visible { outline: 2px solid #7455d8; outline-offset: 2px; }
-.company-history-pagination button:disabled { opacity: .45; cursor: not-allowed; }
