@@ -8,3 +8,7 @@
 .company-referrals-pages button:disabled { opacity: .45; cursor: not-allowed; }
 .company-referrals-pages button:focus-visible { outline: 2px solid #7455d8; outline-offset: 2px; }
 @media (max-width: 640px) { .company-referrals-heading { flex-direction: column; } .company-referrals-heading .button { width: 100%; justify-content: center; } }
+.company-referrals-share { padding: 24px; }
+.company-referrals-share p { color: #777083; font-size: 13px; line-height: 1.55; }
+.company-referrals-share input { width: 100%; padding: 11px; border: 1px solid #ded6f3; border-radius: 9px; color: #433564; }
+.company-referrals-error { margin-top: 12px; color: #b13d3d; font-size: 13px; }
