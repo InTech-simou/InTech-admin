@@ -14,7 +14,7 @@ export function CompanyRequests(props: ScreenPageProps) {
     { key: 'Créée', label: 'CRÉÉE LE' },
   ];
 
-  return <><CustomTable
+  return <><CustomTable allRowsLoaded={data.meta?.loaded_all === true}
     columns={columns}
     rows={data.visibleRows}
     total={data.meta?.total}

@@ -25,6 +25,7 @@ function DefaultRoute() {
 }
 
 const routes: [string, PageName][] = [
+  ["operation-history", "Historique des opérations"],
   ["requests", "Demandes"],
   ["technicians", "Techniciens"],
   ["clients", "Clients"],

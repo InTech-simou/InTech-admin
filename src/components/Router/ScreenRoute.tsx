@@ -1,3 +1,4 @@
+import { OperationHistory } from '../../pages/OperationHistory';
 import { Navigate, useOutletContext } from 'react-router-dom';
 import { Administrators } from '../../pages/Administrators';
 import { Assignments } from '../../pages/Assignments';
@@ -33,6 +34,7 @@ export function ScreenRoute({ page }: { page: PageName }) {
   const props = useOutletContext<ScreenOutletContext>();
   if (!hasPermission(props.user, pagePermission[page])) return <Navigate to="/" replace />;
   switch (page) {
+    case 'Historique des opérations': return <OperationHistory {...props} />;
     case 'Vue d’ensemble': return <Dashboard {...props} />;
     case 'Demandes': return <Requests {...props} />;
     case 'Assignation': return <Assignments {...props} />;
