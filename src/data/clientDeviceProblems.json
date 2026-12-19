@@ -1,0 +1,569 @@
+{
+  "categories": [
+    {
+      "id": "appliance_fridge",
+      "label": "Réfrigérateur",
+      "ar_label": "ثلاجة",
+      "issues": [
+        {
+          "id": "fridge_not_cooling",
+          "label": "Ne refroidit pas",
+          "ar_label": "لا يبرد"
+        },
+        {
+          "id": "fridge_weak_cooling",
+          "label": "Refroidit faiblement",
+          "ar_label": "تبريد ضعيف"
+        },
+        {
+          "id": "fridge_excess_frost",
+          "label": "Trop de givre",
+          "ar_label": "تجمد مفرط"
+        },
+        {
+          "id": "fridge_water_leak",
+          "label": "Fuite d’eau",
+          "ar_label": "تسرب ماء"
+        },
+        {
+          "id": "fridge_loud_noise",
+          "label": "Bruit fort",
+          "ar_label": "ضجيج مرتفع"
+        },
+        {
+          "id": "fridge_not_starting",
+          "label": "Ne démarre pas",
+          "ar_label": "لا يعمل"
+        },
+        {
+          "id": "fridge_always_running",
+          "label": "Fonctionne sans arrêt",
+          "ar_label": "يعمل بشكل مستمر"
+        },
+        {
+          "id": "fridge_bad_smell",
+          "label": "Mauvaise odeur",
+          "ar_label": "رائحة كريهة"
+        },
+        {
+          "id": "fridge_door_issue",
+          "label": "Porte ferme mal",
+          "ar_label": "باب لا يغلق جيداً"
+        },
+        {
+          "id": "fridge_light_not_working",
+          "label": "Éclairage ne marche pas",
+          "ar_label": "الإضاءة لا تعمل"
+        },
+        {
+          "id": "fridge_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_washing_machine",
+      "label": "Lave-linge",
+      "ar_label": "غسالة",
+      "issues": [
+        {
+          "id": "wm_not_starting",
+          "label": "Ne démarre pas",
+          "ar_label": "لا تعمل"
+        },
+        {
+          "id": "wm_no_water_inlet",
+          "label": "Ne prend pas l’eau",
+          "ar_label": "لا يدخل الماء"
+        },
+        {
+          "id": "wm_not_draining",
+          "label": "Ne vidange pas",
+          "ar_label": "لا تصرف الماء"
+        },
+        {
+          "id": "wm_not_spinning",
+          "label": "N’essore pas",
+          "ar_label": "لا تعصر"
+        },
+        {
+          "id": "wm_water_leak",
+          "label": "Fuite d’eau",
+          "ar_label": "تسرب ماء"
+        },
+        {
+          "id": "wm_loud_noise",
+          "label": "Bruit fort",
+          "ar_label": "ضجيج مرتفع"
+        },
+        {
+          "id": "wm_excess_vibration",
+          "label": "Vibre beaucoup",
+          "ar_label": "اهتزاز قوي"
+        },
+        {
+          "id": "wm_drum_not_rotating",
+          "label": "Tambour ne tourne pas",
+          "ar_label": "الحوض لا يدور"
+        },
+        {
+          "id": "wm_door_blocked",
+          "label": "Porte bloquée",
+          "ar_label": "الباب عالق"
+        },
+        {
+          "id": "wm_bad_smell",
+          "label": "Mauvaise odeur",
+          "ar_label": "رائحة كريهة"
+        },
+        {
+          "id": "wm_error_code",
+          "label": "Affiche un code erreur",
+          "ar_label": "يظهر رمز خطأ"
+        },
+        {
+          "id": "wm_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_ac",
+      "label": "Climatiseur",
+      "ar_label": "مكيف",
+      "issues": [
+        {
+          "id": "ac_not_cooling",
+          "label": "Ne refroidit pas",
+          "ar_label": "لا يبرد"
+        },
+        {
+          "id": "ac_hot_air",
+          "label": "Air chaud",
+          "ar_label": "هواء ساخن"
+        },
+        {
+          "id": "ac_water_leak",
+          "label": "Fuite d’eau",
+          "ar_label": "تسرب ماء"
+        },
+        {
+          "id": "ac_loud_noise",
+          "label": "Bruit fort",
+          "ar_label": "ضجيج مرتفع"
+        },
+        {
+          "id": "ac_not_starting",
+          "label": "Ne démarre pas",
+          "ar_label": "لا يعمل"
+        },
+        {
+          "id": "ac_turns_off",
+          "label": "S’arrête seul",
+          "ar_label": "يتوقف وحده"
+        },
+        {
+          "id": "ac_remote_issue",
+          "label": "Télécommande ne marche pas",
+          "ar_label": "الريموت لا يعمل"
+        },
+        {
+          "id": "ac_bad_smell",
+          "label": "Mauvaise odeur",
+          "ar_label": "رائحة كريهة"
+        },
+        {
+          "id": "ac_weak_airflow",
+          "label": "Faible ventilation",
+          "ar_label": "ضعف تدفق الهواء"
+        },
+        {
+          "id": "ac_error_code",
+          "label": "Affiche un code erreur",
+          "ar_label": "يظهر رمز خطأ"
+        },
+        {
+          "id": "ac_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_oven",
+      "label": "Four / Cuisinière",
+      "ar_label": "فرن / موقد",
+      "issues": [
+        {
+          "id": "oven_not_heating",
+          "label": "Ne chauffe pas",
+          "ar_label": "لا يسخن"
+        },
+        {
+          "id": "oven_weak_heating",
+          "label": "Chauffe faiblement",
+          "ar_label": "تسخين ضعيف"
+        },
+        {
+          "id": "oven_overheating",
+          "label": "Chauffe trop",
+          "ar_label": "يسخن أكثر من اللازم"
+        },
+        {
+          "id": "oven_not_starting",
+          "label": "Ne s’allume pas",
+          "ar_label": "لا يعمل"
+        },
+        {
+          "id": "oven_gas_ignition_issue",
+          "label": "Gaz ne s’allume pas",
+          "ar_label": "الغاز لا يشتعل"
+        },
+        {
+          "id": "oven_weak_flame",
+          "label": "Flamme faible",
+          "ar_label": "لهب ضعيف"
+        },
+        {
+          "id": "oven_gas_leak",
+          "label": "Fuite de gaz",
+          "ar_label": "تسرب غاز"
+        },
+        {
+          "id": "oven_door_issue",
+          "label": "Porte ferme mal",
+          "ar_label": "باب لا يغلق جيداً"
+        },
+        {
+          "id": "oven_timer_issue",
+          "label": "Minuterie ne marche pas",
+          "ar_label": "المؤقت لا يعمل"
+        },
+        {
+          "id": "oven_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_microwave",
+      "label": "Micro-ondes",
+      "ar_label": "ميكروويف",
+      "issues": [
+        {
+          "id": "mw_not_heating",
+          "label": "Ne chauffe pas",
+          "ar_label": "لا يسخن"
+        },
+        {
+          "id": "mw_not_starting",
+          "label": "Ne démarre pas",
+          "ar_label": "لا يعمل"
+        },
+        {
+          "id": "mw_plate_not_rotating",
+          "label": "Plateau ne tourne pas",
+          "ar_label": "الطبق لا يدور"
+        },
+        {
+          "id": "mw_sparking",
+          "label": "Étincelles",
+          "ar_label": "شرر"
+        },
+        {
+          "id": "mw_loud_noise",
+          "label": "Bruit fort",
+          "ar_label": "ضجيج مرتفع"
+        },
+        {
+          "id": "mw_display_issue",
+          "label": "Écran ne marche pas",
+          "ar_label": "الشاشة لا تعمل"
+        },
+        {
+          "id": "mw_door_issue",
+          "label": "Porte ferme mal",
+          "ar_label": "باب لا يغلق جيداً"
+        },
+        {
+          "id": "mw_burnt_smell",
+          "label": "Odeur de brûlé",
+          "ar_label": "رائحة احتراق"
+        },
+        {
+          "id": "mw_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_dishwasher",
+      "label": "Lave-vaisselle",
+      "ar_label": "غسالة أطباق",
+      "issues": [
+        {
+          "id": "dw_not_starting",
+          "label": "Ne démarre pas",
+          "ar_label": "لا تعمل"
+        },
+        {
+          "id": "dw_no_water_inlet",
+          "label": "Ne prend pas l’eau",
+          "ar_label": "لا يدخل الماء"
+        },
+        {
+          "id": "dw_not_draining",
+          "label": "Ne vidange pas",
+          "ar_label": "لا تصرف الماء"
+        },
+        {
+          "id": "dw_poor_wash",
+          "label": "Lave mal",
+          "ar_label": "غسل ضعيف"
+        },
+        {
+          "id": "dw_dirty_dishes",
+          "label": "Vaisselle reste sale",
+          "ar_label": "الأطباق لا تنظف جيداً"
+        },
+        {
+          "id": "dw_water_leak",
+          "label": "Fuite d’eau",
+          "ar_label": "تسرب ماء"
+        },
+        {
+          "id": "dw_bad_smell",
+          "label": "Mauvaise odeur",
+          "ar_label": "رائحة كريهة"
+        },
+        {
+          "id": "dw_not_drying",
+          "label": "Ne sèche pas",
+          "ar_label": "لا تجفف"
+        },
+        {
+          "id": "dw_loud_noise",
+          "label": "Bruit fort",
+          "ar_label": "ضجيج مرتفع"
+        },
+        {
+          "id": "dw_error_code",
+          "label": "Affiche un code erreur",
+          "ar_label": "يظهر رمز خطأ"
+        },
+        {
+          "id": "dw_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_water_heater",
+      "label": "Chauffe-eau",
+      "ar_label": "سخان ماء",
+      "issues": [
+        {
+          "id": "wh_not_heating",
+          "label": "Ne chauffe pas",
+          "ar_label": "لا يسخن"
+        },
+        {
+          "id": "wh_low_temp",
+          "label": "Eau pas assez chaude",
+          "ar_label": "الماء غير ساخن كفاية"
+        },
+        {
+          "id": "wh_water_leak",
+          "label": "Fuite d’eau",
+          "ar_label": "تسرب ماء"
+        },
+        {
+          "id": "wh_tripping",
+          "label": "Disjoncte",
+          "ar_label": "يفصل الكهرباء"
+        },
+        {
+          "id": "wh_loud_noise",
+          "label": "Bruit fort",
+          "ar_label": "ضجيج مرتفع"
+        },
+        {
+          "id": "wh_low_pressure",
+          "label": "Pression faible",
+          "ar_label": "ضغط ضعيف"
+        },
+        {
+          "id": "wh_turns_off",
+          "label": "S’éteint seul",
+          "ar_label": "يتوقف وحده"
+        },
+        {
+          "id": "wh_gas_smell",
+          "label": "Odeur de gaz",
+          "ar_label": "رائحة غاز"
+        },
+        {
+          "id": "wh_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_tv",
+      "label": "Téléviseur",
+      "ar_label": "تلفاز",
+      "issues": [
+        {
+          "id": "tv_not_powering",
+          "label": "Ne s’allume pas",
+          "ar_label": "لا يعمل"
+        },
+        {
+          "id": "tv_no_picture",
+          "label": "Pas d’image",
+          "ar_label": "لا توجد صورة"
+        },
+        {
+          "id": "tv_no_sound",
+          "label": "Pas de son",
+          "ar_label": "لا يوجد صوت"
+        },
+        {
+          "id": "tv_black_screen",
+          "label": "Écran noir",
+          "ar_label": "شاشة سوداء"
+        },
+        {
+          "id": "tv_screen_lines",
+          "label": "Lignes sur écran",
+          "ar_label": "خطوط على الشاشة"
+        },
+        {
+          "id": "tv_blurry_image",
+          "label": "Image floue",
+          "ar_label": "صورة ضبابية"
+        },
+        {
+          "id": "tv_restarts",
+          "label": "Redémarre seul",
+          "ar_label": "يعيد التشغيل تلقائياً"
+        },
+        {
+          "id": "tv_remote_issue",
+          "label": "Télécommande ne marche pas",
+          "ar_label": "الريموت لا يعمل"
+        },
+        {
+          "id": "tv_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_vacuum",
+      "label": "Aspirateur",
+      "ar_label": "مكنسة كهربائية",
+      "issues": [
+        {
+          "id": "vac_not_starting",
+          "label": "Ne démarre pas",
+          "ar_label": "لا تعمل"
+        },
+        {
+          "id": "vac_weak_suction",
+          "label": "Aspiration faible",
+          "ar_label": "شفط ضعيف"
+        },
+        {
+          "id": "vac_loud_noise",
+          "label": "Bruit fort",
+          "ar_label": "ضجيج مرتفع"
+        },
+        {
+          "id": "vac_overheating",
+          "label": "Chauffe beaucoup",
+          "ar_label": "يسخن كثيراً"
+        },
+        {
+          "id": "vac_bad_smell",
+          "label": "Mauvaise odeur",
+          "ar_label": "رائحة كريهة"
+        },
+        {
+          "id": "vac_brush_issue",
+          "label": "Brosse ne tourne pas",
+          "ar_label": "الفرشاة لا تدور"
+        },
+        {
+          "id": "vac_battery_issue",
+          "label": "Batterie ne charge pas",
+          "ar_label": "البطارية لا تشحن"
+        },
+        {
+          "id": "vac_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    },
+    {
+      "id": "appliance_small",
+      "label": "Petit électroménager",
+      "ar_label": "أجهزة منزلية صغيرة",
+      "issues": [
+        {
+          "id": "small_not_starting",
+          "label": "Ne démarre pas",
+          "ar_label": "لا يعمل"
+        },
+        {
+          "id": "small_not_heating",
+          "label": "Ne chauffe pas",
+          "ar_label": "لا يسخن"
+        },
+        {
+          "id": "small_not_spinning",
+          "label": "Ne tourne pas",
+          "ar_label": "لا يدور"
+        },
+        {
+          "id": "small_leak",
+          "label": "Fuite",
+          "ar_label": "تسرب"
+        },
+        {
+          "id": "small_loud_noise",
+          "label": "Bruit fort",
+          "ar_label": "ضجيج مرتفع"
+        },
+        {
+          "id": "small_burnt_smell",
+          "label": "Odeur de brûlé",
+          "ar_label": "رائحة احتراق"
+        },
+        {
+          "id": "small_cable_issue",
+          "label": "Câble abîmé",
+          "ar_label": "كابل تالف"
+        },
+        {
+          "id": "small_button_broken",
+          "label": "Bouton cassé",
+          "ar_label": "زر مكسور"
+        },
+        {
+          "id": "small_other",
+          "label": "Autre",
+          "ar_label": "أخرى"
+        }
+      ]
+    }
+  ]
+}

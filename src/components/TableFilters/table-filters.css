@@ -1,0 +1,5 @@
+.table-filter-drawer { max-width: 480px; }
+.table-filter-field { display: grid; gap: 8px; color: var(--ink, #302b43); font-size: 13px; }
+.table-filter-field input, .table-filter-field select { width: 100%; min-height: 44px; padding: 10px 12px; font: inherit; color: inherit; border: 1px solid #e3deed; border-radius: 8px; background: white; }
+.table-filter-field input:focus-visible, .table-filter-field select:focus-visible { outline: 2px solid var(--violet, #7459dc); outline-offset: 2px; }
+.table-filter-help { color: #666075; font-size: 13px; line-height: 1.6; margin: 0; }

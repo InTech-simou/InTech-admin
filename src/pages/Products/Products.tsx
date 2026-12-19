@@ -6,7 +6,7 @@ export function Products(props: ScreenPageProps) {
   const data = usePageData({ ...props, page: 'Produits' });
   const mutations = useApiMutations({ base: props.base, token: props.token, title: 'produit', refresh: data.refresh, create: { method: 'POST', path: '/admin/shop/products', fields }, update: { method: 'POST', path: item => `/admin/shop/products/${item.id}`, fields }, remove: { method: 'DELETE', path: item => `/admin/shop/products/${item.id}` } });
   const columns = [{ key: 'Produit', label: 'PRODUIT' }, { key: 'Référence', label: 'RÉFÉRENCE' }, { key: 'Catégorie', label: 'CATÉGORIE' }, { key: 'Prix', label: 'PRIX' }, { key: 'Stock', label: 'STOCK' }, { key: 'Statut', label: 'STATUT', status: true }];
-  return <>{mutations.drawer}<CustomTable columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucun produit en boutique." /></>;
+  return <>{mutations.drawer}<CustomTable allRowsLoaded={data.meta?.loaded_all === true} columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucun produit en boutique." /></>;
 }
 
 

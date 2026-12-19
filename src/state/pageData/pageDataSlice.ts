@@ -1,3 +1,5 @@
+import { pageDataScope } from '../../lib/pageDataScope';
+import { collectPages } from '../../lib/pagination';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { apiRequest, endpointForPage, normalizeRow } from '../../config/api';
 import { hasPermission } from '../../lib/access';
@@ -10,6 +12,8 @@ export interface PageDataEntry {
   settings: Record<string, unknown> | null;
   loading: boolean;
   error: string;
+  requestId?: string;
+  scope?: string;
 }
 
 interface PageDataState { byPage: Partial<Record<PageName, PageDataEntry>> }
@@ -21,7 +25,7 @@ const initialState: PageDataState = { byPage: {} };
 
 export const loadPageData = createAsyncThunk<LoadedPage, LoadPageArgs, { rejectValue: { page: PageName; error: string } }>(
   'pageData/load',
-  async ({ base, token, user, page }, { rejectWithValue }) => {
+  async ({ base, token, user, page }, { rejectWithValue, signal }) => {
     try {
       if (page === 'Vue d’ensemble') {
         const [requests, technicians, unassigned] = await Promise.all([
@@ -59,7 +63,9 @@ export const loadPageData = createAsyncThunk<LoadedPage, LoadPageArgs, { rejectV
 
       const endpoint = endpointForPage[page];
       if (!endpoint) return { page, rows: [], meta: null, settings: null };
-      const result = await apiRequest<ApiRecord>(base, token, endpoint[0]);
+      const result = endpoint[1]
+        ? await collectPages(endpoint[0], endpoint[1], path => apiRequest<ApiRecord>(base, token, path, { signal }))
+        : await apiRequest<ApiRecord>(base, token, endpoint[0], { signal });
       if (!endpoint[1]) return { page, rows: [], meta: null, settings: result };
       const list = result[endpoint[1]] || [];
       return {
@@ -81,19 +87,25 @@ const pageDataSlice = createSlice({
   extraReducers(builder) {
     builder
       .addCase(loadPageData.pending, (state, action) => {
-        const entry = state.byPage[action.meta.arg.page] || blankEntry();
+        const scope = pageDataScope(action.meta.arg.base, action.meta.arg.user);
+        const previous = state.byPage[action.meta.arg.page];
+        const entry = previous?.scope === scope ? previous : blankEntry();
+        entry.scope = scope;
         if (!action.meta.arg.silent) { entry.loading = true; entry.error = ''; }
+        entry.requestId = action.meta.requestId;
         state.byPage[action.meta.arg.page] = entry;
       })
       .addCase(loadPageData.fulfilled, (state, action) => {
         const previous = state.byPage[action.payload.page];
+        if (previous?.requestId !== action.meta.requestId) return;
         const sameRows = previous && JSON.stringify(previous.rows) === JSON.stringify(action.payload.rows);
-        state.byPage[action.payload.page] = { ...action.payload, rows: sameRows ? previous.rows : action.payload.rows, loading: false, error: '' };
+        state.byPage[action.payload.page] = { ...action.payload, rows: sameRows ? previous.rows : action.payload.rows, loading: false, error: '', requestId: action.meta.requestId, scope: pageDataScope(action.meta.arg.base, action.meta.arg.user) };
       })
       .addCase(loadPageData.rejected, (state, action) => {
         if (action.meta.arg.silent) return;
         const page = action.payload?.page || action.meta.arg.page;
         const entry = state.byPage[page] || blankEntry();
+        if (entry.requestId !== action.meta.requestId) return;
         entry.loading = false;
         entry.error = action.payload?.error || action.error.message || 'Impossible de charger les données.';
         state.byPage[page] = entry;

@@ -20,5 +20,5 @@ export function Packages(props: ScreenPageProps) {
     remove: { method: 'DELETE', path: item => `/admin/packages/${item.id}` },
   });
   const columns = [{ key: 'Forfait', label: 'FORFAIT' }, { key: 'Prix', label: 'PRIX' }, { key: 'Points', label: 'POINTS' }, { key: 'Mise en avant', label: 'MISE EN AVANT' }, { key: 'Statut', label: 'STATUT', status: true }];
-  return <><CustomTable columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} emptyMessage="Aucun forfait configuré." onCreate={actions.create} onEdit={actions.edit} onDelete={actions.remove} notice={actions.notice} />{actions.drawer}</>;
+  return <><CustomTable allRowsLoaded={data.meta?.loaded_all === true} columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} emptyMessage="Aucun forfait configuré." onCreate={actions.create} onEdit={actions.edit} onDelete={actions.remove} notice={actions.notice} />{actions.drawer}</>;
 }

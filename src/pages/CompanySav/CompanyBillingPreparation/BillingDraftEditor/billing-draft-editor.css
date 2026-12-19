@@ -1,0 +1,19 @@
+.sav-billing-draft { display:grid; gap:14px; padding-top:14px; }
+.sav-billing-draft fieldset { border:0; padding:0; margin:0; min-width:0; display:grid; gap:16px; }
+.sav-billing-draft-help { margin:0; color:#5f596f; font-size:12px; line-height:1.6; }
+.sav-billing-draft-field { display:grid; gap:7px; color:#30264e; font-size:13px; font-weight:600; }
+.sav-billing-draft-field input,.sav-billing-draft-field textarea { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #d7d2e1; border-radius:8px; background:#fff; font:inherit; font-weight:400; color:#30264e; }
+.sav-billing-draft-field small,.sav-billing-expense small { display:block; font-size:12px; line-height:1.5; font-weight:400; color:#5f596f; }
+.sav-billing-draft-label { margin:0 0 8px; font-size:13px; font-weight:600; color:#30264e; }
+.sav-billing-expense { display:grid; grid-template-columns:18px minmax(0,1fr) auto; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid #eeeaf3; font-size:13px; cursor:pointer; }
+.sav-billing-expense input { width:16px; height:16px; min-height:16px; min-width:16px; padding:0; margin:0; accent-color:#7352d6; }
+.sav-billing-expense span { overflow-wrap:anywhere; }
+.sav-billing-expense strong { white-space:nowrap; color:#30264e; font-variant-numeric:tabular-nums; }
+.sav-billing-draft-totals { margin:0; display:grid; gap:9px; padding-top:6px; }
+.sav-billing-draft-totals div { display:flex; justify-content:space-between; gap:16px; color:#30264e; font-size:13px; }
+.sav-billing-draft-totals dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+.sav-billing-draft-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.sav-billing-draft-actions span { color:#5f596f; font-size:12px; }
+.sav-billing-draft :is(input,textarea,button):focus-visible { outline:2px solid #7352d6; outline-offset:3px; }
+.sav-billing-draft fieldset:disabled { opacity:.65; }
+@media(max-width:480px) { .sav-billing-expense { grid-template-columns:18px minmax(0,1fr); } .sav-billing-expense strong { grid-column:2; } .sav-billing-draft-actions .button { width:100%; justify-content:center; } }
