@@ -21,7 +21,7 @@ export function Assignments(props: ScreenPageProps) {
   ];
   return (
     <>
-    <CustomTable
+    <CustomTable allRowsLoaded={data.meta?.loaded_all === true}
       columns={columns}
       rows={data.visibleRows}
       total={data.meta?.total}

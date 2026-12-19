@@ -1,0 +1,4 @@
+.invite-page .login-content { min-height: 100vh; }
+.invite-page .invite-form { display: grid; gap: 16px; margin-top: 20px; }
+.invite-page .invite-form label { display: grid; gap: 8px; color: #33294a; font-size: 13px; font-weight: 600; }
+.invite-page .invite-form input { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid #dedcec; border-radius: 9px; font: inherit; }

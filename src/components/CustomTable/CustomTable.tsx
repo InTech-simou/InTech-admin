@@ -4,6 +4,7 @@ import { ArrowLeft2 as ChevronLeft, ArrowRight2 as ChevronRight, ArrowLeft as Ch
 import { Status } from "../Status";
 import { showToast } from '../ToastCenter/ToastCenter';
 import type { ApiRow } from "../../types";
+import { TableExportButton } from '../TableExportButton';
 
 export interface TableColumn {
   key: keyof ApiRow | string;
@@ -14,6 +15,8 @@ export interface TableColumn {
 }
 
 interface CustomTableProps {
+  toolbarActions?: ReactNode;
+  allRowsLoaded?: boolean;
   columns: TableColumn[];
   rows: ApiRow[];
   total?: number;
@@ -38,6 +41,8 @@ interface CustomTableProps {
 }
 
 export function CustomTable({
+  toolbarActions,
+  allRowsLoaded = false,
   columns,
   rows,
   total,
@@ -156,8 +161,10 @@ export function CustomTable({
     <section ref={panelRef} className={`panel data-table-panel ${onSelect && rowClick ? 'is-row-clickable' : ''}`}>
       {onCreate && headingActionHost && createPortal(<button className="button primary heading-create-button" onClick={onCreate}><Plus size={15} />Ajouter</button>, headingActionHost)}
       <div className="data-table-toolbar">
-        <p>{total ?? rows.length} résultat(s)</p>
+        <p>{allRowsLoaded ? rows.length : total ?? rows.length} résultat(s){allRowsLoaded && total != null && total > rows.length ? ` sur ${total}` : ''}</p>
         <div className="data-table-actions">
+          {toolbarActions}
+          <TableExportButton columns={columns} rows={rows} total={allRowsLoaded ? rows.length : total} title={document.querySelector('h1')?.textContent || 'INTECH'} />
           <button className="button subtle" onClick={onRefresh}><RefreshCw size={15} />Actualiser</button>
         </div>
       </div>
@@ -169,7 +176,7 @@ export function CustomTable({
                 {columns.map((column) => (
                   <th key={column.key}>{column.label}</th>
                 ))}
-                {(onEdit || onDelete || rowActions) && <th className="table-row-actions-heading">ACTIONS</th>}
+                {(onSelect || onEdit || onDelete || rowActions) && <th className="table-row-actions-heading">ACTIONS</th>}
               </tr>
             </thead>
             <tbody>

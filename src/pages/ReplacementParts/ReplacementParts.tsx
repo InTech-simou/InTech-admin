@@ -13,7 +13,7 @@ export function ReplacementParts(props: ScreenPageProps) {
   const data = usePageData({ ...props, page: 'Pièces de rechange' });
   const mutations = useApiMutations({ base: props.base, token: props.token, title: 'pièce de rechange', refresh: data.refresh, create: { method: 'POST', path: '/admin/replacement-parts', fields: createFields, validate: validateScope }, update: { method: 'PUT', path: item => `/admin/replacement-parts/${item.id}`, fields: editFields, validate: validateScope }, remove: { method: 'DELETE', path: item => `/admin/replacement-parts/${item.id}` } });
   const columns = [{ key: 'Pièce', label: 'PIÈCE' }, { key: 'Nom arabe', label: 'NOM ARABE' }, { key: 'Appareils', label: 'APPAREILS COMPATIBLES' }, { key: 'Ordre', label: 'ORDRE' }, { key: 'Statut', label: 'STATUT', status: true }];
-  return <>{devices.error && <div className="api-error" role="alert">Appareils indisponibles : {devices.error}</div>}{mutations.drawer}<CustomTable columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucune pièce de rechange." /></>;
+  return <>{devices.error && <div className="api-error" role="alert">Appareils indisponibles : {devices.error}</div>}{mutations.drawer}<CustomTable allRowsLoaded={data.meta?.loaded_all === true} columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucune pièce de rechange." /></>;
 }
 
 

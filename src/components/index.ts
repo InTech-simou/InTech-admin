@@ -7,3 +7,4 @@ export * from './Sidebar';
 export * from './Status';
 export * from './Topbar';
 export * from './Layout';
+export * from './TechnicianCalendar';

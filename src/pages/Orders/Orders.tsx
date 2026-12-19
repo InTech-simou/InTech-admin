@@ -16,7 +16,7 @@ export function Orders(props: ScreenPageProps) {
     { key: "Date", label: "PASSÉE LE" },
   ];
   return (
-    <>{mutations.drawer}<CustomTable
+    <>{mutations.drawer}<CustomTable allRowsLoaded={data.meta?.loaded_all === true}
       columns={columns}
       rows={data.visibleRows}
       total={data.meta?.total}
