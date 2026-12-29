@@ -98,6 +98,9 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   const diagnostic = item.diagnostic || child.diagnostic || {};
   const review = item.review || {};
   const cancellation = item.cancellation || {};
+  const reported = cancellation.cancelled_by_type === 'client_via_technician';
+  const actors: Record<string, string> = { client: 'Client', technician: 'Technicien', admin: 'Administration', client_via_technician: 'Client (signalé par le technicien)' };
+  const actor = actors[cancellation.cancelled_by_type] || cancellation.cancelled_by || cancellation.actor;
   const workshopTransfer = item.workshop_transfer || child.workshop_transfer || {};
   const electronicTransfer = item.electronic_transfer || child.electronic_transfer || {};
   const warranty = item.warranty_claim_request || {};
@@ -148,7 +151,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
         <div className="request-detail-grid request-detail-subgrid"><DetailValue label="Prestation" value={child.completion_prestation_type} /><DetailValue label="Gaz" value={child.gas_type && `${child.gas_type}${child.gas_quantity ? ` · ${child.gas_quantity}` : ''}`} /><DetailValue label="Note gaz" value={child.gas_note} /></div>
       </DetailSection>}
 
-      {cancellation.reason && <DetailSection title="Annulation" icon={<CircleAlert size={16} />}><p className="request-detail-paragraph">{cancellation.reason}</p><div className="request-detail-grid"><DetailValue label="Annulée par" value={cancellation.cancelled_by || cancellation.actor} /><DetailValue label="Date" value={dateLabel(cancellation.created_at)} /></div></DetailSection>}
+      {cancellation.reason && <DetailSection title="Annulation" icon={<CircleAlert size={16} />}><p className="request-detail-paragraph">{cancellation.reason}</p><div className="request-detail-grid"><DetailValue label="Annulée par" value={actor} />{reported && <DetailValue label="Enregistrée par" value={fullName(cancellation.user) || `Technicien #${cancellation.user_id}`} />}<DetailValue label="Date" value={dateLabel(cancellation.created_at)} /></div></DetailSection>}
       {(warranty.original_request || warranty.problem_type || item.original_request) && <DetailSection title="Garantie" icon={<CheckCircle2 size={16} />}><div className="request-detail-grid"><DetailValue label="Demande d’origine" value={warranty.original_request?.reference_code || warranty.original_request?.id || item.original_request?.reference_code} /><DetailValue label="Type de problème" value={warranty.problem_type} /><DetailValue label="Statut" value={warranty.status || child.status} /></div></DetailSection>}
       {(workshopTransfer.status || electronicTransfer.status || item.workshop_request) && <DetailSection title="Transfert atelier" icon={<Activity size={16} />}><div className="request-detail-grid"><DetailValue label="Atelier" value={workshopTransfer.workshop?.name || item.workshop_request?.workshop?.name} /><DetailValue label="État atelier" value={workshopTransfer.status || item.workshop_request?.status} /><DetailValue label="Transfert électronique" value={electronicTransfer.status} /><DetailValue label="Raison du transfert" value={child.transfer_reason} /></div></DetailSection>}
       {(review.rating != null || review.comment) && <DetailSection title="Évaluation client" icon={<CheckCircle2 size={16} />}><div className="request-detail-grid"><DetailValue label="Note" value={review.rating != null ? `${review.rating} / 5` : null} /><DetailValue label="Commentaire" value={review.comment} /></div></DetailSection>}
