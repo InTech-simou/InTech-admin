@@ -5,8 +5,8 @@ export type PageName =
   | 'Prestations' | 'Domaines de diagnostic' | 'Appareils' | 'Forfaits'
   | 'Demandes forfaits' | 'Prix par wilaya' | 'Catégories' | 'Marques'
   | 'Produits' | 'Commandes' | 'Pièces de rechange' | 'Magasins partenaires'
-  | 'Codes promo' | 'Réglages' | 'Administrateurs' | 'Mon profil'
-  | 'SAV entreprises';
+  | 'Historique des opérations' | 'Codes promo' | 'Réglages' | 'Administrateurs' | 'Mon profil'
+  | 'SAV entreprises' | 'Demandes SAV' | 'Accueil entreprise' | 'Appareils SAV' | 'Techniciens SAV' | 'Pièces SAV';
 
 export interface NavigationGroup {
   label: string;
@@ -21,6 +21,7 @@ export interface AdminUser {
   phone_number?: string;
   admin_role?: string;
   admin_permissions?: string[];
+  sav_company?: { id: number; name: string; logo_url?: string | null } | null;
 }
 
 export interface ApiSession {
@@ -32,6 +33,7 @@ export interface ApiSession {
 export type ApiRecord = Record<string, any>;
 
 export interface ApiRow extends Record<string, string | number | boolean | undefined> {
+  Priorité?: string;
   _id?: string | number;
   _raw?: string;
   Référence?: string | number;

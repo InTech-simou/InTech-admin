@@ -1,0 +1,1 @@
+export { CompanyHome } from './CompanyHome';

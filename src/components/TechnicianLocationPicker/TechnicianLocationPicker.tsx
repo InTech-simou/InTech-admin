@@ -7,13 +7,15 @@ type Props = {
   latitude: number | null;
   longitude: number | null;
   onChange: (latitude: number, longitude: number) => void;
+  title?: string;
+  description?: string;
 };
 
 const ALGIERS: [number, number] = [36.7538, 3.0588];
 const TILE_URL = import.meta.env.VITE_MAP_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 export function TechnicianLocationPicker(props: Props) {
-  const { latitude, longitude, onChange } = props;
+  const { latitude, longitude, onChange, title = 'Position de départ du technicien', description = 'Zoomez sur sa ville, puis cliquez sur sa position habituelle. Le point choisi sera enregistré automatiquement.' } = props;
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markerRef = useRef<L.CircleMarker | null>(null);
@@ -44,9 +46,9 @@ export function TechnicianLocationPicker(props: Props) {
   }, [latitude, longitude]);
 
   return <div className="technician-location-picker">
-    <strong>Position de départ du technicien</strong>
-    <p>Zoomez sur sa ville, puis cliquez sur sa position habituelle. Le point choisi sera enregistré automatiquement.</p>
-    <div ref={containerRef} className="technician-location-map" role="application" aria-label="Carte pour choisir la position du technicien" />
+    <strong>{title}</strong>
+    <p>{description}</p>
+    <div ref={containerRef} className="technician-location-map" role="application" aria-label={title} />
     <div className="technician-location-selected" role="status">{latitude !== null && longitude !== null ? `Position choisie : ${latitude.toFixed(6)}, ${longitude.toFixed(6)}` : 'Aucune position choisie'}</div>
   </div>;
 }
