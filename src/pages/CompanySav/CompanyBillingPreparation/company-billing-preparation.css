@@ -1,0 +1,26 @@
+.company-billing-drawer { width: min(760px, 100%); }
+.company-billing-body { display: grid; align-content: start; gap: 14px; }
+.company-billing-intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid #e8e2f6; border-radius: 12px; background: #f8f5ff; }
+.company-billing-intro strong { color: #30264e; font-size: 15px; }
+.company-billing-intro p { margin: 6px 0 0; color: #756d84; font-size: 12px; line-height: 1.5; }
+.company-billing-intro button { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 1px solid #ddd3f5; border-radius: 9px; background: #fff; color: #6b4fc5; cursor: pointer; }
+.company-billing-item { padding: 17px; border: 1px solid #e8e6ee; border-radius: 12px; background: #fff; }
+.company-billing-item-head, .company-billing-meta, .company-billing-detail p { display: flex; justify-content: space-between; gap: 12px; }
+.company-billing-item-head > div { display: grid; gap: 4px; }
+.company-billing-item-head strong { color: #292441; font-size: 14px; }
+.company-billing-item-head span, .company-billing-meta { color: #797486; font-size: 12px; }
+.company-billing-total { display: grid; gap: 3px; color: #6750b9 !important; font-weight: 700; text-align: right; white-space: nowrap; }
+.company-billing-total small { color: #898199; font-size: 10px; font-weight: 500; }
+.company-billing-meta { flex-wrap: wrap; margin-top: 12px; }
+.company-billing-item details { margin-top: 14px; border-top: 1px dashed #ded9e9; padding-top: 11px; font-size: 12px; }
+.company-billing-item summary { color: #674bc2; font-weight: 700; cursor: pointer; }
+.company-billing-detail { margin-top: 12px; }
+.company-billing-detail > strong { color: #363047; }
+.company-billing-detail p { margin: 7px 0; color: #6d6879; }
+.company-billing-detail p span { white-space: nowrap; }
+.company-billing-state, .company-billing-error { padding: 20px; border: 1px solid #e8e6ee; border-radius: 10px; color: #756f82; text-align: center; font-size: 13px; }
+.company-billing-error { border-color: #f2d8d8; color: #b13d3d; }
+.company-billing-pages { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.company-billing-pages button { padding: 8px 12px; border: 1px solid #e2dcec; border-radius: 8px; background: #fff; color: #6650b3; cursor: pointer; }
+.company-billing-pages button:disabled, .company-billing-intro button:disabled { opacity: .5; cursor: not-allowed; }
+.company-billing-pages button:focus-visible, .company-billing-intro button:focus-visible, .company-billing-item summary:focus-visible { outline: 2px solid #7455d8; outline-offset: 2px; }

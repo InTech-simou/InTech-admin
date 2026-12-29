@@ -72,7 +72,7 @@ export function DashboardLayout() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   useEffect(() => {
-    if (!session) { setUnreadCount(0); return; }
+    if (!session || session.user.admin_role === 'sav_company') { setUnreadCount(0); return; }
     let active = true;
     let initialized = false;
     let inFlight = false;
@@ -135,7 +135,7 @@ export function DashboardLayout() {
         <Topbar
           user={sessionUser}
           onMenu={() => setMobileNav(true)}
-          onHome={() => go('Vue d’ensemble')}
+          onHome={() => go(sessionUser.admin_role === 'sav_company' ? 'Accueil entreprise' : 'Vue d’ensemble')}
           onNotifications={() => setNotificationsOpen((open) => !open)}
           unreadCount={unreadCount}
           onLogout={() => {
@@ -161,9 +161,9 @@ export function DashboardLayout() {
           <div className="page-heading">
             <div>
               <h1>
-                {page === "Vue d’ensemble" ? "Tableau de bord" : page}
+                {page === "Vue d’ensemble" || page === "Accueil entreprise" ? "Tableau de bord" : page}
               </h1>
-              {page !== "Vue d’ensemble" && <p>
+              {page !== "Vue d’ensemble" && page !== "Accueil entreprise" && <p>
                 {pageDescriptions[page] || "Suivez et gérez cette partie de votre service InTech."}
               </p>}
             </div>
@@ -204,9 +204,9 @@ export function DashboardLayout() {
             <b>
               intech<span className="brand-period">.</span>
             </b>{" "}
-            Espace d’administration
+            {sessionUser.admin_role === 'sav_company' ? 'Espace entreprise' : 'Espace d’administration'}
           </span>
-          <span>API InTech · mode lecture</span>
+          <span>{sessionUser.admin_role === 'sav_company' ? 'Powered by INTECH' : 'API InTech · mode lecture'}</span>
         </footer>
       </div>
       {selected && (
@@ -242,6 +242,7 @@ export function DashboardLayout() {
               id={selected.apiId}
               selected={selected}
               canAssign={hasPermission(sessionUser, "assignments")}
+              readOnly={sessionUser.admin_role === 'sav_company'}
               onGoAssign={() => go("Assignation")}
             />
           </section>
