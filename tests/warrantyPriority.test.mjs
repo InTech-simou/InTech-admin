@@ -11,3 +11,9 @@ test('only open repair warranty claims are marked urgent in dashboard tables', (
   assert.equal(warrantyPriorityLabel({ reparation_type:'company_sav',domicile_request:{status:'Pending'} }), 'Normale');
   for (const status of ['Completed','Cancelled','Final Price Rejected']) assert.equal(warrantyPriorityLabel({ reparation_type:'warranty',domicile_request:{status} }), 'Normale');
 });
+
+test('manual urgency is distinct from warranty and ends when closed', () => {
+  assert.equal(warrantyPriorityLabel({is_urgent:true}), 'Urgente');
+  assert.equal(warrantyPriorityLabel({is_urgent:true, sav_company_request:{repair_status:'COMPLETED'}}), 'Normale');
+  assert.equal(warrantyPriorityLabel({is_urgent:true, reparation_type:'warranty', domicile_request:{status:'Pending'}}), 'Urgente · Garantie');
+});
