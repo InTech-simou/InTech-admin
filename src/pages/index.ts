@@ -20,3 +20,4 @@ export * from './Settings';
 export * from './Administrators';
 export * from './Profile';
 export * from './Login';
+export * from './OperationHistory';

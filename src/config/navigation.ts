@@ -8,11 +8,12 @@ import {
 import type { NavigationGroup, PageName } from '../types';
 
 export const navGroups: NavigationGroup[] = [
+  { label: 'ESPACE ENTREPRISE', items: [['Accueil entreprise', LayoutDashboard], ['Demandes SAV', ClipboardList], ['Appareils SAV', Laptop], ['Techniciens SAV', Wrench], ['Pièces SAV', Package]] },
   { label: 'ACTIVITÉ', items: [['Vue d’ensemble', LayoutDashboard], ['Demandes', ClipboardList], ['Techniciens', Wrench], ['Clients', Users], ['Assignation', ArrowDownUp], ['SAV entreprises', Store]] },
   { label: 'CONFIGURATION', items: [['Prestations', BriefcaseBusiness], ['Domaines de diagnostic', Activity], ['Appareils', Laptop], ['Forfaits', Coins], ['Demandes forfaits', CreditCard], ['Prix par wilaya', MapPin]] },
   { label: 'BOUTIQUE', items: [['Catégories', Boxes], ['Marques', BadgeCheck], ['Produits', Package], ['Commandes', ShoppingBag], ['Pièces de rechange', Store], ['Magasins partenaires', Store], ['Codes promo', Tag]] },
 ];
-export const bottomNav: [PageName, typeof Settings2][] = [['Réglages', Settings2]];
+export const bottomNav: [PageName, typeof Settings2][] = [['Réglages', Settings2], ['Administrateurs', Users], ['Historique des opérations', Activity]];
 export const pageRoutes: Record<PageName, string> = {
   'Vue d’ensemble': '/',
   Demandes: '/requests',
@@ -34,8 +35,14 @@ export const pageRoutes: Record<PageName, string> = {
   'Codes promo': '/promo-codes',
   Réglages: '/settings',
   Administrateurs: '/administrators',
+  'Historique des opérations': '/operation-history',
   'Mon profil': '/profile',
   'SAV entreprises': '/company-sav',
+  'Demandes SAV': '/company-requests',
+  'Accueil entreprise': '/company-home',
+  'Appareils SAV': '/company-devices',
+  'Techniciens SAV': '/company-technicians',
+  'Pièces SAV': '/company-parts',
 };
 export const pagePermission: Partial<Record<PageName, string>> = {
   Demandes: 'requests', 'Vue d’ensemble': 'requests', Assignation: 'assignments', Clients: 'clients', Techniciens: 'technicians',
@@ -44,8 +51,12 @@ export const pagePermission: Partial<Record<PageName, string>> = {
   'Codes promo': 'promo_codes', 'Pièces de rechange': 'prestation_options', 'Magasins partenaires': 'spare_parts_shops',
   Catégories: 'shop', Marques: 'shop', Produits: 'shop', Commandes: 'shop', Réglages: 'settings', Administrateurs: 'super_admin',
   'SAV entreprises': 'super_admin',
+  'Historique des opérations': 'super_admin',
+  'Demandes SAV': 'company_portal',
+  'Accueil entreprise': 'company_portal', 'Appareils SAV': 'company_portal', 'Techniciens SAV': 'company_portal', 'Pièces SAV': 'company_portal',
 };
 export const pageDescriptions: Record<string, string> = {
+  'Historique des opérations': 'Retrouvez les opérations, les comptes concernés et les erreurs de l’API.',
   Demandes: 'Consultez les demandes de réparation et leur avancement.',
   Techniciens: 'Suivez les inscriptions et l’activité du réseau de techniciens.',
   Clients: 'Consultez les comptes clients et leurs demandes.',
@@ -59,4 +70,8 @@ export const pageDescriptions: Record<string, string> = {
   Réglages: 'Paramétrez les règles de gestion du service.',
   'Mon profil': 'Consultez les informations de votre compte et vos accès.',
   'SAV entreprises': 'Gérez la couverture SAV des appareils placés dans les magasins.',
+  'Demandes SAV': 'Suivez les réparations couvertes et les contacts hors garantie transmis à INTECH.',
+  'Appareils SAV': 'Consultez les appareils pris en charge dans votre convention SAV.',
+  'Techniciens SAV': 'Consultez les techniciens liés à votre entreprise.',
+  'Pièces SAV': 'Consultez les pièces compatibles avec vos appareils.',
 };
