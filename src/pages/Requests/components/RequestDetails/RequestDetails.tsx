@@ -1,3 +1,4 @@
+import { RequestExtraCharges, readExtraCharges } from './RequestExtraCharges';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Activity, ArrowRight2 as ArrowUpRight, Calendar as CalendarClock, TickCircle as CheckCircle2, Danger as CircleAlert, Clock as Clock3, Location as MapPin, Call as Phone, Refresh as RefreshCw, Profile as UserRound, Setting2 as Wrench } from 'iconsax-react';
 import { API_BASE_URL, apiRequest, normalizeApiBase } from '../../../../config/api';
@@ -96,6 +97,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   const problems = listify(item.problem).map(String);
   const prices = [['Estimation initiale', child.price_before_discount], ['Prix final client', child.client_final_price ?? child.final_price], ['Frais d’inspection', child.inspection_fee], ['Revenu technicien', child.technician_earnings], ['Coût du gaz', child.gas_cost]].filter(([, value]) => value != null && value !== '');
   const diagnostic = item.diagnostic || child.diagnostic || {};
+  const extraCharges = readExtraCharges(child.extra_charges);
   const review = item.review || {};
   const cancellation = item.cancellation || {};
   const reported = cancellation.cancelled_by_type === 'client_via_technician';
@@ -150,6 +152,8 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
         <div className="request-detail-grid">{prices.map(([label, value]) => <DetailValue key={String(label)} label={String(label)} value={amountLabel(value)} />)}</div>
         <div className="request-detail-grid request-detail-subgrid"><DetailValue label="Prestation" value={child.completion_prestation_type} /><DetailValue label="Gaz" value={child.gas_type && `${child.gas_type}${child.gas_quantity ? ` · ${child.gas_quantity}` : ''}`} /><DetailValue label="Note gaz" value={child.gas_note} /></div>
       </DetailSection>}
+
+      {extraCharges.length > 0 && <DetailSection title="Frais supplémentaires" icon={<CalendarClock size={16} />}><RequestExtraCharges base={base} charges={extraCharges} /></DetailSection>}
 
       {cancellation.reason && <DetailSection title="Annulation" icon={<CircleAlert size={16} />}><p className="request-detail-paragraph">{cancellation.reason}</p><div className="request-detail-grid"><DetailValue label="Annulée par" value={actor} />{reported && <DetailValue label="Enregistrée par" value={fullName(cancellation.user) || `Technicien #${cancellation.user_id}`} />}<DetailValue label="Date" value={dateLabel(cancellation.created_at)} /></div></DetailSection>}
       {(warranty.original_request || warranty.problem_type || item.original_request) && <DetailSection title="Garantie" icon={<CheckCircle2 size={16} />}><div className="request-detail-grid"><DetailValue label="Demande d’origine" value={warranty.original_request?.reference_code || warranty.original_request?.id || item.original_request?.reference_code} /><DetailValue label="Type de problème" value={warranty.problem_type} /><DetailValue label="Statut" value={warranty.status || child.status} /></div></DetailSection>}
