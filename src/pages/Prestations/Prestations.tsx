@@ -20,7 +20,7 @@ export function Prestations(props: ScreenPageProps) {
   const mutations = useApiMutations({ base: props.base, token: props.token, title: 'prestation', refresh: data.refresh,
     create: { method: 'POST', path: '/admin/prestation-options', fields: [...createFields, deviceField] }, update: { method: 'PUT', path: item => `/admin/prestation-options/${item.id}`, fields: [...editFields, deviceField] }, remove: { method: 'DELETE', path: item => `/admin/prestation-options/${item.id}` } });
   const columns = [{ key: 'Prestation', label: 'PRESTATION' }, { key: 'Afficher dans', label: 'AFFICHER DANS' }, { key: 'Appareils', label: 'APPAREILS CONCERNÉS' }, { key: 'Sous-options', label: 'SOUS-OPTIONS' }, { key: 'Type de saisie', label: 'TYPE DE SAISIE' }, { key: 'Statut', label: 'STATUT', status: true }];
-  return <>{devices.error && <div className="api-error" role="alert">Appareils indisponibles : {devices.error}</div>}{mutations.drawer}<CustomTable columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucune prestation configurée." /></>;
+  return <>{devices.error && <div className="api-error" role="alert">Appareils indisponibles : {devices.error}</div>}{mutations.drawer}<CustomTable allRowsLoaded={data.meta?.loaded_all === true} columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucune prestation configurée." /></>;
 }
 
 
