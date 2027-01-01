@@ -1,0 +1,27 @@
+.request-assign-overlay .assignment-urgency {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #25243d;
+}
+.request-assign-overlay .assignment-urgency input[type=checkbox] {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: #bd2735;
+}
+.assignment-urgency small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #62647c;
+}
+.assignment-urgency:has(:checked) span { color: #ac2231; }

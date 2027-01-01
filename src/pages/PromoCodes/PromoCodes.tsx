@@ -6,7 +6,7 @@ export function PromoCodes(props: ScreenPageProps) {
   const data = usePageData({ ...props, page: 'Codes promo' });
   const mutations = useApiMutations({ base: props.base, token: props.token, title: 'code promo', refresh: data.refresh, create: { method: 'POST', path: '/admin/promo-codes', fields }, update: { method: 'POST', path: item => `/admin/promo-codes/${item.id}`, fields }, remove: { method: 'DELETE', path: item => `/admin/promo-codes/${item.id}` } });
   const columns = [{ key: 'Code', label: 'CODE' }, { key: 'Réduction', label: 'RÉDUCTION' }, { key: 'Utilisations', label: 'UTILISATIONS' }, { key: 'Expiration', label: 'EXPIRATION' }, { key: 'Statut', label: 'STATUT', status: true }];
-  return <>{mutations.drawer}<CustomTable columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucun code promotionnel." /></>;
+  return <>{mutations.drawer}<CustomTable allRowsLoaded={data.meta?.loaded_all === true} columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucun code promotionnel." /></>;
 }
 
 

@@ -1,3 +1,4 @@
+import './urgency.css';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Warning2 as AlertTriangle, Briefcase as BriefcaseBusiness, TickCircle as Check, Coin as Coins, Refresh as LoaderCircle, Location as MapPin, Refresh as RefreshCw, SearchNormal as Search, Star, Setting2 as Wrench, CloseCircle as X } from 'iconsax-react';
 import { apiRequest } from '../../../../config/api';
@@ -16,12 +17,15 @@ function eligibleList(result: ApiRecord): ApiRecord[] {
   return list as ApiRecord[];
 }
 
-export function AssignTechnicianDrawer({ base, token, row, onClose, onAssigned }: AssignTechnicianDrawerProps) {
+export function AssignTechnicianDrawer(props: AssignTechnicianDrawerProps) {
+  const { base, token, row, onClose, onAssigned } = props;
   const request = rowRequest(row);
   const child = request.sav_company_request || request.ac_request || request.domicile_request || request;
   const type = request.sav_company_request || request.reparation_type === 'company_sav' ? 'company_sav' : request.ac_request || request.type === 'ac' || request.reparation_type === 'ac' ? 'ac' : 'domicile';
   const eligiblePath = type === 'company_sav' ? `/admin/company-sav-requests/${child.id}/eligible-technicians` : `/admin/assignments/${type}/${child.id}/eligible-technicians`;
   const assignPath = type === 'company_sav' ? `/admin/company-sav-requests/${child.id}/assign` : `/admin/assignments/${type}/${child.id}/assign`;
+  const warranty = request.reparation_type === 'warranty';
+  const [urgent, setUrgent] = useState(request.is_urgent === true);
   const [technicians, setTechnicians] = useState<ApiRecord[]>([]);
   const [technicianId, setTechnicianId] = useState('');
   const [search, setSearch] = useState('');
@@ -29,6 +33,14 @@ export function AssignTechnicianDrawer({ base, token, row, onClose, onAssigned }
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  function toggleUrgency() {
+    setUrgent(value => !value);
+  }
+
+  useEffect(() => {
+    setUrgent(request.is_urgent === true);
+  }, [eligiblePath, request.is_urgent]);
 
   useEffect(() => {
     let alive = true;
@@ -51,7 +63,7 @@ export function AssignTechnicianDrawer({ base, token, row, onClose, onAssigned }
     if (!technicianId) return;
     setBusy(true); setError('');
     try {
-      await apiRequest(base, token, assignPath, { method: 'POST', body: JSON.stringify({ technician_id: Number(technicianId) }) });
+      await apiRequest(base, token, assignPath, { method: 'POST', body: JSON.stringify({ technician_id: Number(technicianId), ...(!warranty && { is_urgent: urgent }) }) });
       onAssigned();
     } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)); }
     finally { setBusy(false); }
@@ -80,6 +92,12 @@ export function AssignTechnicianDrawer({ base, token, row, onClose, onAssigned }
           })}
           {!filteredTechnicians.length && <div className="request-tech-no-results">Aucun technicien ne correspond à « {search} ».</div>}
         </div>
+        {!warranty && (
+          <label className="assignment-urgency">
+            <input type="checkbox" checked={urgent} disabled={busy} onChange={toggleUrgency} />
+            <span>Marquer comme urgente<small>Un bandeau rouge « Urgent » apparaîtra sur la demande du technicien.</small></span>
+          </label>
+        )}
         {selectedTechnician?.needs_funding && <div className="request-assign-warning"><AlertTriangle size={16} /><span>Ce technicien n’a pas de points disponibles. L’API le propose comme éligible, mais vérifiez sa situation avant l’affectation.</span></div>}
         {error && <div className="api-error" role="alert">{error}</div>}
         <div className="mutation-actions"><button type="button" className="button subtle" onClick={onClose} disabled={busy}>Annuler</button><button className="button primary" disabled={!technicianId || busy}>{busy ? <LoaderCircle className="spin" size={15} /> : <Wrench size={15} />}{busy ? 'Envoi…' : 'Proposer la demande'}</button></div>
