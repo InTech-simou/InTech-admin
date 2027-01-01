@@ -1,4 +1,5 @@
 import { RequestExtraCharges, readExtraCharges } from './RequestExtraCharges';
+import { requestHistory } from './history';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Activity, ArrowRight2 as ArrowUpRight, Calendar as CalendarClock, TickCircle as CheckCircle2, Danger as CircleAlert, Clock as Clock3, Location as MapPin, Call as Phone, Refresh as RefreshCw, Profile as UserRound, Setting2 as Wrench } from 'iconsax-react';
 import { API_BASE_URL, apiRequest, normalizeApiBase } from '../../../../config/api';
@@ -57,7 +58,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   const canceled = /cancel/i.test(String(currentStatus));
   const closed = canceled || /completed|terminée/i.test(String(currentStatus));
   const statusTone = canceled ? 'cancelled' : /completed|terminée/i.test(String(currentStatus)) ? 'complete' : /pending|waiting/i.test(String(currentStatus)) ? 'waiting' : 'active';
-  const explicitHistory = child.status_history || child.statusHistory || child.histories || item.status_history || item.history;
+  const explicitHistory = useMemo(() => requestHistory(child, item), [child, item]);
   const hasExplicitHistory = Array.isArray(explicitHistory) && explicitHistory.length > 0;
   const nextStep = closed
     ? canceled ? 'Le dossier est annulé. Consultez le motif et les dernières étapes ci-dessous.' : item.reparation_type === 'company_sav' ? 'La réparation SAV est terminée. INTECH peut préparer la facture pour l’entreprise.' : 'Le dossier est terminé. Consultez le diagnostic, le prix final et l’évaluation client.'
