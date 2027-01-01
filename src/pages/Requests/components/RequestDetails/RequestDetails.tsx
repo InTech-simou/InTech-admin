@@ -1,5 +1,6 @@
 import { RequestExtraCharges, readExtraCharges } from './RequestExtraCharges';
 import { requestHistory } from './history';
+import { RequestClientDecisions } from './RequestClientDecisions';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Activity, ArrowRight2 as ArrowUpRight, Calendar as CalendarClock, TickCircle as CheckCircle2, Danger as CircleAlert, Clock as Clock3, Location as MapPin, Call as Phone, Refresh as RefreshCw, Profile as UserRound, Setting2 as Wrench } from 'iconsax-react';
 import { API_BASE_URL, apiRequest, normalizeApiBase } from '../../../../config/api';
@@ -161,6 +162,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
       {(workshopTransfer.status || electronicTransfer.status || item.workshop_request) && <DetailSection title="Transfert atelier" icon={<Activity size={16} />}><div className="request-detail-grid"><DetailValue label="Atelier" value={workshopTransfer.workshop?.name || item.workshop_request?.workshop?.name} /><DetailValue label="État atelier" value={workshopTransfer.status || item.workshop_request?.status} /><DetailValue label="Transfert électronique" value={electronicTransfer.status} /><DetailValue label="Raison du transfert" value={child.transfer_reason} /></div></DetailSection>}
       {(review.rating != null || review.comment) && <DetailSection title="Évaluation client" icon={<CheckCircle2 size={16} />}><div className="request-detail-grid"><DetailValue label="Note" value={review.rating != null ? `${review.rating} / 5` : null} /><DetailValue label="Commentaire" value={review.comment} /></div></DetailSection>}
 
+      {Array.isArray(item.client_decisions) && item.client_decisions.length > 0 && <DetailSection title="Décision du client déclarée par le technicien" icon={<CheckCircle2 size={16} />}><RequestClientDecisions decisions={item.client_decisions} /></DetailSection>}
       <DetailSection title="Historique du dossier" icon={<Clock3 size={16} />}>
         {!hasExplicitHistory && timeline.length > 0 && <p className="request-detail-hint">L’API ne fournit pas de journal complet pour ce dossier. Les dates disponibles sont affichées ci-dessous.</p>}
         {timeline.length ? <ol className="request-timeline">{timeline.map((event, index) => <li key={`${event.title}-${index}`} className={index === timeline.length - 1 ? 'current' : ''}><span className="request-timeline-dot" /><div><b>{event.title}</b>{event.detail && <p>{event.detail}</p>}<small>{dateLabel(event.date)}</small></div></li>)}</ol> : <p className="request-detail-hint">Aucun historique d’étapes n’est retourné par l’API pour cette demande.</p>}
