@@ -6,7 +6,7 @@ export function PartnerShops(props: ScreenPageProps) {
   const data = usePageData({ ...props, page: 'Magasins partenaires' });
   const mutations = useApiMutations({ base: props.base, token: props.token, title: 'magasin partenaire', refresh: data.refresh, create: { method: 'POST', path: '/admin/spare-parts-shops', fields }, update: { method: 'POST', path: item => `/admin/spare-parts-shops/${item.id}`, fields }, remove: { method: 'DELETE', path: item => `/admin/spare-parts-shops/${item.id}` } });
   const columns = [{ key: 'Magasin', label: 'MAGASIN' }, { key: 'Catégorie', label: 'CATÉGORIE' }, { key: 'Adresse', label: 'ADRESSE' }, { key: 'Téléphone', label: 'TÉLÉPHONE' }, { key: 'Ouvert', label: 'OUVERT' }, { key: 'Statut', label: 'STATUT', status: true }];
-  return <>{mutations.drawer}<CustomTable columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucun magasin partenaire." /></>;
+  return <>{mutations.drawer}<CustomTable allRowsLoaded={data.meta?.loaded_all === true} columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucun magasin partenaire." /></>;
 }
 
 
