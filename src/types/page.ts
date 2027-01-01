@@ -11,6 +11,7 @@ export interface ScreenPageProps {
 
 
 export interface ApiMeta {
+  loaded_all?: boolean;
   total?: number;
   technicians?: number;
   unassigned?: number;

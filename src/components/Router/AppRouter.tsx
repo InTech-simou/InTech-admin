@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { initialPageFor } from "../../lib/access";
 import { pageRoutes } from "../../config/navigation";
 import { LoginPage } from "../../pages/Login";
+import { AcceptInvite } from "../../pages/AcceptInvite";
 import { restoreSession, useAppDispatch, useAppSelector } from "../../state";
 import type { PageName } from "../../types";
 import { DashboardLayout } from "../Layout";
@@ -24,6 +25,7 @@ function DefaultRoute() {
 }
 
 const routes: [string, PageName][] = [
+  ["operation-history", "Historique des opérations"],
   ["requests", "Demandes"],
   ["technicians", "Techniciens"],
   ["clients", "Clients"],
@@ -45,6 +47,11 @@ const routes: [string, PageName][] = [
   ["administrators", "Administrateurs"],
   ["profile", "Mon profil"],
   ["company-sav", "SAV entreprises"],
+  ["company-requests", "Demandes SAV"],
+  ["company-home", "Accueil entreprise"],
+  ["company-devices", "Appareils SAV"],
+  ["company-technicians", "Techniciens SAV"],
+  ["company-parts", "Pièces SAV"],
 ];
 
 export function AppRouter() {
@@ -55,6 +62,7 @@ export function AppRouter() {
   return (
     <Routes>
       <Route path="/login" element={<LoginRoute />} />
+      <Route path="/accept-invite" element={<AcceptInvite />} />
       <Route element={<RequiredAuth />}>
         <Route element={<DashboardLayout />}>
           <Route index element={<DefaultRoute />} />

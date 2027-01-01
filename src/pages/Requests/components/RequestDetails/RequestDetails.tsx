@@ -1,3 +1,4 @@
+import { RequestExtraCharges, readExtraCharges } from './RequestExtraCharges';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Activity, ArrowRight2 as ArrowUpRight, Calendar as CalendarClock, TickCircle as CheckCircle2, Danger as CircleAlert, Clock as Clock3, Location as MapPin, Call as Phone, Refresh as RefreshCw, Profile as UserRound, Setting2 as Wrench } from 'iconsax-react';
 import { API_BASE_URL, apiRequest, normalizeApiBase } from '../../../../config/api';
@@ -8,7 +9,7 @@ import { CompanySavVerification } from '../CompanySavVerification';
 import { AssignTechnicianDrawer } from '../AssignTechnicianDrawer';
 import { AvailabilitySlots } from '../AvailabilitySlots';
 
-interface RequestDetailsProps { base: string; token: string; id: string | number | undefined; selected: RequestSummary; canAssign: boolean; onGoAssign: () => void }
+interface RequestDetailsProps { base: string; token: string; id: string | number | undefined; selected: RequestSummary; canAssign: boolean; onGoAssign: () => void; readOnly?: boolean }
 const statusNames: Record<string, string> = { Pending: 'En attente', 'Technician Assigned': 'Technicien assigné', 'On Way': 'En route', Arrived: 'Technicien arrivé', 'Diagnostic Report': 'Diagnostic en cours', 'Waiting Confirmation': 'Validation client attendue', 'Offer Rejected': 'Proposition refusée', 'Waiting Start Reparation': 'Réparation à démarrer', 'Waiting Location Confirmation': 'Confirmation du lieu attendue', 'Waiting Prestation Confirmation': 'Validation du prix attendue', 'Final Price Rejected': 'Prix final refusé', 'Waiting for technician to mark it complete': 'Finalisation technicien', Completed: 'Terminée', Cancelled: 'Annulée', 'Under Diagnostic': 'Diagnostic atelier', 'Waiting Client Confirmation': 'Validation client attendue', Ongoing: 'Réparation en cours', 'Waiting Acceptance': 'Acceptation attendue', Accepted: 'Acceptée', 'In Repair': 'Réparation en cours', 'Ready For Pickup': 'Prête à récupérer', 'Not Repairable': 'Non réparable' };
 const serviceNames: Record<string, string> = { domicile: 'Réparation à domicile', ac: 'Climatisation', workshop: 'Atelier', warranty: 'Garantie', company_sav: 'SAV entreprise' };
 const dateLabel = (value: unknown) => { if (!value) return '—'; const date = new Date(String(value)); return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('fr-DZ', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Algiers' }); };
@@ -25,7 +26,7 @@ function DetailValue({ label, value }: { label: string; value: unknown }) {
   return <div className="request-detail-value"><span>{label}</span><b style={{ whiteSpace: 'pre-line' }}>{String(value)}</b></div>;
 }
 
-export function RequestDetails({ base, token, id, selected, canAssign, onGoAssign }: RequestDetailsProps) {
+export function RequestDetails({ base, token, id, selected, canAssign, onGoAssign, readOnly = false }: RequestDetailsProps) {
   const [request, setRequest] = useState<ApiRecord | null>(null);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
@@ -42,9 +43,9 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   useEffect(() => {
     let alive = true; setError('');
     if (!id) { setError('La référence API de cette demande est indisponible.'); return () => { alive = false; }; }
-    apiRequest<ApiRecord>(base, token, `/admin/requests/${id}`).then(result => { if (alive) setRequest(result.request || result); }).catch(cause => { if (alive) setError(cause instanceof Error ? cause.message : String(cause)); });
+    apiRequest<ApiRecord>(base, token, readOnly ? `/admin/company-portal/requests/${id}` : `/admin/requests/${id}`).then(result => { if (alive) setRequest(result.request || result); }).catch(cause => { if (alive) setError(cause instanceof Error ? cause.message : String(cause)); });
     return () => { alive = false; };
-  }, [base, token, id, reloadKey]);
+  }, [base, token, id, reloadKey, readOnly]);
 
   const item = request || {};
   const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item.sav_company_request || {};
@@ -65,6 +66,8 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
     : child.assignment_status === 'pending' && technicianId ? 'La demande a été proposée au technicien. Sa réponse est encore attendue.'
     : item.reparation_type === 'company_sav' && (child.repair_status === 'REPAIR_RECORDED' || child.repair) ? 'Les travaux sont enregistrés. La clôture de la réparation reste à faire.'
     : item.reparation_type === 'company_sav' && (child.repair_status === 'DIAGNOSED' || child.diagnostic) ? 'Le diagnostic SAV est enregistré. La réparation est la prochaine étape.'
+    : item.reparation_type === 'company_sav' && child.arrived_at ? 'Le technicien est arrivé. Il doit identifier l’appareil avant le diagnostic.'
+    : item.reparation_type === 'company_sav' && child.journey_started_at ? 'Le technicien est en route vers le client.'
     : item.reparation_type === 'company_sav' && child.verification_status !== 'VERIFIED' ? 'Appelez le client et vérifiez les informations avant l’assignation.'
     : item.reparation_type === 'company_sav' && child.assignment_status === 'accepted' ? 'Le technicien a accepté cette demande SAV.'
     : item.reparation_type === 'company_sav' ? 'Assignez un technicien lié à cette entreprise.'
@@ -76,6 +79,9 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
     const events: { title: string; detail?: string; date?: unknown }[] = [];
     if (item.created_at) events.push({ title: 'Demande créée', date: item.created_at });
     if (child.assigned_at) events.push({ title: 'Demande proposée à un technicien', date: child.assigned_at });
+    if (item.reparation_type === 'company_sav' && child.accepted_at) events.push({ title: 'Mission acceptée', date: child.accepted_at });
+    if (item.reparation_type === 'company_sav' && child.journey_started_at) events.push({ title: 'Trajet commencé', date: child.journey_started_at });
+    if (item.reparation_type === 'company_sav' && child.arrived_at) events.push({ title: 'Technicien arrivé', date: child.arrived_at });
     for (const [key, title] of [['pickup_requested_at', 'Retrait de l’appareil demandé'], ['picked_up_at', 'Appareil récupéré'], ['ready_to_return_at', 'Appareil prêt au retour'], ['returned_at', 'Appareil retourné'], ['client_received_at', 'Réception confirmée'], ['device_received_at', 'Appareil reçu à l’atelier'], ['repaired_at', 'Réparation terminée'], ['handed_over_at', 'Appareil remis au client']]) if (child[key]) events.push({ title, date: child[key] });
     if (child.updated_at && child.updated_at !== item.created_at) events.push({ title: statusNames[currentStatus] || currentStatus, detail: 'Dernière étape connue dans l’API.', date: child.updated_at });
     return events.sort((a, b) => new Date(String(a.date || 0)).getTime() - new Date(String(b.date || 0)).getTime());
@@ -91,8 +97,12 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
   const problems = listify(item.problem).map(String);
   const prices = [['Estimation initiale', child.price_before_discount], ['Prix final client', child.client_final_price ?? child.final_price], ['Frais d’inspection', child.inspection_fee], ['Revenu technicien', child.technician_earnings], ['Coût du gaz', child.gas_cost]].filter(([, value]) => value != null && value !== '');
   const diagnostic = item.diagnostic || child.diagnostic || {};
+  const extraCharges = readExtraCharges(child.extra_charges);
   const review = item.review || {};
   const cancellation = item.cancellation || {};
+  const reported = cancellation.cancelled_by_type === 'client_via_technician';
+  const actors: Record<string, string> = { client: 'Client', technician: 'Technicien', admin: 'Administration', client_via_technician: 'Client (signalé par le technicien)' };
+  const actor = actors[cancellation.cancelled_by_type] || cancellation.cancelled_by || cancellation.actor;
   const workshopTransfer = item.workshop_transfer || child.workshop_transfer || {};
   const electronicTransfer = item.electronic_transfer || child.electronic_transfer || {};
   const warranty = item.warranty_claim_request || {};
@@ -108,7 +118,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
         {!closed && canAssign && item.reparation_type !== 'company_sav' && <button className="button primary" onClick={onGoAssign}><Wrench size={15} />{technicianId ? 'Voir l’assignation' : 'Ouvrir l’assignation'}<ArrowUpRight size={14} /></button>}
       </div>
 
-      {item.reparation_type === 'company_sav' && <CompanySavVerification base={base} token={token} request={item} onVerified={reload} />}
+      {item.reparation_type === 'company_sav' && !readOnly && <CompanySavVerification base={base} token={token} request={item} onVerified={reload} />}
       {assignSav && <AssignTechnicianDrawer base={base} token={token} row={{ _raw: JSON.stringify(item), Référence: item.reference_code || item.id, Appareil: child.device_product?.name_fr || 'Appareil SAV' }} onClose={() => setAssignSav(false)} onAssigned={() => { setAssignSav(false); reload(); }} />}
 
       <DetailSection title="Client et contact" icon={<UserRound size={16} />}>
@@ -133,7 +143,7 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
       </DetailSection>
 
       <DetailSection title="Prise en charge" icon={<Activity size={16} />}>
-        <div className="request-detail-grid"><DetailValue label="Technicien" value={fullName(technicianUser) || technician.name} /><DetailValue label="Téléphone technicien" value={technicianUser.phone_number || technician.phone_number} /><DetailValue label="Assignation" value={child.assignment_status} /><DetailValue label="Proposé le" value={child.assigned_at ? dateLabel(child.assigned_at) : null} /><DetailValue label="Dernière mise à jour" value={dateLabel(child.updated_at || item.updated_at)} /></div>
+        <div className="request-detail-grid"><DetailValue label="Technicien" value={fullName(technicianUser) || technician.name} /><DetailValue label="Téléphone technicien" value={technicianUser.phone_number || technician.phone_number} /><DetailValue label="Assignation" value={child.assignment_status} /><DetailValue label="Proposé le" value={child.assigned_at ? dateLabel(child.assigned_at) : null} />{item.reparation_type === 'company_sav' && <><DetailValue label="Trajet commencé le" value={child.journey_started_at ? dateLabel(child.journey_started_at) : null} /><DetailValue label="Arrivé le" value={child.arrived_at ? dateLabel(child.arrived_at) : null} /></>}<DetailValue label="Dernière mise à jour" value={dateLabel(child.updated_at || item.updated_at)} /></div>
         {!technicianId ? <p className="request-detail-hint">Aucun technicien n’est actuellement associé à cette demande.</p> : !fullName(technicianUser) && <p className="request-detail-hint">Profil technicien n°{technicianId} associé.</p>}
       </DetailSection>
 
@@ -143,7 +153,9 @@ export function RequestDetails({ base, token, id, selected, canAssign, onGoAssig
         <div className="request-detail-grid request-detail-subgrid"><DetailValue label="Prestation" value={child.completion_prestation_type} /><DetailValue label="Gaz" value={child.gas_type && `${child.gas_type}${child.gas_quantity ? ` · ${child.gas_quantity}` : ''}`} /><DetailValue label="Note gaz" value={child.gas_note} /></div>
       </DetailSection>}
 
-      {cancellation.reason && <DetailSection title="Annulation" icon={<CircleAlert size={16} />}><p className="request-detail-paragraph">{cancellation.reason}</p><div className="request-detail-grid"><DetailValue label="Annulée par" value={cancellation.cancelled_by || cancellation.actor} /><DetailValue label="Date" value={dateLabel(cancellation.created_at)} /></div></DetailSection>}
+      {extraCharges.length > 0 && <DetailSection title="Frais supplémentaires" icon={<CalendarClock size={16} />}><RequestExtraCharges base={base} charges={extraCharges} /></DetailSection>}
+
+      {cancellation.reason && <DetailSection title="Annulation" icon={<CircleAlert size={16} />}><p className="request-detail-paragraph">{cancellation.reason}</p><div className="request-detail-grid"><DetailValue label="Annulée par" value={actor} />{reported && <DetailValue label="Enregistrée par" value={fullName(cancellation.user) || `Technicien #${cancellation.user_id}`} />}<DetailValue label="Date" value={dateLabel(cancellation.created_at)} /></div></DetailSection>}
       {(warranty.original_request || warranty.problem_type || item.original_request) && <DetailSection title="Garantie" icon={<CheckCircle2 size={16} />}><div className="request-detail-grid"><DetailValue label="Demande d’origine" value={warranty.original_request?.reference_code || warranty.original_request?.id || item.original_request?.reference_code} /><DetailValue label="Type de problème" value={warranty.problem_type} /><DetailValue label="Statut" value={warranty.status || child.status} /></div></DetailSection>}
       {(workshopTransfer.status || electronicTransfer.status || item.workshop_request) && <DetailSection title="Transfert atelier" icon={<Activity size={16} />}><div className="request-detail-grid"><DetailValue label="Atelier" value={workshopTransfer.workshop?.name || item.workshop_request?.workshop?.name} /><DetailValue label="État atelier" value={workshopTransfer.status || item.workshop_request?.status} /><DetailValue label="Transfert électronique" value={electronicTransfer.status} /><DetailValue label="Raison du transfert" value={child.transfer_reason} /></div></DetailSection>}
       {(review.rating != null || review.comment) && <DetailSection title="Évaluation client" icon={<CheckCircle2 size={16} />}><div className="request-detail-grid"><DetailValue label="Note" value={review.rating != null ? `${review.rating} / 5` : null} /><DetailValue label="Commentaire" value={review.comment} /></div></DetailSection>}

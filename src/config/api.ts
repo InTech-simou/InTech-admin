@@ -1,8 +1,14 @@
+import { warrantyPriorityLabel } from '../lib/warrantyPriority';
 import type { ApiRecord, ApiRow, PageName, RequestSummary } from '../types';
 import { deviceLabel, specialtyLabel } from '../lib/labels';
 import { savRequestStatus } from '../lib/savStatus';
 import { deviceGroupFor } from './deviceGroups';
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+import { resolveApiBase } from '../lib/apiBase';
+
+export const API_BASE_URL = resolveApiBase({
+  configuredBase: import.meta.env.VITE_API_BASE_URL,
+  production: import.meta.env.PROD,
+});
 const TOKEN_KEY = 'intech-admin-session-token';
 
 export function getSavedToken(): string | null {
@@ -38,6 +44,7 @@ export async function apiRequest<T = ApiRecord>(base: string, token: string | nu
 }
 
 export const endpointForPage: Partial<Record<PageName, [string, string | null]>> = {
+  'Demandes SAV': ['/admin/company-portal/requests?per_page=100', 'requests'],
   Demandes: ['/admin/requests?per_page=100', 'requests'],
   Assignation: ['/admin/assignments/unassigned?per_page=100', 'requests'],
   Clients: ['/admin/clients?per_page=100', 'clients'],
@@ -83,6 +90,7 @@ function prestationDeviceSummary(item: ApiRecord): string {
 export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
   if (!item || typeof item !== 'object') return { ID: String(item ?? '—') };
   switch (page) {
+    case 'Demandes SAV':
     case 'Demandes':
     case 'Assignation': {
       const child = item.domicile_request || item.ac_request || item.workshop_request || item.warranty_claim_request || item.sav_company_request || item;
@@ -93,7 +101,8 @@ export function normalizeRow(page: PageName, item: ApiRecord): ApiRow {
         Client: first(clientName, item.contact_name),
         Téléphone: first(client.phone_number, item.contact_phone_number),
         Appareil: child.device_product?.name_fr || item.device_product?.name_fr || deviceLabel(first(item.device_type, child.device_model)),
-        Type: item.reparation_type === 'company_sav' ? `SAV · ${item.sav_company?.name || 'Entreprise'}` : item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type, child.service_type),
+        Priorité: warrantyPriorityLabel(item),
+        Type: item.reparation_type === 'warranty' ? 'Réclamation de garantie' : item.reparation_type === 'company_sav' ? `SAV · ${item.sav_company?.name || 'Entreprise'}` : item.reparation_type === 'domicile' ? 'À domicile' : item.reparation_type === 'ac' ? 'Climatisation' : first(item.reparation_type, child.service_type),
         Statut: item.reparation_type === 'company_sav' ? savRequestStatus(child) : first(child.status, item.status),
         Technicien: first(child.technician?.user?.first_name && `${child.technician.user.first_name} ${child.technician.user.last_name || ''}`, 'Non assigné'),
         Créée: dateLabel(item.created_at),
