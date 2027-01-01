@@ -6,7 +6,7 @@ export function Categories(props: ScreenPageProps) {
   const data = usePageData({ ...props, page: 'Catégories' });
   const mutations = useApiMutations({ base: props.base, token: props.token, title: 'catégorie', refresh: data.refresh, create: { method: 'POST', path: '/admin/shop/categories', fields }, update: { method: 'POST', path: item => `/admin/shop/categories/${item.id}`, fields }, remove: { method: 'DELETE', path: item => `/admin/shop/categories/${item.id}` } });
   const columns = [{ key: 'Catégorie', label: 'CATÉGORIE' }, { key: 'Nom arabe', label: 'NOM ARABE' }, { key: 'Ordre', label: 'ORDRE' }, { key: 'Statut', label: 'STATUT', status: true }];
-  return <>{mutations.drawer}<CustomTable columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucune catégorie de boutique." /></>;
+  return <>{mutations.drawer}<CustomTable allRowsLoaded={data.meta?.loaded_all === true} columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} onCreate={mutations.create} onEdit={mutations.edit} onDelete={mutations.remove} notice={mutations.notice} emptyMessage="Aucune catégorie de boutique." /></>;
 }
 
 

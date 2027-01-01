@@ -20,5 +20,5 @@ export function Devices(props: ScreenPageProps) {
     remove: { method: 'DELETE', path: item => `/admin/device-products/${item.id}` },
   });
   const columns = [{ key: 'Appareil', label: 'APPAREIL' }, { key: 'Clé', label: 'CLÉ' }, { key: 'Gaz', label: 'ÉLIGIBLE GAZ' }, { key: 'Statut', label: 'STATUT', status: true }, { key: 'Ordre', label: 'ORDRE' }];
-  return <>{<CustomTable columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} emptyMessage="Aucun appareil configuré." onCreate={actions.create} onEdit={actions.edit} onDelete={actions.remove} notice={actions.notice} />}{actions.drawer}</>;
+  return <>{<CustomTable allRowsLoaded={data.meta?.loaded_all === true} columns={columns} rows={data.visibleRows} total={data.meta?.total} loading={data.loading} error={data.error} onRefresh={data.refresh} emptyMessage="Aucun appareil configuré." onCreate={actions.create} onEdit={actions.edit} onDelete={actions.remove} notice={actions.notice} />}{actions.drawer}</>;
 }
